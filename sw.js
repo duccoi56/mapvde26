@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vde2026-nav-v3.0.0';
+const CACHE_NAME = 'vde2026-nav-v4.0.0';
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,8 @@ const ASSETS = [
   './assets/map-outdoor.jpg',
   './icons/icon-180.png',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './icons/icon-1024.png'
 ];
 
 self.addEventListener('install', (event) => {
