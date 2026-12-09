@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "info_counters_right_to_left": {
+    "INFO1_x": 1354,
+    "INFO2_x": 964,
+    "INFO3_x": 382
+  },
+  "indoor_booths_count": 150,
+  "outdoor_booths_count": 11,
+  "companies_indexed": 53,
+  "unreachable": [],
+  "turn_regressions": [],
+  "missing_company_booths": [],
+  "zero_external_cdn": true
+}
