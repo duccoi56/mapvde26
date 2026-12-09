@@ -41,6 +41,42 @@
     overscroll-behavior: none;
   }
 
+
+  /* Smart Add-to-Home-Screen Prompt Banner */
+  #install-banner {
+    display: none;
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    top: calc(var(--safe-top) + 46px);
+    z-index: 35;
+    background: rgba(15, 23, 42, 0.95);
+    color: #ffffff;
+    border: 1px solid rgba(147, 197, 253, 0.45);
+    border-radius: 14px;
+    padding: 9px 11px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  #install-banner.show { display: flex; }
+  .install-msg { font-size: 12px; font-weight: 700; line-height: 1.35; flex: 1; }
+  .install-msg b { color: #7dd3fc; }
+  .install-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .install-act-btn {
+    border: none; border-radius: 9px; padding: 5px 9px;
+    font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    background: var(--primary); color: #fff;
+  }
+  .install-dismiss-btn {
+    border: 1px solid rgba(255,255,255,0.22); background: transparent; color: #cbd5e1;
+    border-radius: 9px; width: 26px; height: 26px; font-size: 13px; font-weight: 800;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+
   /* Top Floating Bar */
   .top-bar {
     position: fixed; top: 0; left: 0; right: 0; z-index: 30;
@@ -353,6 +389,15 @@
       <button id="btn-floor-indoor" class="active" onclick="setFloor('indoor')">Trong nhà</button>
       <button id="btn-floor-outdoor" onclick="setFloor('outdoor')">Ngoài trời</button>
     </div>
+  </div>
+</div>
+
+
+<div id="install-banner" role="region" aria-label="Add to Home Screen">
+  <div class="install-msg" id="install-banner-text"></div>
+  <div class="install-actions">
+    <button class="install-act-btn" id="install-banner-btn" onclick="onInstallBannerAction()">📲 Cài App</button>
+    <button class="install-dismiss-btn" id="install-banner-close" onclick="dismissInstallBanner()" title="Đóng">✕</button>
   </div>
 </div>
 
@@ -741,6 +786,100 @@ const UI_TEXT = {
 
 function T() { return UI_TEXT[state.uiLang] || UI_TEXT.vi; }
 
+
+// =========================================================================
+// SMART ADD-TO-HOME-SCREEN PROMPT (STANDALONE / IOS SAFARI / IN-APP / ANDROID)
+// =========================================================================
+let deferredPrompt = null;
+
+function isStandaloneMode() {
+  return Boolean(window.navigator.standalone) ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+}
+
+function isIOSDevice() {
+  return /iP(hone|ad|od)/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+function isIOSSafari() {
+  if (!isIOSDevice()) return false;
+  const ua = navigator.userAgent;
+  // Exclude CriOS (Chrome), FxiOS (Firefox), EdgiOS, GSA (Google app), FB/IG/Zalo/Line/TikTok webviews
+  if (/CriOS|FxiOS|EdgiOS|OPiOS|GSA|FBAN|FBAV|Instagram|Line|TikTok|Zalo/i.test(ua)) return false;
+  return /Safari/i.test(ua);
+}
+
+function isInstallDismissed() {
+  try { return localStorage.getItem('vde2026_install_dismissed') === '1'; } catch (_) { return false; }
+}
+
+function dismissInstallBanner() {
+  try { localStorage.setItem('vde2026_install_dismissed', '1'); } catch (_) {}
+  const el = document.getElementById('install-banner');
+  if (el) el.classList.remove('show');
+}
+
+function renderInstallBanner() {
+  const el = document.getElementById('install-banner');
+  const txt = document.getElementById('install-banner-text');
+  const btn = document.getElementById('install-banner-btn');
+  if (!el || !txt || !btn) return;
+
+  if (isStandaloneMode() || isInstallDismissed()) {
+    el.classList.remove('show');
+    return;
+  }
+
+  const isEn = state.uiLang === 'en';
+  if (deferredPrompt) {
+    txt.innerHTML = isEn
+      ? '📲 <b>Install VDE 2026 App</b> for fast 100% offline map access.'
+      : '📲 <b>Cài VDE 2026 thành App</b> để xem bản đồ nhanh & 100% Offline.';
+    btn.textContent = isEn ? 'Install' : 'Cài ngay';
+    btn.style.display = 'inline-block';
+    el.classList.add('show');
+  } else if (isIOSSafari()) {
+    txt.innerHTML = isEn
+      ? '📲 <b>Add to Home Screen:</b> Tap <b>Share (⍐)</b> on Safari bar → <b>Add to Home Screen</b>.'
+      : '📲 <b>Thêm vào Màn hình chính:</b> Bấm <b>Chia sẻ (⍐)</b> ở thanh dưới → <b>Thêm vào Màn hình chính</b>.';
+    btn.style.display = 'none';
+    el.classList.add('show');
+  } else if (isIOSDevice()) {
+    txt.innerHTML = isEn
+      ? '📲 Open in <b>Safari</b> to <b>Add to Home Screen</b> for offline use.'
+      : '📲 Mở bằng <b>Safari</b> để <b>Thêm vào Màn hình chính</b> & dùng Offline.';
+    btn.textContent = isEn ? 'Copy link' : 'Chép link';
+    btn.style.display = 'inline-block';
+    el.classList.add('show');
+  } else {
+    el.classList.remove('show');
+  }
+}
+
+function onInstallBannerAction() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      deferredPrompt = null;
+      renderInstallBanner();
+    }).catch(() => {});
+  } else {
+    copyShareUrl();
+  }
+}
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  renderInstallBanner();
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null;
+  dismissInstallBanner();
+});
+
 function toggleUILang() {
   setUILang(state.uiLang === 'vi' ? 'en' : 'vi');
 }
@@ -754,8 +893,12 @@ function setUILang(code) {
   applyUILang();
   loadedFloorImg = null; // Force swap to VI or EN original PDF map without touching zoom/pan!
   renderMap();
+  document.title = code === 'en' ? 'Vietnam Defence Expo 2026 Navigator' : 'Chỉ Đường Triển Lãm Quốc Phòng Quốc Tế Việt Nam 2026';
+  renderInstallBanner();
   if (state.targetId) renderRoutePanel();
   if (state.selectedCountry) renderCountryResults();
+  if (searchInput.value.trim()) renderSuggestions(norm(searchInput.value));
+  if (document.getElementById('guest-modal').classList.contains('open')) renderGuestModal();
   syncUrl();
 }
 
@@ -900,10 +1043,10 @@ function computeBoothApproach(floor, nodePt, booth) {
   if (floor !== 'indoor') return [{ x: cx, y: cy, label: booth.id }];
   const side = booth.side || 'auto', pts = [];
   if (side === 'E' || side === 'W') {
-    if (Math.abs(cy - nodePt.y) > 4) pts.push({ x: nodePt.x, y: cy, label: `Trước cửa gian ${booth.id}` });
+    if (Math.abs(cy - nodePt.y) > 1) pts.push({ x: nodePt.x, y: cy, label: `Trước cửa gian ${booth.id}` });
     pts.push({ x: cx, y: cy, label: `Gian hàng ${booth.id}` });
   } else {
-    if (Math.abs(cx - nodePt.x) > 4) pts.push({ x: cx, y: nodePt.y, label: `Trước cửa gian ${booth.id}` });
+    if (Math.abs(cx - nodePt.x) > 1) pts.push({ x: cx, y: nodePt.y, label: `Trước cửa gian ${booth.id}` });
     pts.push({ x: cx, y: cy, label: `Gian hàng ${booth.id}` });
   }
   return pts;
@@ -1062,11 +1205,11 @@ function updateSpeakButtons() {
     const b = document.getElementById(id);
     if (!b) return;
     b.classList.toggle('speaking', isSpeaking);
-    b.textContent = isSpeaking ? '🔇 Dừng / Stop' : '🔊 Nghe / Listen';
+    b.textContent = isSpeaking ? (state.uiLang === 'en' ? '🔇 Stop' : '🔇 Dừng') : (state.uiLang === 'en' ? '🔊 Listen' : '🔊 Nghe');
   });
 }
 function toggleSpeak() {
-  if (!('speechSynthesis' in window)) { alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  if (!('speechSynthesis' in window)) { alert(state.uiLang === 'en' ? 'Voice playback is not supported on this browser.' : 'Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
   if (isSpeaking) { stopSpeak(); return; }
   const orig = getBoothById(state.originId), tgt = getBoothById(state.targetId);
   if (!orig || !tgt || !state.lastRoute) return;
@@ -1566,14 +1709,14 @@ function renderRoutePanel() {
   const orig = getBoothById(state.originId), tgt = getBoothById(state.targetId), r = state.lastRoute;
   if (!tgt || !r) { el.innerHTML = ''; return; }
   const walkMin = Math.max(1, Math.round(r.meters / 65));
-  const flags = (tgt.countries || []).filter(c => c !== 'INT').map(c => COUNTRY_MAP[c] ? `${COUNTRY_MAP[c].flag} ${COUNTRY_MAP[c].name}` : c).join(', ');
+  const flags = (tgt.countries || []).filter(c => c !== 'INT').map(c => COUNTRY_MAP[c] ? `${COUNTRY_MAP[c].flag} ${state.uiLang === 'en' ? (COUNTRY_MAP[c].en || COUNTRY_MAP[c].name) : COUNTRY_MAP[c].name}` : c).join(', ');
   const sentence = buildReceptionSentence(state.lang, orig, tgt, r);
 
   let multiHtml = '';
   if (state.activeCompany && state.activeCompany.booths.length > 1) {
     multiHtml = `<div class="multi-bar">` + state.activeCompany.booths.map(bid => {
       const b = getBoothById(bid);
-      return `<button class="multi-btn ${bid === state.targetId ? 'active' : ''}" onclick="selectTarget('${bid}', state.activeCompany)">${bid} • ${b && b.floor==='outdoor'?'Ngoài trời':'Trong nhà'}</button>`;
+      return `<button class="multi-btn ${bid === state.targetId ? 'active' : ''}" onclick="selectTarget('${bid}', state.activeCompany)">${bid} • ${b && b.floor==='outdoor' ? T().outdoor : T().indoor}</button>`;
     }).join('') + `</div>`;
   }
 
@@ -1687,14 +1830,14 @@ function renderSuggestions(q) {
   if (!q) { renderRecentInSuggestions(); return; }
   const results = [];
   for (const c of DATA.companies) {
-    const cNames = (c.countries || []).map(cc => COUNTRY_MAP[cc]?.name || '').join(' ');
+    const cNames = (c.countries || []).map(cc => (COUNTRY_MAP[cc]?.name || '') + ' ' + (COUNTRY_MAP[cc]?.en || '')).join(' ');
     const hay = norm(c.name + ' ' + c.en + ' ' + (c.aliases || []).join(' ') + ' ' + c.booths.join(' ') + ' ' + cNames);
     if (hay.includes(q)) results.push({ type: 'company', comp: c, score: norm(c.booths.join(' ')).includes(q) ? 0 : 1 });
   }
   for (const fl of ['indoor', 'outdoor']) {
     for (const b of DATA[fl].booths) {
-      const cNames = (b.countries || []).map(cc => COUNTRY_MAP[cc]?.name || '').join(' ');
-      const hay = norm(b.id + ' ' + b.name + ' ' + b.en + ' ' + b.zone + ' ' + cNames);
+      const cNames = (b.countries || []).map(cc => (COUNTRY_MAP[cc]?.name || '') + ' ' + (COUNTRY_MAP[cc]?.en || '')).join(' ');
+      const hay = norm(b.id + ' ' + b.name + ' ' + b.en + ' ' + b.zone + ' ' + translateZone(b.zone, 'en') + ' ' + cNames);
       if (hay.includes(q)) {
         const sc = norm(b.id) === q ? -10 : (norm(b.id).startsWith(q) ? -5 : 2);
         results.push({ type: 'booth', booth: b, score: sc });
@@ -1704,15 +1847,16 @@ function renderSuggestions(q) {
   results.sort((a, b) => a.score - b.score);
   const top = results.slice(0, 15);
   if (!top.length) {
-    box.innerHTML = `<div style="padding:10px;color:#64748b;font-size:13px;">Không tìm thấy "${searchInput.value}". Thử mã gian (A75, B342, 3.1...) hoặc tên quốc gia.</div>`;
+    box.innerHTML = `<div style="padding:10px;color:#64748b;font-size:13px;">${T().notFound(searchInput.value)}</div>`;
     return;
   }
+  const isEn = state.uiLang === 'en';
   box.innerHTML = top.map(r => r.type === 'company'
     ? `<div class="sug-item" onclick='selectCompany(${JSON.stringify(r.comp).replace(/'/g,"&#39;")})'>
-         <div><div class="sug-title">${r.comp.name}</div><div class="sug-sub">${r.comp.en}</div></div>
+         <div><div class="sug-title">${isEn ? (r.comp.en || r.comp.name) : r.comp.name}</div><div class="sug-sub">${isEn ? r.comp.name : r.comp.en}</div></div>
          <span class="sug-code">${r.comp.booths.join(', ')}</span></div>`
     : `<div class="sug-item" onclick="selectTarget('${r.booth.id}')">
-         <div><div class="sug-title">${r.booth.name}</div><div class="sug-sub">${r.booth.zone} • ${(r.booth.countries||[]).map(c=>COUNTRY_MAP[c]?.flag||'').join('')}</div></div>
+         <div><div class="sug-title">${isEn ? (r.booth.en || r.booth.name) : r.booth.name}</div><div class="sug-sub">${translateZone(r.booth.zone, state.uiLang)} • ${(r.booth.countries||[]).map(c=>COUNTRY_MAP[c]?.flag||'').join('')}</div></div>
          <span class="sug-code">${r.booth.id}</span></div>`
   ).join('');
 }
@@ -1849,14 +1993,27 @@ function openQR() {
   const url = getShareUrl();
   drawQRToCanvas(url, document.getElementById('qr-canvas'));
   const tgt = getBoothById(state.targetId);
+  const isEn = state.uiLang === 'en';
   document.getElementById('qr-desc').textContent = tgt
-    ? `Lộ trình (${state.lang.toUpperCase()}): ${state.originId} → ${tgt.id} (${tgt.name})`
-    : 'Mã QR mở ứng dụng chỉ đường VDE 2026.';
+    ? (isEn ? `Route (${state.lang.toUpperCase()}): ${state.originId} → ${tgt.id} (${tgt.en || tgt.name})`
+            : `Lộ trình (${state.lang.toUpperCase()}): ${state.originId} → ${tgt.id} (${tgt.name})`)
+    : (isEn ? 'Scan QR to open VDE 2026 Navigator.' : 'Mã QR mở ứng dụng chỉ đường VDE 2026.');
   document.getElementById('qr-url-text').textContent = url;
   document.getElementById('qr-modal').classList.add('open');
 }
 function closeQR() { document.getElementById('qr-modal').classList.remove('open'); }
-function copyShareUrl() { if (navigator.clipboard) navigator.clipboard.writeText(getShareUrl()); alert('Đã sao chép đường dẫn chỉ đường!'); }
+function copyShareUrl() {
+  const url = getShareUrl();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = url; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+  alert(T().copied);
+}
 
 (function init() {
   const params = new URLSearchParams(location.search);
@@ -1867,7 +2024,7 @@ function copyShareUrl() { if (navigator.clipboard) navigator.clipboard.writeText
   else if (savedUi === 'en' || savedUi === 'vi') state.uiLang = savedUi;
   if (params.get('lang') && LANGS[params.get('lang')]) state.lang = params.get('lang');
   else state.lang = state.uiLang;
-  applyUILang(); renderMap(); fitMap();
+  applyUILang(); renderInstallBanner(); renderMap(); fitMap();
   if (params.get('to') && getBoothById(params.get('to'))) selectTarget(params.get('to'));
   window.addEventListener('resize', () => { syncLowHeight(); fitMap(); });
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});

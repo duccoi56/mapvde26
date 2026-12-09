@@ -1,28 +1,10 @@
 {
   "status": "PASS",
-  "version": "v6.0.0",
-  "languages": [
-    "vi",
-    "en",
-    "ru",
-    "zh",
-    "ja",
-    "ko",
-    "fr"
-  ],
-  "checks": {
-    "all_7_languages_present": true,
-    "show_to_guest_modal_present": true,
-    "offline_voice_tts_present": true,
-    "qr_preserves_lang_param": true,
-    "auto_collapse_chips_present": true,
-    "one_tap_reset_present": true,
-    "recent_5_booths_present": true,
-    "event_schedule_modal_present": true,
-    "sheet_drag_zone_present": true,
-    "shortest_mode_removed": true,
-    "zoom_pan_locked_on_select": true,
-    "zero_external_cdn": true,
-    "sw_updated_v6": true
-  }
+  "version": "v7.2.0",
+  "smart_home_screen_prompt": true,
+  "standalone_auto_hide": true,
+  "ios_safari_guide_bilingual": true,
+  "ios_inapp_copy_link": true,
+  "android_beforeinstallprompt": true,
+  "zero_external_cdn": true
 }
