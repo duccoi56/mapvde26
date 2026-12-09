@@ -1,6 +1,12 @@
 {
   "status": "PASS",
-  "version": "v7.2.0",
+  "version": "v7.3.0",
+  "ktqp_internal_corridor_routing": true,
+  "bilingual_vi_en_steps_and_maps": true,
+  "nearest_wc_distance_scoring_fixed": true,
+  "floor_switch_stale_route_cleared": true,
+  "total_routes_verified": 680,
+  "js_syntax_and_runtime_errors": 0,
   "smart_home_screen_prompt": true,
   "standalone_auto_hide": true,
   "ios_safari_guide_bilingual": true,
