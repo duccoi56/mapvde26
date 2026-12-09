@@ -1,10 +1,12 @@
-const CACHE_NAME = 'vde2026-nav-v6.2.0';
+const CACHE_NAME = 'vde2026-nav-v7.0.0';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './assets/map-indoor.jpg',
   './assets/map-outdoor.jpg',
+  './assets/map-indoor-en.jpg',
+  './assets/map-outdoor-en.jpg',
   './icons/icon-180.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
