@@ -44,33 +44,39 @@
   /* Top Floating Bar */
   .top-bar {
     position: fixed; top: 0; left: 0; right: 0; z-index: 30;
-    padding: calc(var(--safe-top) + 4px) 12px 6px;
-    background: linear-gradient(180deg, rgba(11,25,44,0.9) 0%, rgba(11,25,44,0.6) 78%, rgba(11,25,44,0) 100%);
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: calc(var(--safe-top) + 4px) 10px 6px;
+    background: linear-gradient(180deg, rgba(11,25,44,0.92) 0%, rgba(11,25,44,0.62) 78%, rgba(11,25,44,0) 100%);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
     pointer-events: none;
   }
   .top-bar > * { pointer-events: auto; }
   .brand-pill {
-    display: flex; align-items: center; gap: 6px;
-    background: rgba(15,23,42,0.88); color: #fff;
-    padding: 6px 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
+    display: flex; align-items: center; gap: 5px;
+    background: rgba(15,23,42,0.9); color: #fff;
+    padding: 6px 9px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    font-size: 12.5px; font-weight: 800; white-space: nowrap;
+    font-size: 12px; font-weight: 800; white-space: nowrap;
   }
   .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.3); }
+  .top-right-group { display: flex; align-items: center; gap: 5px; }
+  .top-sched-btn {
+    border: 1px solid rgba(255,255,255,0.2); background: rgba(15,23,42,0.9); color: #fff;
+    border-radius: 12px; padding: 6px 9px; font-size: 11.5px; font-weight: 800;
+    cursor: pointer; white-space: nowrap; backdrop-filter: blur(12px);
+  }
   .seg-floor {
-    display: flex; background: rgba(15,23,42,0.88); border-radius: 12px; padding: 2.5px;
+    display: flex; background: rgba(15,23,42,0.9); border-radius: 12px; padding: 2.5px;
     border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(12px);
   }
   .seg-floor button {
     border: none; background: transparent; color: #cbd5e1; font-size: 11.5px; font-weight: 700;
-    padding: 5px 10px; border-radius: 9.5px; cursor: pointer; white-space: nowrap;
+    padding: 5px 8px; border-radius: 9.5px; cursor: pointer; white-space: nowrap;
   }
   .seg-floor button.active { background: #fff; color: #0f172a; }
 
   /* Floating Map Controls */
   .map-fab-col {
-    position: fixed; right: 10px; top: calc(var(--safe-top) + 50px); z-index: 25;
+    position: fixed; right: 10px; top: calc(var(--safe-top) + 48px); z-index: 25;
     display: flex; flex-direction: column; gap: 7px;
   }
   .fab {
@@ -104,31 +110,27 @@
     padding-bottom: calc(var(--safe-bot) + 4px);
     display: flex; flex-direction: column;
     transition: height 0.26s cubic-bezier(0.22,1,0.36,1);
-    max-height: 82vh;
+    max-height: 84vh;
     will-change: height;
   }
   .sheet.dragging { transition: none !important; }
   .sheet[data-snap="low"]  { height: 142px; }
-  .sheet[data-snap="mid"]  { height: 46vh; }
-  .sheet[data-snap="high"] { height: 78vh; }
+  .sheet[data-snap="mid"]  { height: 48vh; }
+  .sheet[data-snap="high"] { height: 80vh; }
 
-  /* Entire Top Control Zone is Vertically Draggable */
   #sheet-drag-zone {
     flex-shrink: 0;
     touch-action: pan-x;
     user-select: none;
     -webkit-user-select: none;
   }
-
   .sheet-handle-area {
     padding: 8px 14px 5px; display: flex; align-items: center; justify-content: center;
     cursor: grab;
   }
   .sheet-handle { width: 40px; height: 4.5px; border-radius: 99px; background: #cbd5e1; }
-
   .sheet-head { padding: 0 12px 5px; }
 
-  /* Clean 4-column Origin Segmented Row (No shortest-path clutter!) */
   .origin-grid {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
     margin-bottom: 6px;
@@ -141,7 +143,6 @@
   }
   .info-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 2px 6px rgba(0,102,255,0.28); }
 
-  /* Compact Search Row */
   .search-row { display: flex; gap: 5px; align-items: center; }
   .search-box {
     flex: 1; display: flex; align-items: center; gap: 6px;
@@ -161,7 +162,8 @@
   }
   .icon-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-  /* Compact Scrollable Chips */
+  /* Auto-collapsing filter wrapper */
+  #chips-wrapper.collapsed { display: none; }
   .chip-row {
     display: flex; gap: 5px; overflow-x: auto; padding: 3px 12px 4px;
     scrollbar-width: none; -webkit-overflow-scrolling: touch; flex-shrink: 0;
@@ -174,8 +176,8 @@
   .chip.wc { background: #ecfeff; border-color: #67e8f9; color: #0e7490; }
   .chip.country { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
   .chip.country.active { background: var(--emerald); border-color: var(--emerald); color: #ffffff; }
+  .chip.recent { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
 
-  /* Scrollable Results & Route Body */
   .sheet-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 12px 10px; }
 
   .sug-item {
@@ -186,6 +188,8 @@
   .sug-code { background: #0f172a; color: #fff; font-size: 11px; font-weight: 800; padding: 3.5px 7px; border-radius: 7px; white-space: nowrap; }
   .sug-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
   .sug-sub { font-size: 11.5px; color: var(--muted); }
+  .recent-bar { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; padding: 4px 2px 8px; border-bottom: 1px solid #f1f5f9; margin-bottom: 4px; }
+  .recent-label { font-size: 11px; font-weight: 800; color: var(--muted); }
 
   .country-header {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -197,22 +201,52 @@
     padding: 3.5px 8px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
   }
 
+  /* Route Card & Multilingual Reception Guide */
   .route-card {
     background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
-    padding: 9px 11px; margin-bottom: 8px;
+    padding: 10px 11px; margin-bottom: 8px;
   }
-  .route-dest { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.3; }
-  .route-metrics { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+  .route-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .route-dest { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.28; }
+  .route-close {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 99px; border: 1px solid var(--border);
+    background: #fff; color: #475569; font-size: 14px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .route-metrics { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
   .badge { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 800; padding: 3.5px 7px; border-radius: 7px; }
   .badge.turns { background: #fef3c7; color: #b45309; }
   .badge.dist  { background: #dbeafe; color: #1d4ed8; }
   .badge.time  { background: #dcfce7; color: #047857; }
   .badge.flag  { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
-  .facing-banner {
-    margin-top: 7px; padding: 6px 9px; border-radius: 9px;
-    background: #eff6ff; border-left: 3.5px solid var(--primary);
-    font-size: 12px; font-weight: 700; color: #1e3a8a;
+
+  /* 7-Language Switcher Bar */
+  .lang-bar {
+    display: flex; gap: 4px; overflow-x: auto; margin-top: 8px; padding-bottom: 2px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
+  .lang-bar::-webkit-scrollbar { display: none; }
+  .lang-pill {
+    flex: 0 0 auto; border: 1px solid #cbd5e1; background: #fff; color: #334155;
+    border-radius: 99px; padding: 4px 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .lang-pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+  /* Localized Receptionist Guide Box */
+  .guide-box {
+    margin-top: 7px; padding: 9px 10px; border-radius: 11px;
+    background: #ffffff; border: 1.5px solid #bfdbfe; border-left: 4px solid var(--primary);
+  }
+  .guide-text { font-size: 13px; font-weight: 700; color: #0f172a; line-height: 1.42; }
+  .guide-actions { display: flex; gap: 6px; margin-top: 8px; }
+  .guide-btn {
+    flex: 1; height: 34px; border-radius: 9px; border: 1px solid #cbd5e1; background: #f8fafc;
+    color: #0f172a; font-size: 12px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
+  }
+  .guide-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .guide-btn.speaking { background: #dc2626; color: #fff; border-color: #dc2626; }
+
   .multi-bar { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0 2px; }
   .multi-btn {
     border: 1.5px solid var(--border); background: #fff; color: var(--text);
@@ -220,19 +254,23 @@
   }
   .multi-btn.active { border-color: var(--primary); background: #eff6ff; color: var(--primary-dark); }
 
+  /* Visual Step Cards with Large Directional Icons */
   .steps-carousel {
     display: flex; gap: 7px; overflow-x: auto; scroll-snap-type: x mandatory;
     padding: 2px 0 6px; -webkit-overflow-scrolling: touch;
   }
   .step-card {
-    flex: 0 0 82%; scroll-snap-align: start;
+    flex: 0 0 80%; scroll-snap-align: start;
     background: #fff; border: 1.5px solid var(--border); border-radius: 12px;
-    padding: 8px 10px; cursor: pointer;
+    padding: 8px 10px; cursor: pointer; display: flex; gap: 9px; align-items: flex-start;
   }
   .step-card.active { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(0,102,255,0.14); }
+  .step-ico {
+    width: 34px; height: 34px; border-radius: 10px; background: #eff6ff; color: var(--primary);
+    font-size: 18px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
   .step-num { font-size: 10.5px; font-weight: 800; color: var(--primary); text-transform: uppercase; }
-  .step-txt { font-size: 13px; font-weight: 700; margin-top: 2px; line-height: 1.32; }
-  .step-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .step-txt { font-size: 12.5px; font-weight: 700; margin-top: 2px; line-height: 1.32; }
 
   .numpad {
     display: none; grid-template-columns: repeat(4, 1fr); gap: 5px;
@@ -246,30 +284,72 @@
   .numpad button.pref { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
   .numpad button.go { background: var(--primary); color: #fff; border-color: var(--primary); }
 
+  /* Modals (QR, Show-to-Guest Fullscreen, Event Schedule) */
   .modal-backdrop {
-    position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,0.72);
-    display: none; align-items: center; justify-content: center; padding: 20px;
+    position: fixed; inset: 0; z-index: 60; background: rgba(11,25,44,0.82);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   }
   .modal-backdrop.open { display: flex; }
   .modal-card {
-    background: #fff; border-radius: 20px; padding: 18px; width: 100%; max-width: 330px;
-    text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    background: #fff; border-radius: 22px; padding: 18px; width: 100%; max-width: 360px;
+    max-height: 88vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    text-align: center; box-shadow: 0 20px 44px rgba(0,0,0,0.4);
   }
-  .modal-card h3 { margin: 0 0 5px; font-size: 16.5px; }
-  .modal-card p { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
-  #qr-canvas { width: 210px; height: 210px; image-rendering: pixelated; border: 8px solid #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
+  .modal-card h3 { margin: 0 0 5px; font-size: 17px; }
+  .modal-card p { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
   .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
-  .modal-actions button { flex: 1; height: 40px; border-radius: 11px; border: 1px solid var(--border); font-weight: 800; font-size: 13.5px; cursor: pointer; }
+  .modal-actions button { flex: 1; height: 42px; border-radius: 12px; border: 1px solid var(--border); font-weight: 800; font-size: 13.5px; cursor: pointer; }
   .modal-actions .btn-close { background: var(--primary); color: #fff; border: none; }
+
+  /* Show-to-Guest Fullscreen Card */
+  .guest-card { max-width: 400px; text-align: left; padding: 18px; }
+  .guest-code {
+    display: inline-block; background: #dc2626; color: #fff; font-size: 20px; font-weight: 900;
+    padding: 4px 12px; border-radius: 10px; margin-bottom: 6px;
+  }
+  .guest-name { font-size: 17px; font-weight: 800; color: #0f172a; line-height: 1.25; }
+  .guest-sentence {
+    margin-top: 12px; padding: 14px; border-radius: 14px;
+    background: #eff6ff; border: 2px solid #93c5fd;
+    font-size: 18px; font-weight: 800; color: #0f172a; line-height: 1.45;
+  }
+  .guest-steps-strip {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+  }
+  .guest-step-pill {
+    background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 9px;
+    padding: 5px 8px; font-size: 12.5px; font-weight: 800; color: #0f172a;
+  }
+  .guest-qr-wrap {
+    margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1;
+    display: flex; align-items: center; gap: 12px;
+  }
+  #guest-qr-canvas { width: 108px; height: 108px; image-rendering: pixelated; border: 4px solid #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); flex-shrink: 0; }
+  #qr-canvas { width: 210px; height: 210px; image-rendering: pixelated; border: 8px solid #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
+
+  /* Schedule Modal */
+  .sched-card { text-align: left; max-width: 390px; }
+  .sched-day {
+    border: 1px solid var(--border); border-radius: 12px; padding: 10px 11px; margin-bottom: 8px;
+    background: #f8fafc;
+  }
+  .sched-day.public { background: #ecfdf5; border-color: #6ee7b7; }
+  .sched-day-title { font-size: 13.5px; font-weight: 800; color: #0f172a; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+  .sched-tag { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px; background: #059669; color: #fff; }
+  .sched-list { margin: 0; padding-left: 16px; font-size: 12px; color: #334155; line-height: 1.45; }
 </style>
 </head>
 <body>
 
 <div class="top-bar">
-  <div class="brand-pill"><span class="brand-dot"></span><span id="top-origin-badge">VDE 2026 • Quầy TT 1</span></div>
-  <div class="seg-floor" role="tablist">
-    <button id="btn-floor-indoor" class="active" onclick="setFloor('indoor')">Trong nhà</button>
-    <button id="btn-floor-outdoor" onclick="setFloor('outdoor')">Ngoài trời</button>
+  <div class="brand-pill"><span class="brand-dot"></span><span id="top-origin-badge">VDE 2026 • Quầy 1</span></div>
+  <div class="top-right-group">
+    <button class="top-sched-btn" onclick="openSchedule()" title="Lịch sự kiện 10–13/12/2026">📅 Lịch</button>
+    <div class="seg-floor" role="tablist">
+      <button id="btn-floor-indoor" class="active" onclick="setFloor('indoor')">Trong nhà</button>
+      <button id="btn-floor-outdoor" onclick="setFloor('outdoor')">Ngoài trời</button>
+    </div>
   </div>
 </div>
 
@@ -296,7 +376,6 @@
 </div>
 
 <div class="sheet" id="sheet" data-snap="low">
-  <!-- Entire Top Region Supports Vertical Drag Up/Down -->
   <div id="sheet-drag-zone">
     <div class="sheet-handle-area" onclick="cycleSheetSnap()">
       <div class="sheet-handle"></div>
@@ -339,22 +418,22 @@
       <button class="go" onclick="padGo()">Đi →</button>
     </div>
 
-    <!-- Row 1: Quick Utility Chips -->
-    <div class="chip-row">
-      <button class="chip wc" onclick="routeNearestWC()">🚻 WC gần nhất</button>
-      <button class="chip" onclick="selectTarget('FOOD')">🍽️ Nhà ăn BTC</button>
-      <button class="chip" onclick="selectTarget('SEMINAR')">🎤 Hội thảo</button>
-      <button class="chip" onclick="selectTarget('MEETING')">🤝 Phòng họp</button>
-      <button class="chip" onclick="selectTarget('BTC')">🏛️ Ban Tổ chức</button>
-      <button class="chip" onclick="selectTarget('MEDIA')">📰 Báo chí</button>
-      <button class="chip" onclick="selectTarget('PHOTO')">📸 Photo Booth</button>
-      <button class="chip" onclick="selectTarget('A231')">Viettel</button>
-      <button class="chip" onclick="selectTarget('A151')">Bộ QP</button>
-      <button class="chip" onclick="selectTarget('B289')">MB Bank</button>
+    <!-- Auto-collapsed when viewing a route to maximize screen space -->
+    <div id="chips-wrapper">
+      <div class="chip-row" id="utility-chips">
+        <button class="chip wc" onclick="routeNearestWC()">🚻 WC gần nhất</button>
+        <button class="chip" onclick="selectTarget('FOOD')">🍽️ Nhà ăn BTC</button>
+        <button class="chip" onclick="selectTarget('SEMINAR')">🎤 Hội thảo</button>
+        <button class="chip" onclick="selectTarget('MEETING')">🤝 Phòng họp</button>
+        <button class="chip" onclick="selectTarget('BTC')">🏛️ Ban Tổ chức</button>
+        <button class="chip" onclick="selectTarget('MEDIA')">📰 Báo chí</button>
+        <button class="chip" onclick="selectTarget('PHOTO')">📸 Photo Booth</button>
+        <button class="chip" onclick="selectTarget('A231')">Viettel</button>
+        <button class="chip" onclick="selectTarget('A151')">Bộ QP</button>
+        <button class="chip" onclick="selectTarget('B289')">MB Bank</button>
+      </div>
+      <div class="chip-row" id="country-bar"></div>
     </div>
-
-    <!-- Row 2: Country Filter Chips -->
-    <div class="chip-row" id="country-bar"></div>
   </div>
 
   <div class="sheet-body" id="sheet-body">
@@ -364,6 +443,7 @@
   </div>
 </div>
 
+<!-- QR Share Modal -->
 <div class="modal-backdrop" id="qr-modal" onclick="if(event.target===this)closeQR()">
   <div class="modal-card">
     <h3>Quét QR nhận chỉ đường</h3>
@@ -377,13 +457,208 @@
   </div>
 </div>
 
+<!-- Show-to-Guest Fullscreen Multilingual Card Modal -->
+<div class="modal-backdrop" id="guest-modal" onclick="if(event.target===this)closeGuestView()">
+  <div class="modal-card guest-card">
+    <div class="lang-bar" id="guest-lang-bar" style="margin-top:0;margin-bottom:10px;"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+      <div>
+        <div class="guest-code" id="guest-code">A151</div>
+        <div class="guest-name" id="guest-name"></div>
+      </div>
+      <button class="route-close" onclick="closeGuestView()" title="Đóng">✕</button>
+    </div>
+    <div class="guest-sentence" id="guest-sentence"></div>
+    <div class="guest-steps-strip" id="guest-steps-strip"></div>
+    <div class="guest-qr-wrap">
+      <canvas id="guest-qr-canvas" width="108" height="108"></canvas>
+      <div>
+        <div style="font-size:13px;font-weight:800;color:#0f172a;" id="guest-qr-title">Scan to take map</div>
+        <div style="font-size:11.5px;color:#475569;margin-top:2px;" id="guest-qr-sub">Point iPhone Camera to open this route on your phone.</div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button id="guest-speak-btn" onclick="toggleSpeak()">🔊 Nghe / Listen</button>
+      <button class="btn-close" onclick="closeGuestView()">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- Official Event Schedule Modal (10–13/12/2026) -->
+<div class="modal-backdrop" id="sched-modal" onclick="if(event.target===this)closeSchedule()">
+  <div class="modal-card sched-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h3 style="margin:0;">📅 Chương trình Triển lãm 2026</h3>
+      <button class="route-close" onclick="closeSchedule()">✕</button>
+    </div>
+    <p style="margin-bottom:10px;">Sân bay Gia Lâm, Hà Nội • 31.700m² trong nhà • 24.000m² ngoài trời • 11.000m² trải nghiệm.</p>
+    <div class="sched-day">
+      <div class="sched-day-title"><span>Ngày 1: Thứ Năm, 10/12/2026</span></div>
+      <ul class="sched-list">
+        <li><b>08:00 – 09:00:</b> Đón tiếp các đoàn khách VIP trong nước và quốc tế.</li>
+        <li><b>09:00 – 10:30:</b> Lễ Khai mạc Triển lãm.</li>
+        <li><b>10:30 – 11:30:</b> Lãnh đạo cấp cao, Thủ trưởng BQP & đoàn VIP tham quan.</li>
+        <li><b>11:30 – 13:00:</b> Tiệc chào mừng.</li>
+        <li><b>13:00 – 17:00:</b> Trưng bày VKTBKT, sản phẩm CNQP, làm việc song phương, hội thảo chuyên đề.</li>
+      </ul>
+    </div>
+    <div class="sched-day">
+      <div class="sched-day-title"><span>Ngày 2: Thứ Sáu, 11/12/2026</span></div>
+      <ul class="sched-list">
+        <li><b>09:00 – 17:00:</b> Trưng bày VKTBKT, sản phẩm CNQP, lưỡng dụng & không gian Văn hóa Việt Nam; làm việc song phương; hội thảo chuyên đề.</li>
+      </ul>
+    </div>
+    <div class="sched-day public">
+      <div class="sched-day-title"><span>Ngày 3: Thứ Bảy, 12/12/2026</span><span class="sched-tag">Đón Nhân dân</span></div>
+      <ul class="sched-list">
+        <li><b>09:00 – 17:00:</b> Trưng bày sản phẩm, hội thảo chuyên đề, biểu diễn nghệ thuật. <b>Mở cửa đón Nhân dân vào tham quan.</b></li>
+      </ul>
+    </div>
+    <div class="sched-day public">
+      <div class="sched-day-title"><span>Ngày 4: Chủ Nhật, 13/12/2026</span><span class="sched-tag">Đón Nhân dân</span></div>
+      <ul class="sched-list">
+        <li><b>09:00 – 15:00:</b> Trưng bày sản phẩm, biểu diễn văn hóa nghệ thuật. <b>Mở cửa đón Nhân dân tham quan.</b></li>
+        <li><b>15:00:</b> Kết thúc Triển lãm.</li>
+      </ul>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-close" onclick="closeSchedule()">Đóng</button>
+    </div>
+  </div>
+</div>
+
 <script id="expo-data" type="application/json">{"countries": [{"code": "VN", "name": "Việt Nam", "flag": "🇻🇳"}, {"code": "RU", "name": "Nga", "flag": "🇷🇺"}, {"code": "US", "name": "Hoa Kỳ (Mỹ)", "flag": "🇺🇸"}, {"code": "FR", "name": "Pháp", "flag": "🇫🇷"}, {"code": "TR", "name": "Thổ Nhĩ Kỳ", "flag": "🇹🇷"}, {"code": "IT", "name": "Ý", "flag": "🇮🇹"}, {"code": "CZ", "name": "CH Séc", "flag": "🇨🇿"}, {"code": "JP", "name": "Nhật Bản", "flag": "🇯🇵"}, {"code": "IL", "name": "Israel", "flag": "🇮🇱"}, {"code": "IN", "name": "Ấn Độ", "flag": "🇮🇳"}, {"code": "KR", "name": "Hàn Quốc", "flag": "🇰🇷"}, {"code": "CN", "name": "Trung Quốc", "flag": "🇨🇳"}, {"code": "PL", "name": "Ba Lan", "flag": "🇵🇱"}, {"code": "GB", "name": "Anh", "flag": "🇬🇧"}, {"code": "DE", "name": "Đức", "flag": "🇩🇪"}, {"code": "CA", "name": "Canada", "flag": "🇨🇦"}, {"code": "ES", "name": "Tây Ban Nha", "flag": "🇪🇸"}, {"code": "SK", "name": "Slovakia", "flag": "🇸🇰"}, {"code": "BY", "name": "Belarus", "flag": "🇧🇾"}, {"code": "BR", "name": "Brazil", "flag": "🇧🇷"}, {"code": "SG", "name": "Singapore", "flag": "🇸🇬"}, {"code": "IR", "name": "Iran", "flag": "🇮🇷"}, {"code": "LA", "name": "Lào", "flag": "🇱🇦"}, {"code": "PK", "name": "Pakistan", "flag": "🇵🇰"}, {"code": "MM", "name": "Myanmar", "flag": "🇲🇲"}, {"code": "BG", "name": "Bulgaria", "flag": "🇧🇬"}, {"code": "MY", "name": "Malaysia", "flag": "🇲🇾"}, {"code": "NL", "name": "Hà Lan", "flag": "🇳🇱"}, {"code": "SE", "name": "Thụy Điển", "flag": "🇸🇪"}, {"code": "INT", "name": "Khác / Quốc tế", "flag": "🌐"}], "indoor": {"width": 2400, "height": 806, "img": "./assets/map-indoor.jpg", "booths": [{"id": "INFO1", "name": "Quầy Thông Tin 1 (Cổng nối Nhà A – Nhà B)", "en": "Information 1 (Hall A–B Junction)", "zone": "Quầy Thông Tin", "floor": "indoor", "x": 1354, "y": 290, "w": 68, "h": 34, "node": "n_info1", "countries": ["VN"], "side": "S", "isInfo": 1}, {"id": "INFO2", "name": "Quầy Thông Tin 2 (Giữa Nhà A – Trước Viettel)", "en": "Information 2 (South Hall A / Viettel)", "zone": "Quầy Thông Tin", "floor": "indoor", "x": 964, "y": 312, "w": 64, "h": 30, "node": "n_info2", "countries": ["VN"], "side": "S", "isInfo": 2}, {"id": "INFO3", "name": "Quầy Thông Tin 3 (Tây Nhà A – Trước Khu US/A72)", "en": "Information 3 (West Hall A / A72)", "zone": "Quầy Thông Tin", "floor": "indoor", "x": 382, "y": 312, "w": 64, "h": 30, "node": "n_info3", "countries": ["VN"], "side": "S", "isInfo": 3}, {"id": "A01", "name": "Gian hàng A01", "en": "Booth A01", "zone": "Nhà A", "floor": "indoor", "x": 80, "y": 240, "w": 24, "h": 68, "node": "n_a_c0_bot", "countries": ["INT"], "side": "E"}, {"id": "A05", "name": "EM&E Group", "en": "EM&E Group", "zone": "Nhà A", "floor": "indoor", "x": 80, "y": 148, "w": 24, "h": 86, "node": "n_a_c0_mid", "countries": ["ES"], "side": "E"}, {"id": "A07", "name": "BAE Systems / EASAT / Air Rescue / Supacat / UK MOD / Instro Precision", "en": "UK Pavilion (BAE Systems / EASAT / Supacat)", "zone": "Nhà A", "floor": "indoor", "x": 118, "y": 240, "w": 62, "h": 68, "node": "n_a_c1_bot", "countries": ["GB"], "side": "E"}, {"id": "A13", "name": "Công ty CP Giải pháp Kỹ thuật Việt", "en": "Viet Technical Solutions JSC", "zone": "Nhà A", "floor": "indoor", "x": 118, "y": 152, "w": 30, "h": 70, "node": "n_a_c1_mid", "countries": ["VN"], "side": "W"}, {"id": "A14", "name": "Công ty CP Tập đoàn OSB", "en": "OSB Group JSC", "zone": "Nhà A", "floor": "indoor", "x": 148, "y": 152, "w": 32, "h": 70, "node": "n_a_c1_mid", "countries": ["VN"], "side": "E"}, {"id": "A19", "name": "Gian hàng A19", "en": "Booth A19", "zone": "Nhà A", "floor": "indoor", "x": 110, "y": 68, "w": 32, "h": 44, "node": "n_a_c1_top", "countries": ["INT"], "side": "S"}, {"id": "A20", "name": "Tomer", "en": "Tomer", "zone": "Nhà A", "floor": "indoor", "x": 144, "y": 68, "w": 36, "h": 44, "node": "n_a_c1_top", "countries": ["IL"], "side": "S"}, {"id": "A24", "name": "Rafael Advanced Defense Systems Ltd", "en": "Rafael Advanced Defense Systems", "zone": "Nhà A", "floor": "indoor", "x": 196, "y": 240, "w": 70, "h": 68, "node": "n_a_c2_bot", "countries": ["IL"], "side": "E"}, {"id": "A30", "name": "Khu Nhật Bản (ATLA, IHI, Mitsufuji, Toshiba, Hytec Inter, Yanmar, Sky Perfect JSAT)", "en": "Japan Pavilion (ATLA, IHI, Toshiba, Hytec Inter...)", "zone": "Nhà A", "floor": "indoor", "x": 196, "y": 152, "w": 70, "h": 70, "node": "n_a_c2_mid", "countries": ["JP"], "side": "E"}, {"id": "A35", "name": "Indra Group", "en": "Indra Group", "zone": "Nhà A", "floor": "indoor", "x": 186, "y": 68, "w": 26, "h": 44, "node": "n_a_c2_top", "countries": ["ES"], "side": "S"}, {"id": "A50", "name": "Công ty CP Công nghệ S9", "en": "S9 Technology JSC", "zone": "Nhà A", "floor": "indoor", "x": 213, "y": 68, "w": 26, "h": 44, "node": "n_a_c2_top", "countries": ["VN"], "side": "S"}, {"id": "A51", "name": "Công ty CP Đầu tư CETECH", "en": "CETECH Investment JSC", "zone": "Nhà A", "floor": "indoor", "x": 240, "y": 68, "w": 26, "h": 44, "node": "n_a_c2_top", "countries": ["VN"], "side": "S"}, {"id": "A55", "name": "Israel Aerospace Industries (IAI)", "en": "Israel Aerospace Industries", "zone": "Nhà A", "floor": "indoor", "x": 300, "y": 240, "w": 60, "h": 68, "node": "n_a_c3_bot", "countries": ["IL"], "side": "W"}, {"id": "A56", "name": "TRD Systems Pte Ltd", "en": "TRD Systems Pte Ltd", "zone": "Nhà A", "floor": "indoor", "x": 300, "y": 204, "w": 60, "h": 34, "node": "n_a_c3_mid", "countries": ["SG"], "side": "W"}, {"id": "A62", "name": "Deschamps / Lacroix / Zodiac Milpro / DIXI Microtechniques", "en": "Deschamps / Lacroix / Zodiac Milpro", "zone": "Nhà A", "floor": "indoor", "x": 330, "y": 150, "w": 30, "h": 50, "node": "n_a_c3_mid", "countries": ["FR"], "side": "E"}, {"id": "A63", "name": "Naval Group (Khu Pháp)", "en": "Naval Group (France Pavilion)", "zone": "Nhà A", "floor": "indoor", "x": 300, "y": 150, "w": 30, "h": 50, "node": "n_a_c3_mid", "countries": ["FR"], "side": "W"}, {"id": "A67", "name": "GICAN / SeaOwl / Sillinger / Delair", "en": "GICAN / SeaOwl / Sillinger / Delair", "zone": "Nhà A", "floor": "indoor", "x": 300, "y": 68, "w": 29, "h": 44, "node": "n_a_c3_top", "countries": ["FR"], "side": "S"}, {"id": "A89", "name": "Gian hàng A89 (R&D / Proengin)", "en": "Booth A89", "zone": "Nhà A", "floor": "indoor", "x": 330, "y": 68, "w": 30, "h": 44, "node": "n_a_c3_top", "countries": ["FR"], "side": "S"}, {"id": "A72", "name": "Lockheed Martin (Khu US)", "en": "Lockheed Martin (US Pavilion)", "zone": "Nhà A", "floor": "indoor", "x": 374, "y": 242, "w": 42, "h": 66, "node": "n_a_c4_bot", "countries": ["US"], "side": "E"}, {"id": "A75", "name": "L3Harris Technologies", "en": "L3Harris Technologies", "zone": "Nhà A", "floor": "indoor", "x": 374, "y": 214, "w": 21, "h": 28, "node": "n_a_c4_mid", "countries": ["US"], "side": "W"}, {"id": "A76", "name": "Echodyne", "en": "Echodyne", "zone": "Nhà A", "floor": "indoor", "x": 395, "y": 214, "w": 21, "h": 28, "node": "n_a_c4_mid", "countries": ["US"], "side": "E"}, {"id": "A80", "name": "KNDS", "en": "KNDS", "zone": "Nhà A", "floor": "indoor", "x": 374, "y": 176, "w": 42, "h": 24, "node": "n_a_c4_mid", "countries": ["FR", "DE"], "side": "E"}, {"id": "A83", "name": "Thales (Khu Pháp)", "en": "Thales (France Pavilion)", "zone": "Nhà A", "floor": "indoor", "x": 374, "y": 150, "w": 42, "h": 26, "node": "n_a_c4_mid", "countries": ["FR"], "side": "E"}, {"id": "A91", "name": "Gian hàng A91", "en": "Booth A91", "zone": "Nhà A", "floor": "indoor", "x": 374, "y": 68, "w": 42, "h": 44, "node": "n_a_c4_top", "countries": ["INT"], "side": "S"}, {"id": "A95", "name": "Shield AI", "en": "Shield AI", "zone": "Nhà A", "floor": "indoor", "x": 430, "y": 268, "w": 40, "h": 40, "node": "n_a_c5_bot", "countries": ["US"], "side": "E"}, {"id": "A98", "name": "Anduril", "en": "Anduril", "zone": "Nhà A", "floor": "indoor", "x": 450, "y": 240, "w": 20, "h": 28, "node": "n_a_c5_bot", "countries": ["US"], "side": "E"}, {"id": "A99", "name": "RTX / Solipsys Corporation / Pratt & Whitney", "en": "RTX / Solipsys / Pratt & Whitney", "zone": "Nhà A", "floor": "indoor", "x": 430, "y": 240, "w": 20, "h": 28, "node": "n_a_c5_bot", "countries": ["US"], "side": "W"}, {"id": "A100", "name": "Inertial Labs", "en": "Inertial Labs", "zone": "Nhà A", "floor": "indoor", "x": 448, "y": 212, "w": 22, "h": 28, "node": "n_a_c5_mid", "countries": ["US"], "side": "E"}, {"id": "A103", "name": "Bell Textron / Textron Aviation Defense", "en": "Bell Textron / Textron", "zone": "Nhà A", "floor": "indoor", "x": 430, "y": 176, "w": 40, "h": 24, "node": "n_a_c5_mid", "countries": ["US"], "side": "E"}, {"id": "A105", "name": "Honeywell Aerospace / S3 AeroDefense", "en": "Honeywell Aerospace", "zone": "Nhà A", "floor": "indoor", "x": 430, "y": 150, "w": 40, "h": 26, "node": "n_a_c5_mid", "countries": ["US"], "side": "E"}, {"id": "A107", "name": "NHIndustries", "en": "NHIndustries", "zone": "Nhà A", "floor": "indoor", "x": 430, "y": 68, "w": 40, "h": 44, "node": "n_a_c5_top", "countries": ["FR", "DE", "IT"], "side": "S"}, {"id": "A111", "name": "ASELSAN", "en": "ASELSAN", "zone": "Nhà A", "floor": "indoor", "x": 505, "y": 224, "w": 53, "h": 84, "node": "n_a_c6_bot", "countries": ["TR"], "side": "W"}, {"id": "A127", "name": "Gian hàng A127", "en": "Booth A127", "zone": "Nhà A", "floor": "indoor", "x": 560, "y": 224, "w": 52, "h": 84, "node": "n_a_c6_bot", "countries": ["INT"], "side": "E"}, {"id": "A117", "name": "Gokturk Defense Industry", "en": "Gokturk Defense", "zone": "Nhà A", "floor": "indoor", "x": 505, "y": 136, "w": 107, "h": 70, "node": "n_a_c6_mid", "countries": ["TR"], "side": "E"}, {"id": "A124", "name": "PGZ / Mesko / Huta Stalowa Wola / Fabryka Broni / Rosomak / Dezamet / PIT-Radwar / ZM Tarnow", "en": "Poland Pavilion (PGZ / Mesko / HSW / Rosomak)", "zone": "Nhà A", "floor": "indoor", "x": 505, "y": 68, "w": 107, "h": 52, "node": "n_a_c6_top", "countries": ["PL"], "side": "S"}, {"id": "A151", "name": "Bộ Quốc phòng Việt Nam (TCCNQP, Ba Sơn, Sông Thu, Viện Vũ khí, Nhà máy Z111–Z195...)", "en": "Vietnam Ministry of National Defence", "zone": "Nhà A", "floor": "indoor", "x": 632, "y": 68, "w": 144, "h": 240, "node": "n_a_bqp", "countries": ["VN"], "side": "S", "landmark": true}, {"id": "A169", "name": "Khu Nga (A169) – Rosoboronexport / Almaz-Antey / Kalashnikov / Rubin / Sevmash", "en": "Russia Pavilion (A169) – Rosoboronexport / Almaz-Antey", "zone": "Nhà A", "floor": "indoor", "x": 790, "y": 242, "w": 125, "h": 66, "node": "n_a_rus_bot", "countries": ["RU"], "side": "E"}, {"id": "A178", "name": "Khu Nga (A178) – Rosoboronexport / TECAPRO / Zvyozdochka / Shvabe", "en": "Russia Pavilion (A178) – Rosoboronexport / TECAPRO", "zone": "Nhà A", "floor": "indoor", "x": 790, "y": 146, "w": 125, "h": 80, "node": "n_a_rus_mid", "countries": ["RU", "VN"], "side": "E"}, {"id": "A187", "name": "Khu Nga (A187) – Rosoboronexport / Nevskoe / Severnoye / Tactical Missiles", "en": "Russia Pavilion (A187) – Rosoboronexport / Nevskoe", "zone": "Nhà A", "floor": "indoor", "x": 790, "y": 68, "w": 125, "h": 58, "node": "n_a_rus_top", "countries": ["RU"], "side": "E"}, {"id": "A231", "name": "Tập đoàn Công nghiệp - Viễn thông Quân đội (VIETTEL)", "en": "Viettel Group", "zone": "Nhà A", "floor": "indoor", "x": 956, "y": 106, "w": 174, "h": 202, "node": "n_a_viettel", "countries": ["VN"], "side": "S", "landmark": true}, {"id": "A246", "name": "Gian hàng A246", "en": "Booth A246", "zone": "Nhà A", "floor": "indoor", "x": 956, "y": 66, "w": 20, "h": 30, "node": "n_a_vt_top", "countries": ["INT"], "side": "S"}, {"id": "A245", "name": "Công ty CP Tập đoàn Công nghệ EPI", "en": "EPI Technology Group", "zone": "Nhà A", "floor": "indoor", "x": 976, "y": 66, "w": 20, "h": 30, "node": "n_a_vt_top", "countries": ["VN"], "side": "S"}, {"id": "A247", "name": "Foerster Group", "en": "Foerster Group", "zone": "Nhà A", "floor": "indoor", "x": 996, "y": 66, "w": 18, "h": 30, "node": "n_a_vt_top", "countries": ["DE"], "side": "S"}, {"id": "A248", "name": "PEI-Genesis", "en": "PEI-Genesis", "zone": "Nhà A", "floor": "indoor", "x": 1014, "y": 66, "w": 18, "h": 30, "node": "n_a_vt_top", "countries": ["US"], "side": "S"}, {"id": "A249", "name": "Công ty TNHH Phát triển Thương mại Hải Phương", "en": "Hai Phuong Trading", "zone": "Nhà A", "floor": "indoor", "x": 1032, "y": 66, "w": 26, "h": 30, "node": "n_a_vt_top", "countries": ["VN"], "side": "S"}, {"id": "A251", "name": "Công ty TNHH Máy & Thiết bị Thuận Thành", "en": "Thuan Thanh Equipment", "zone": "Nhà A", "floor": "indoor", "x": 1058, "y": 66, "w": 18, "h": 30, "node": "n_a_vt_top", "countries": ["VN"], "side": "S"}, {"id": "A252", "name": "Công ty CP Tư vấn & Dịch vụ Công nghệ ASIC", "en": "ASIC Technology JSC", "zone": "Nhà A", "floor": "indoor", "x": 1076, "y": 66, "w": 18, "h": 30, "node": "n_a_vt_top", "countries": ["VN"], "side": "S"}, {"id": "A253", "name": "Công ty CP Thiết bị Công nghệ cao Delta Việt Nam", "en": "Delta Vietnam Hi-Tech", "zone": "Nhà A", "floor": "indoor", "x": 1094, "y": 66, "w": 18, "h": 30, "node": "n_a_vt_top", "countries": ["VN"], "side": "S"}, {"id": "A254", "name": "Công ty ATK Pacific", "en": "ATK Pacific", "zone": "Nhà A", "floor": "indoor", "x": 1112, "y": 66, "w": 18, "h": 30, "node": "n_a_vt_top", "countries": ["VN"], "side": "S"}, {"id": "A295", "name": "ROKETSAN", "en": "ROKETSAN", "zone": "Nhà A", "floor": "indoor", "x": 1172, "y": 242, "w": 72, "h": 66, "node": "n_a_e1_bot", "countries": ["TR"], "side": "W"}, {"id": "A301", "name": "MKE", "en": "MKE", "zone": "Nhà A", "floor": "indoor", "x": 1172, "y": 138, "w": 58, "h": 86, "node": "n_a_e1_mid", "countries": ["TR"], "side": "W"}, {"id": "A302", "name": "Công ty TNHH Giải pháp Chiến lược ANVI", "en": "ANVI Strategic Solutions", "zone": "Nhà A", "floor": "indoor", "x": 1230, "y": 194, "w": 46, "h": 30, "node": "n_a_e2_mid", "countries": ["VN"], "side": "E"}, {"id": "A303", "name": "Gian hàng A303", "en": "Booth A303", "zone": "Nhà A", "floor": "indoor", "x": 1230, "y": 138, "w": 46, "h": 56, "node": "n_a_e2_mid", "countries": ["INT"], "side": "E"}, {"id": "A307", "name": "Turkish Aerospace (TUSAŞ)", "en": "Turkish Aerospace", "zone": "Nhà A", "floor": "indoor", "x": 1172, "y": 68, "w": 104, "h": 50, "node": "n_a_e1_top", "countries": ["TR"], "side": "S"}, {"id": "A312", "name": "Katmerciler", "en": "Katmerciler", "zone": "Nhà A", "floor": "indoor", "x": 1244, "y": 242, "w": 32, "h": 66, "node": "n_a_e2_bot", "countries": ["TR"], "side": "E"}, {"id": "A335", "name": "Sarsilmaz Silah San. AS", "en": "Sarsilmaz", "zone": "Nhà A", "floor": "indoor", "x": 1294, "y": 242, "w": 52, "h": 66, "node": "n_a_e2_bot", "countries": ["TR"], "side": "W"}, {"id": "A344", "name": "HAVELSAN", "en": "HAVELSAN", "zone": "Nhà A", "floor": "indoor", "x": 1294, "y": 176, "w": 52, "h": 48, "node": "n_a_e2_mid", "countries": ["TR"], "side": "W"}, {"id": "A345", "name": "ATESCI", "en": "ATESCI", "zone": "Nhà A", "floor": "indoor", "x": 1294, "y": 138, "w": 52, "h": 38, "node": "n_a_e2_mid", "countries": ["TR"], "side": "W"}, {"id": "A353", "name": "Rolls-Royce Solutions Asia", "en": "Rolls-Royce Solutions Asia", "zone": "Nhà A", "floor": "indoor", "x": 1294, "y": 68, "w": 52, "h": 50, "node": "n_a_e2_top", "countries": ["GB", "DE"], "side": "S"}, {"id": "B01", "name": "BrahMos Aerospace", "en": "BrahMos Aerospace", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1430, "y": 242, "w": 34, "h": 66, "node": "n_bn1_bot", "countries": ["IN", "RU"], "side": "E"}, {"id": "B07", "name": "STM", "en": "STM", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1430, "y": 164, "w": 34, "h": 56, "node": "n_bn1_mid", "countries": ["TR"], "side": "E"}, {"id": "B11", "name": "LPP / Novicom / PAMA / JISR", "en": "LPP / Novicom / PAMA / JISR", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1430, "y": 102, "w": 34, "h": 46, "node": "n_bn1_top", "countries": ["CZ", "VN"], "side": "E"}, {"id": "B15", "name": "Tổng Công ty Kinh tế Kỹ thuật CNQP (GAET)", "en": "GAET", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1482, "y": 242, "w": 54, "h": 66, "node": "n_bn1_bot", "countries": ["VN"], "side": "W"}, {"id": "B24", "name": "Meteksan", "en": "Meteksan", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1482, "y": 192, "w": 54, "h": 28, "node": "n_bn1_mid", "countries": ["TR"], "side": "W"}, {"id": "B25", "name": "CTY TNHH Giải pháp Đầu tư Ưu Việt", "en": "Uu Viet Investment Solutions", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1482, "y": 164, "w": 54, "h": 28, "node": "n_bn1_mid", "countries": ["VN"], "side": "W"}, {"id": "B30", "name": "Bharat Electronics Limited (BEL)", "en": "Bharat Electronics Limited", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1482, "y": 102, "w": 27, "h": 46, "node": "n_bn1_top", "countries": ["IN"], "side": "W"}, {"id": "B31", "name": "Công ty TNHH Thế Kỷ", "en": "Century Co., Ltd", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1509, "y": 102, "w": 27, "h": 46, "node": "n_bn1_top", "countries": ["VN"], "side": "S"}, {"id": "B36", "name": "Czech Embassy / PBS Group / EVPU / KBP / DSS", "en": "Czech Pavilion (PBS / EVPU / KBP)", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1554, "y": 242, "w": 36, "h": 66, "node": "n_bn2_bot", "countries": ["CZ"], "side": "E"}, {"id": "B42", "name": "Colt CZ Group / Ceska Zbrojovka (CZ)", "en": "Colt CZ Group", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1554, "y": 164, "w": 36, "h": 56, "node": "n_bn2_mid", "countries": ["CZ"], "side": "E"}, {"id": "B46", "name": "EMCO Ltd", "en": "EMCO Ltd", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1554, "y": 102, "w": 36, "h": 46, "node": "n_bn2_top", "countries": ["BG"], "side": "E"}, {"id": "B50", "name": "Tập đoàn HTI / Axon / B&T USA / Secupro / MH Service / Aeronautics", "en": "HTI Group / Axon / B&T USA", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1626, "y": 242, "w": 36, "h": 66, "node": "n_bn2_bot", "countries": ["VN", "US", "NL"], "side": "W"}, {"id": "B56", "name": "Excalibur Army / Excalibur International / MSM / RT Global", "en": "Excalibur Army / MSM", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1626, "y": 138, "w": 36, "h": 82, "node": "n_bn2_mid", "countries": ["CZ", "SK"], "side": "W"}, {"id": "B62", "name": "Inmatech", "en": "Inmatech", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1626, "y": 102, "w": 36, "h": 22, "node": "n_bn2_top", "countries": ["INT"], "side": "S"}, {"id": "B64", "name": "Safran / Liebherr / Rohde & Schwarz / Daktronics / Crestron / Sony / Quantum-Systems / Kymeta / Newcon / OSI / Pals / RTSYS / UVS", "en": "Safran / Liebherr / Rohde & Schwarz / Sony", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1678, "y": 242, "w": 54, "h": 66, "node": "n_bn3_bot", "countries": ["FR", "DE", "US", "JP"], "side": "E"}, {"id": "B73", "name": "Aero Vodochody / ERA / Omnipol / Aircraft Industries / Mesit", "en": "Aero Vodochody / ERA / Omnipol", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1678, "y": 138, "w": 54, "h": 82, "node": "n_bn3_mid", "countries": ["CZ"], "side": "E"}, {"id": "B81", "name": "Camero-Tech / Israel Weapon Industries (IWI)", "en": "Camero-Tech / IWI", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1678, "y": 102, "w": 24, "h": 22, "node": "n_bn3_top", "countries": ["IL"], "side": "S"}, {"id": "B83", "name": "Key Options", "en": "Key Options", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1702, "y": 102, "w": 16, "h": 22, "node": "n_bn3_top", "countries": ["INT"], "side": "S"}, {"id": "B84", "name": "Công ty TNHH Dịch vụ Kỹ thuật Ngô Phan", "en": "Ngo Phan Technical Services", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1718, "y": 96, "w": 16, "h": 24, "node": "n_bn3_top", "countries": ["VN"], "side": "S"}, {"id": "B85", "name": "ST Engineering", "en": "ST Engineering", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1750, "y": 242, "w": 36, "h": 66, "node": "n_bn3_bot", "countries": ["SG"], "side": "W"}, {"id": "B91", "name": "Arsenal", "en": "Arsenal", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1750, "y": 178, "w": 36, "h": 42, "node": "n_bn3_mid", "countries": ["BG"], "side": "W"}, {"id": "B95", "name": "Vitzrocell", "en": "Vitzrocell", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1750, "y": 138, "w": 36, "h": 38, "node": "n_bn3_mid", "countries": ["KR"], "side": "W"}, {"id": "B96", "name": "Gian hàng B96", "en": "Booth B96", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1750, "y": 104, "w": 18, "h": 20, "node": "n_bn3_top", "countries": ["INT"], "side": "S"}, {"id": "B97", "name": "GFM GmbH", "en": "GFM GmbH", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1758, "y": 94, "w": 16, "h": 14, "node": "n_bn3_top", "countries": ["DE"], "side": "S"}, {"id": "B98", "name": "Liquid Gas", "en": "Liquid Gas", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1768, "y": 104, "w": 18, "h": 20, "node": "n_bn3_top", "countries": ["INT"], "side": "S"}, {"id": "B99", "name": "Kaiser-SGI", "en": "Kaiser-SGI", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1822, "y": 276, "w": 34, "h": 32, "node": "n_bn4_bot", "countries": ["SG"], "side": "E"}, {"id": "B103", "name": "Green Optics", "en": "Green Optics", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1822, "y": 242, "w": 34, "h": 34, "node": "n_bn4_bot", "countries": ["KR"], "side": "E"}, {"id": "B105", "name": "Transmobile", "en": "Transmobile", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1822, "y": 178, "w": 34, "h": 42, "node": "n_bn4_mid", "countries": ["INT"], "side": "E"}, {"id": "B109", "name": "Opticoelectron", "en": "Opticoelectron", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1840, "y": 138, "w": 16, "h": 38, "node": "n_bn4_mid", "countries": ["BG"], "side": "E"}, {"id": "B110", "name": "Công ty CP Việt Nam Graphene Global (VGG)", "en": "Vietnam Graphene Global", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1822, "y": 138, "w": 18, "h": 38, "node": "n_bn4_mid", "countries": ["VN"], "side": "W"}, {"id": "B111", "name": "Gian hàng B111", "en": "Booth B111", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1822, "y": 102, "w": 34, "h": 22, "node": "n_bn4_top", "countries": ["INT"], "side": "S"}, {"id": "B113", "name": "C6ISR", "en": "C6ISR", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1874, "y": 242, "w": 54, "h": 66, "node": "n_bn4_bot", "countries": ["INT"], "side": "W"}, {"id": "B114", "name": "Gian hàng B114", "en": "Booth B114", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1874, "y": 102, "w": 18, "h": 22, "node": "n_bn4_top", "countries": ["INT"], "side": "S"}, {"id": "B122", "name": "Promax", "en": "Promax", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1874, "y": 178, "w": 27, "h": 42, "node": "n_bn4_mid", "countries": ["INT"], "side": "W"}, {"id": "B124", "name": "Công ty TNHH Công nghệ DICOM", "en": "DICOM Technology", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1901, "y": 178, "w": 27, "h": 42, "node": "n_bn4_mid", "countries": ["VN"], "side": "E"}, {"id": "B128", "name": "International Armored Group (IAG)", "en": "International Armored Group", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1910, "y": 138, "w": 18, "h": 38, "node": "n_bn4_mid", "countries": ["US", "INT"], "side": "E"}, {"id": "B129", "name": "Satlantis", "en": "Satlantis", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1892, "y": 138, "w": 18, "h": 38, "node": "n_bn4_mid", "countries": ["ES"], "side": "S"}, {"id": "B130", "name": "Meds Technologies", "en": "Meds Technologies", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1874, "y": 138, "w": 18, "h": 38, "node": "n_bn4_mid", "countries": ["INT"], "side": "W"}, {"id": "B131", "name": "Gian hàng B131", "en": "Booth B131", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1892, "y": 102, "w": 18, "h": 22, "node": "n_bn4_top", "countries": ["INT"], "side": "S"}, {"id": "B133", "name": "Proforce Group", "en": "Proforce Group", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1910, "y": 102, "w": 18, "h": 22, "node": "n_bn4_top", "countries": ["INT"], "side": "S"}, {"id": "B134", "name": "FEINDEF / Oesia / TEDAE / Instalaza", "en": "Spain Pavilion (FEINDEF / Oesia / TEDAE)", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1944, "y": 276, "w": 38, "h": 32, "node": "n_bn5_bot", "countries": ["ES"], "side": "E"}, {"id": "B135", "name": "SK Tools Trading Pte Ltd", "en": "SK Tools Trading", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1964, "y": 96, "w": 18, "h": 28, "node": "n_bn5_top", "countries": ["SG"], "side": "E"}, {"id": "B138", "name": "I3System", "en": "I3System", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1944, "y": 242, "w": 38, "h": 34, "node": "n_bn5_bot", "countries": ["KR"], "side": "E"}, {"id": "B140", "name": "Filpal", "en": "Filpal", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1944, "y": 178, "w": 38, "h": 42, "node": "n_bn5_mid", "countries": ["MY"], "side": "E"}, {"id": "B144", "name": "Invisio", "en": "Invisio", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1944, "y": 138, "w": 19, "h": 38, "node": "n_bn5_mid", "countries": ["SE"], "side": "W"}, {"id": "B145", "name": "Apps-Connect", "en": "Apps-Connect", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1963, "y": 138, "w": 19, "h": 38, "node": "n_bn5_mid", "countries": ["SG"], "side": "E"}, {"id": "B146", "name": "X-Beam", "en": "X-Beam", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1944, "y": 110, "w": 20, "h": 14, "node": "n_bn5_top", "countries": ["INT"], "side": "S"}, {"id": "B147", "name": "Elmas Defense", "en": "Elmas Defense", "zone": "Nhà B (Bắc)", "floor": "indoor", "x": 1944, "y": 96, "w": 20, "h": 14, "node": "n_bn5_top", "countries": ["INT"], "side": "S"}, {"id": "B151", "name": "Leonardo", "en": "Leonardo", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1414, "y": 372, "w": 34, "h": 46, "node": "n_bs1_top", "countries": ["IT"], "side": "E"}, {"id": "B157", "name": "Larsen & Toubro Limited", "en": "Larsen & Toubro", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1414, "y": 424, "w": 34, "h": 44, "node": "n_bs1_mid", "countries": ["IN"], "side": "E"}, {"id": "B176", "name": "Neo Power", "en": "Neo Power", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1464, "y": 372, "w": 36, "h": 46, "node": "n_bs1_top", "countries": ["INT"], "side": "W"}, {"id": "B180", "name": "Khu Ý (ITA, Fincantieri, ELT, Metasensing, RINA, ICS, Eldes, Explorer Cases, Novamarine, Zenita)", "en": "Italy Pavilion (ITA, Fincantieri, ELT, RINA...)", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1516, "y": 372, "w": 78, "h": 46, "node": "n_bs2_top", "countries": ["IT"], "side": "N"}, {"id": "B183", "name": "Temix Group", "en": "Temix Group", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1516, "y": 424, "w": 78, "h": 44, "node": "n_bs2_mid", "countries": ["IT"], "side": "S"}, {"id": "B229", "name": "Khu Bộ Công an / Cục CN An ninh / Mobifone / MK Group / Nam Triều / Thanh Bình / PCCC / Học viện PCCC / CSGT", "en": "Vietnam Ministry of Public Security / Mobifone / MK / Nam Trieu", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1610, "y": 372, "w": 134, "h": 96, "node": "n_bs2_top", "countries": ["VN"], "side": "N", "landmark": true}, {"id": "B277", "name": "MK Dynamics", "en": "MK Dynamics", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1760, "y": 372, "w": 54, "h": 96, "node": "n_bs3_top", "countries": ["VN"], "side": "N"}, {"id": "B295", "name": "Gian hàng B295", "en": "Booth B295", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1830, "y": 372, "w": 54, "h": 52, "node": "n_bs3_top", "countries": ["INT"], "side": "N"}, {"id": "B301", "name": "Godosphere", "en": "Godosphere", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1830, "y": 426, "w": 26, "h": 42, "node": "n_bs3_mid", "countries": ["INT"], "side": "S"}, {"id": "B302", "name": "Công ty TNHH ACI Communications Việt Nam", "en": "ACI Communications Vietnam", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1856, "y": 426, "w": 28, "h": 42, "node": "n_bs4_mid", "countries": ["VN"], "side": "S"}, {"id": "B319", "name": "Gian hàng B319", "en": "Booth B319", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1900, "y": 372, "w": 20, "h": 44, "node": "n_bs4_top", "countries": ["INT"], "side": "W"}, {"id": "B320", "name": "KOTRA", "en": "KOTRA", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1920, "y": 372, "w": 18, "h": 44, "node": "n_bs4_top", "countries": ["KR"], "side": "N"}, {"id": "B325", "name": "Plath", "en": "Plath", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1920, "y": 416, "w": 18, "h": 26, "node": "n_bs4_mid", "countries": ["DE"], "side": "S"}, {"id": "B326", "name": "Global Safety", "en": "Global Safety", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1900, "y": 442, "w": 38, "h": 26, "node": "n_bs4_mid", "countries": ["INT"], "side": "S"}, {"id": "B321", "name": "Agency Alan", "en": "Agency Alan", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1952, "y": 372, "w": 52, "h": 44, "node": "n_bs4_top", "countries": ["INT"], "side": "N"}, {"id": "B322", "name": "Công ty TNHH Kỹ thuật Benta", "en": "Benta Engineering", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1980, "y": 416, "w": 24, "h": 26, "node": "n_bs5_mid", "countries": ["VN"], "side": "E"}, {"id": "B324", "name": "Pertsol", "en": "Pertsol", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1980, "y": 442, "w": 24, "h": 26, "node": "n_bs5_mid", "countries": ["IN"], "side": "S"}, {"id": "B327", "name": "Ủy viên Thương mại Canada / General Dynamics / INKAS / Quantropi / RSAT / Xypex / Benson Hunt / SOTI", "en": "Canada Pavilion (GDMS / INKAS / Quantropi)", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1952, "y": 442, "w": 28, "h": 26, "node": "n_bs4_mid", "countries": ["CA"], "side": "S"}, {"id": "B341", "name": "Công ty TNHH CITA Technology", "en": "CITA Technology", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2020, "y": 372, "w": 24, "h": 14, "node": "n_bs5_top", "countries": ["VN"], "side": "W"}, {"id": "B342", "name": "Công ty TNHH Hytec Inter (Nhà B)", "en": "Hytec Inter (Hall B)", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2020, "y": 386, "w": 24, "h": 16, "node": "n_bs5_top", "countries": ["JP"], "side": "W"}, {"id": "B344", "name": "Rolatube Technology", "en": "Rolatube Technology", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2044, "y": 402, "w": 16, "h": 16, "node": "n_bs5_mid", "countries": ["GB"], "side": "E"}, {"id": "B345", "name": "Argosdyne", "en": "Argosdyne", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2020, "y": 402, "w": 24, "h": 32, "node": "n_bs5_mid", "countries": ["KR"], "side": "W"}, {"id": "B350", "name": "Công ty TNHH PNK", "en": "PNK Co., Ltd", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2044, "y": 434, "w": 16, "h": 16, "node": "n_bs5_mid", "countries": ["VN"], "side": "E"}, {"id": "B349", "name": "Công ty CP Điện tử Tin học Hóa chất (ELINCO)", "en": "ELINCO JSC", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2020, "y": 450, "w": 40, "h": 18, "node": "n_bs5_mid", "countries": ["VN"], "side": "S"}, {"id": "B373", "name": "Bộ Quốc phòng Cộng hòa Hồi giáo Iran", "en": "Ministry of Defence of Iran", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2080, "y": 372, "w": 116, "h": 96, "node": "n_bs5_top", "countries": ["IR"], "side": "N"}, {"id": "B392", "name": "Vamed+WWH", "en": "Vamed+WWH", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2212, "y": 372, "w": 20, "h": 44, "node": "n_bs6_top", "countries": ["INT"], "side": "W"}, {"id": "B393", "name": "Gian hàng B393", "en": "Booth B393", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2232, "y": 372, "w": 20, "h": 34, "node": "n_bs6_top", "countries": ["INT"], "side": "N"}, {"id": "B395", "name": "Công ty TNHH Đạt Hưng", "en": "Dat Hung Co., Ltd", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2232, "y": 406, "w": 20, "h": 18, "node": "n_bs6_mid", "countries": ["VN"], "side": "E"}, {"id": "B396", "name": "Gian hàng B396", "en": "Booth B396", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2212, "y": 416, "w": 20, "h": 24, "node": "n_bs6_mid", "countries": ["INT"], "side": "W"}, {"id": "B398", "name": "Gian hàng B398", "en": "Booth B398", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2232, "y": 424, "w": 20, "h": 22, "node": "n_bs6_mid", "countries": ["INT"], "side": "E"}, {"id": "B399", "name": "Gian hàng B399", "en": "Booth B399", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2212, "y": 446, "w": 40, "h": 22, "node": "n_bs6_mid", "countries": ["INT"], "side": "S"}, {"id": "B416", "name": "Gian hàng B416", "en": "Booth B416", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2268, "y": 372, "w": 22, "h": 44, "node": "n_bs6_top", "countries": ["INT"], "side": "N"}, {"id": "B419", "name": "Gian hàng B419", "en": "Booth B419", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2268, "y": 416, "w": 22, "h": 26, "node": "n_bs6_mid", "countries": ["INT"], "side": "W"}, {"id": "B420", "name": "EUCAST", "en": "EUCAST", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2290, "y": 402, "w": 16, "h": 18, "node": "n_bs6_mid", "countries": ["KR"], "side": "E"}, {"id": "B422", "name": "HBL Engineering Limited", "en": "HBL Engineering", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2268, "y": 446, "w": 38, "h": 22, "node": "n_bs6_mid", "countries": ["IN"], "side": "S"}, {"id": "B423", "name": "Công ty TNHH Thiết bị Cơ điện Shengyi Quảng Châu", "en": "Guangzhou Shengyi", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2290, "y": 420, "w": 16, "h": 26, "node": "n_bs6_mid", "countries": ["CN"], "side": "E"}, {"id": "B424", "name": "Công ty TNHH Công nghệ Vật liệu mới JAM", "en": "JAM New Materials", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2312, "y": 372, "w": 30, "h": 30, "node": "n_bs6_top", "countries": ["VN"], "side": "N"}, {"id": "B425", "name": "Gian hàng B425", "en": "Booth B425", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2312, "y": 402, "w": 30, "h": 22, "node": "n_bs6_mid", "countries": ["INT"], "side": "W"}, {"id": "B426", "name": "Ansibor", "en": "Ansibor", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2312, "y": 424, "w": 30, "h": 22, "node": "n_bs6_mid", "countries": ["INT"], "side": "W"}, {"id": "B427", "name": "Harogic", "en": "Harogic", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2312, "y": 446, "w": 30, "h": 22, "node": "n_bs6_mid", "countries": ["CN"], "side": "S"}, {"id": "B163", "name": "Beltechexport / MZKT JSC / LEMT / Integral / 140 Repair Plant", "en": "Belarus Pavilion (MZKT / Beltechexport)", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1414, "y": 492, "w": 50, "h": 46, "node": "n_bs1_mid", "countries": ["BY"], "side": "N"}, {"id": "B169", "name": "Elbit Systems", "en": "Elbit Systems", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1414, "y": 540, "w": 50, "h": 42, "node": "n_bs1_bot", "countries": ["IL"], "side": "S"}, {"id": "B188", "name": "WB Group", "en": "WB Group", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1482, "y": 492, "w": 36, "h": 24, "node": "n_bs1_mid", "countries": ["PL"], "side": "N"}, {"id": "B192", "name": "TEQ Armada Sdn Bhd", "en": "TEQ Armada", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1500, "y": 516, "w": 18, "h": 18, "node": "n_bs1_mid", "countries": ["MY"], "side": "E"}, {"id": "B195", "name": "Sinohawk", "en": "Sinohawk", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1500, "y": 534, "w": 18, "h": 20, "node": "n_bs1_bot", "countries": ["CN"], "side": "E"}, {"id": "B194", "name": "CTY TNHH Hàng hải và Công nghiệp Delta", "en": "Delta Marine & Industries", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1482, "y": 554, "w": 36, "h": 28, "node": "n_bs1_bot", "countries": ["VN"], "side": "S"}, {"id": "B217", "name": "Bộ Quốc phòng Slovakia / Konstrukta / ZTS / ZVS / Kovaco / Kolarms / SEC", "en": "Slovakia Pavilion", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1536, "y": 492, "w": 108, "h": 90, "node": "n_bs2_bot", "countries": ["SK"], "side": "S"}, {"id": "B240", "name": "NORINCO", "en": "NORINCO", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1660, "y": 492, "w": 54, "h": 90, "node": "n_bs2_bot", "countries": ["CN"], "side": "S"}, {"id": "B241", "name": "Tập đoàn Hyundai", "en": "Hyundai Corporation Group", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1730, "y": 492, "w": 54, "h": 90, "node": "n_bs3_bot", "countries": ["KR"], "side": "S"}, {"id": "B256", "name": "Advantech Vietnam / Công nghệ Điện tử Việt", "en": "Advantech Vietnam", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1826, "y": 492, "w": 28, "h": 38, "node": "n_bs3_mid", "countries": ["VN", "INT"], "side": "N"}, {"id": "B260", "name": "Gian hàng B260", "en": "Booth B260", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1800, "y": 492, "w": 26, "h": 38, "node": "n_bs3_mid", "countries": ["INT"], "side": "N"}, {"id": "B262", "name": "Gian hàng B262", "en": "Booth B262", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1800, "y": 530, "w": 26, "h": 28, "node": "n_bs3_bot", "countries": ["INT"], "side": "W"}, {"id": "B265", "name": "Nicomatic", "en": "Nicomatic", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1800, "y": 558, "w": 26, "h": 24, "node": "n_bs3_bot", "countries": ["FR"], "side": "S"}, {"id": "B266", "name": "Abimde / Avibras / Taurus / Mac Jee / M&K Logistics", "en": "Brazil Pavilion (Abimde / Taurus / Avibras)", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1826, "y": 530, "w": 28, "h": 52, "node": "n_bs3_bot", "countries": ["BR"], "side": "S"}, {"id": "B289", "name": "Ngân hàng TMCP Quân đội (MB Bank)", "en": "Military Bank (MB)", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1870, "y": 492, "w": 72, "h": 90, "node": "n_bs4_bot", "countries": ["VN"], "side": "S", "landmark": true}, {"id": "B307", "name": "HITACO", "en": "HITACO", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1958, "y": 492, "w": 54, "h": 46, "node": "n_bs4_mid", "countries": ["VN"], "side": "N"}, {"id": "B312", "name": "HBE Press", "en": "HBE Press", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1986, "y": 536, "w": 26, "h": 22, "node": "n_bs5_bot", "countries": ["INT"], "side": "E"}, {"id": "B313", "name": "TECOTEC Group", "en": "TECOTEC Group", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1958, "y": 540, "w": 28, "h": 42, "node": "n_bs4_bot", "countries": ["VN"], "side": "S"}, {"id": "B315", "name": "Công ty CP AIPT Việt Nam", "en": "AIPT Vietnam", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 1986, "y": 558, "w": 26, "h": 24, "node": "n_bs5_bot", "countries": ["VN"], "side": "S"}, {"id": "B328", "name": "KNS Inc.", "en": "KNS Inc.", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2028, "y": 492, "w": 27, "h": 32, "node": "n_bs5_mid", "countries": ["KR"], "side": "N"}, {"id": "B330", "name": "Công ty TNHH AGE International / Aerotechnic Indochina / WIN-MS", "en": "AGE International / Aerotechnic", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2055, "y": 492, "w": 27, "h": 32, "node": "n_bs5_mid", "countries": ["VN", "FR"], "side": "N"}, {"id": "B337", "name": "Trường Cao đẳng Công nghiệp Quốc phòng", "en": "Defence Industry College", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2028, "y": 524, "w": 54, "h": 58, "node": "n_bs5_bot", "countries": ["VN"], "side": "S"}, {"id": "B353", "name": "HCOM Investment JSC", "en": "HCOM Investment JSC", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2098, "y": 492, "w": 54, "h": 30, "node": "n_bs5_mid", "countries": ["VN"], "side": "N"}, {"id": "B355", "name": "ICEYE", "en": "ICEYE", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2098, "y": 522, "w": 26, "h": 24, "node": "n_bs5_mid", "countries": ["INT"], "side": "W"}, {"id": "B360", "name": "VTQ Videotronik GmbH", "en": "VTQ Videotronik", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2098, "y": 546, "w": 26, "h": 18, "node": "n_bs5_bot", "countries": ["DE"], "side": "W"}, {"id": "B362", "name": "Kramer Electronics Ltd", "en": "Kramer Electronics", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2124, "y": 522, "w": 28, "h": 30, "node": "n_bs5_bot", "countries": ["IL"], "side": "E"}, {"id": "B363", "name": "Tổng Công ty Xây dựng Lũng Lô", "en": "Lung Lo Construction Corp", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2098, "y": 564, "w": 54, "h": 18, "node": "n_bs5_bot", "countries": ["VN"], "side": "S"}, {"id": "B380", "name": "Global Industrial & Defence Solutions (GIDS)", "en": "GIDS", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2168, "y": 492, "w": 22, "h": 32, "node": "n_bs6_mid", "countries": ["PK"], "side": "N"}, {"id": "B382", "name": "Kawa UAV / Hoverit", "en": "Kawa UAV / Hoverit", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2190, "y": 514, "w": 16, "h": 22, "node": "n_bs6_mid", "countries": ["IN"], "side": "E"}, {"id": "B383", "name": "DG Propulsion", "en": "DG Propulsion", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2168, "y": 524, "w": 22, "h": 28, "node": "n_bs6_mid", "countries": ["INT"], "side": "W"}, {"id": "B385", "name": "Gian hàng B385", "en": "Booth B385", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2190, "y": 536, "w": 16, "h": 24, "node": "n_bs6_bot", "countries": ["INT"], "side": "E"}, {"id": "B386", "name": "Dhruva Space", "en": "Dhruva Space", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2168, "y": 560, "w": 38, "h": 22, "node": "n_bs6_bot", "countries": ["IN"], "side": "S"}, {"id": "B403", "name": "Myanmar Defence Industries", "en": "Myanmar Defence Industries", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2220, "y": 492, "w": 38, "h": 44, "node": "n_bs6_mid", "countries": ["MM"], "side": "N"}, {"id": "B407", "name": "Gian hàng B407", "en": "Booth B407", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2238, "y": 536, "w": 20, "h": 20, "node": "n_bs6_bot", "countries": ["INT"], "side": "E"}, {"id": "B409", "name": "Công ty TNHH Công nghệ HP Việt Nam", "en": "HP Inc Vietnam", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2238, "y": 556, "w": 20, "h": 16, "node": "n_bs6_bot", "countries": ["US", "VN"], "side": "E"}, {"id": "B410", "name": "UNAC Defense", "en": "UNAC Defense", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2220, "y": 566, "w": 38, "h": 16, "node": "n_bs6_bot", "countries": ["FR"], "side": "S"}, {"id": "CAFETERIA", "name": "Khu Cafeteria (Đông Nam Nhà B)", "en": "Cafeteria", "zone": "Nhà B (Nam)", "floor": "indoor", "x": 2272, "y": 492, "w": 70, "h": 90, "node": "n_bs6_bot", "countries": ["VN"], "side": "S"}, {"id": "BTC", "name": "Ban Tổ Chức (Organizing Committee)", "en": "Organizing Committee", "zone": "Dịch vụ Nhà B", "floor": "indoor", "x": 1368, "y": 694, "w": 82, "h": 40, "node": "n_srv_btc", "countries": ["VN"], "side": "N", "landmark": true}, {"id": "MEDIA", "name": "Khu Báo Chí (Media Center)", "en": "Media Center", "zone": "Dịch vụ Nhà B", "floor": "indoor", "x": 1454, "y": 694, "w": 82, "h": 40, "node": "n_srv_btc", "countries": ["VN"], "side": "N", "landmark": true}, {"id": "B428", "name": "Tổng Công ty Tân Cảng Sài Gòn (B428)", "en": "Saigon Newport Corporation", "zone": "Dịch vụ Nhà B", "floor": "indoor", "x": 1468, "y": 620, "w": 68, "h": 68, "node": "n_srv_btc", "countries": ["VN"], "side": "N", "landmark": true}, {"id": "SEMINAR", "name": "Khu Hội Thảo (Seminar Hall)", "en": "Seminar Hall", "zone": "Dịch vụ Nhà B", "floor": "indoor", "x": 1822, "y": 618, "w": 238, "h": 116, "node": "n_srv_sem", "countries": ["VN"], "side": "N", "landmark": true}, {"id": "FOOD", "name": "Nhà Ăn BTC / Khu Ẩm Thực (Food Court)", "en": "Food Court / BTC Dining", "zone": "Dịch vụ Nhà B", "floor": "indoor", "x": 2102, "y": 618, "w": 238, "h": 116, "node": "n_srv_food", "countries": ["VN"], "side": "N", "landmark": true}, {"id": "PHOTO", "name": "Photo Booth Chụp Ảnh Lưu Niệm", "en": "Photo Booth", "zone": "Hành lang Trung tâm", "floor": "indoor", "x": 300, "y": 488, "w": 72, "h": 28, "node": "n_cor_c3", "countries": ["VN"], "side": "N", "landmark": true}, {"id": "CULTURE", "name": "Không gian Văn hóa / Khu Trưng bày Cục Tuyên huấn", "en": "Cultural Space / Dept. of Political Education", "zone": "Không gian KT-QP & Văn hóa", "floor": "indoor", "x": 78, "y": 518, "w": 194, "h": 216, "node": "n_cul_w", "countries": ["VN"], "side": "N", "landmark": true}, {"id": "MIG21", "name": "Khu Trải nghiệm Lái máy bay MiG-21", "en": "MiG-21 Flight Simulation", "zone": "Không gian KT-QP & Văn hóa", "floor": "indoor", "x": 340, "y": 558, "w": 88, "h": 90, "node": "n_cul_c3", "countries": ["VN"], "side": "N"}, {"id": "TCHC", "name": "Tổng cục Hậu cần – Kỹ thuật (Khu KT-QP)", "en": "General Dept. of Logistics & Engineering", "zone": "Không gian KT-QP & Văn hóa", "floor": "indoor", "x": 470, "y": 544, "w": 98, "h": 86, "node": "n_cul_mid", "countries": ["VN"], "side": "N"}, {"id": "TANCANG_KTQP", "name": "Tổng Công ty Tân Cảng Sài Gòn (Khu 3.3 KT-QP)", "en": "Saigon Newport (KT-QP 3.3)", "zone": "Không gian KT-QP & Văn hóa", "floor": "indoor", "x": 596, "y": 544, "w": 82, "h": 86, "node": "n_cul_mid", "countries": ["VN"], "side": "N"}, {"id": "BCT", "name": "Sản phẩm Thương hiệu Quốc gia (Bộ Công Thương)", "en": "Ministry of Industry & Trade", "zone": "Không gian KT-QP & Văn hóa", "floor": "indoor", "x": 924, "y": 544, "w": 92, "h": 102, "node": "n_cul_e", "countries": ["VN"], "side": "N"}, {"id": "LAO", "name": "Bộ Quốc phòng Lào", "en": "Ministry of Defence of Lao PDR", "zone": "Không gian KT-QP & Văn hóa", "floor": "indoor", "x": 1036, "y": 596, "w": 104, "h": 50, "node": "n_cul_e", "countries": ["LA"], "side": "N"}, {"id": "CTUAV", "name": "CT UAV & Các Doanh nghiệp Công nghệ", "en": "CT UAV & Tech Enterprises", "zone": "Không gian KT-QP & Văn hóa", "floor": "indoor", "x": 1140, "y": 544, "w": 76, "h": 102, "node": "n_cul_e", "countries": ["VN"], "side": "N"}, {"id": "NNMT", "name": "Bộ NN-MT và Các Địa phương (OCOP & Làng nghề)", "en": "Ministry of Agriculture & Environment & Localities", "zone": "Không gian KT-QP & Văn hóa", "floor": "indoor", "x": 898, "y": 650, "w": 310, "h": 84, "node": "n_cul_e", "countries": ["VN"], "side": "N"}, {"id": "WC1", "name": "Nhà vệ sinh WC 1 (Tây Bắc Nhà A)", "en": "Restroom WC 1 (NW Hall A)", "zone": "Tiện ích", "floor": "indoor", "x": 24, "y": 108, "w": 36, "h": 36, "node": "n_wc1", "countries": ["VN"], "side": "E", "isWC": true}, {"id": "WC2", "name": "Nhà vệ sinh WC 2 (Đông Bắc Nhà B)", "en": "Restroom WC 2 (NE Hall B)", "zone": "Tiện ích", "floor": "indoor", "x": 2026, "y": 104, "w": 36, "h": 36, "node": "n_wc2", "countries": ["VN"], "side": "W", "isWC": true}, {"id": "WC3", "name": "Nhà vệ sinh WC 3 (Đông Nhà B)", "en": "Restroom WC 3 (East Hall B)", "zone": "Tiện ích", "floor": "indoor", "x": 2350, "y": 310, "w": 36, "h": 36, "node": "n_wc3", "countries": ["VN"], "side": "W", "isWC": true}, {"id": "WC4", "name": "Nhà vệ sinh WC 4 (Nam Lối nối Nhà A – B)", "en": "Restroom WC 4 (South Junction A–B)", "zone": "Tiện ích", "floor": "indoor", "x": 1312, "y": 760, "w": 36, "h": 36, "node": "n_wc4", "countries": ["VN"], "side": "N", "isWC": true}, {"id": "WC5", "name": "Nhà vệ sinh WC 5 (Tây Nam Khu Văn hóa)", "en": "Restroom WC 5 (SW Cultural Zone)", "zone": "Tiện ích", "floor": "indoor", "x": 42, "y": 760, "w": 36, "h": 36, "node": "n_wc5", "countries": ["VN"], "side": "N", "isWC": true}, {"id": "KTQP_34", "name": "Khu 3.4 – Viện KHCN Quân sự / Việt Nam – Nga", "en": "Zone 3.4 – Military Science & Tech Institute", "zone": "Không gian KT-QP & Văn hóa", "floor": "indoor", "x": 698, "y": 544, "w": 88, "h": 86, "node": "n_cul_mid", "countries": ["VN", "RU"], "side": "N"}, {"id": "KTQP_31", "name": "Khu 3.1 – Sản phẩm Kinh tế Quốc phòng", "en": "Zone 3.1 – Defence Economic Products", "zone": "Không gian KT-QP & Văn hóa", "floor": "indoor", "x": 788, "y": 544, "w": 62, "h": 86, "node": "n_cul_mid", "countries": ["VN"], "side": "N"}, {"id": "KTQP_32", "name": "Khu 3.2 – Sản phẩm Kinh tế Quốc phòng", "en": "Zone 3.2 – Defence Economic Products", "zone": "Không gian KT-QP & Văn hóa", "floor": "indoor", "x": 852, "y": 544, "w": 64, "h": 86, "node": "n_cul_mid", "countries": ["VN"], "side": "N"}, {"id": "VIETTEL_KTQP", "name": "Khu Viettel Kinh tế – Quốc phòng", "en": "Viettel Defence-Economic Zone", "zone": "Không gian KT-QP & Văn hóa", "floor": "indoor", "x": 622, "y": 644, "w": 222, "h": 90, "node": "n_cul_mid", "countries": ["VN"], "side": "N", "landmark": true}, {"id": "EXP_SHIP", "name": "Khu Trải nghiệm Tàu thủy", "en": "Naval Ship Simulator", "zone": "Không gian KT-QP & Văn hóa", "floor": "indoor", "x": 476, "y": 656, "w": 56, "h": 62, "node": "n_cul_c3", "countries": ["VN"], "side": "N"}, {"id": "EXP_TANK", "name": "Khu Trải nghiệm Xe tăng", "en": "Tank Simulator", "zone": "Không gian KT-QP & Văn hóa", "floor": "indoor", "x": 542, "y": 656, "w": 64, "h": 62, "node": "n_cul_c3", "countries": ["VN"], "side": "N"}, {"id": "MEETING", "name": "Khu Phòng Họp (Sảnh Trung tâm)", "en": "Meeting Rooms Central Lobby", "zone": "Dịch vụ Nhà B", "floor": "indoor", "x": 1618, "y": 618, "w": 88, "h": 116, "node": "n_srv_meet", "countries": ["VN"], "side": "N", "landmark": true}, {"id": "HD2", "name": "Phòng Hội Đàm 2", "en": "Conference Room 2", "zone": "Dịch vụ Nhà B", "floor": "indoor", "x": 1544, "y": 618, "w": 74, "h": 40, "node": "n_srv_meet", "countries": ["VN"], "side": "N"}, {"id": "HD1", "name": "Phòng Hội Đàm 1", "en": "Conference Room 1", "zone": "Dịch vụ Nhà B", "floor": "indoor", "x": 1706, "y": 618, "w": 74, "h": 40, "node": "n_srv_meet", "countries": ["VN"], "side": "N"}, {"id": "PH7", "name": "Phòng Họp 7", "en": "Meeting Room 7", "zone": "Dịch vụ Nhà B", "floor": "indoor", "x": 1544, "y": 658, "w": 36, "h": 38, "node": "n_srv_meet", "countries": ["VN"], "side": "N"}, {"id": "PH8", "name": "Phòng Họp 8", "en": "Meeting Room 8", "zone": "Dịch vụ Nhà B", "floor": "indoor", "x": 1580, "y": 658, "w": 38, "h": 38, "node": "n_srv_meet", "countries": ["VN"], "side": "N"}, {"id": "PH6", "name": "Phòng Họp 6", "en": "Meeting Room 6", "zone": "Dịch vụ Nhà B", "floor": "indoor", "x": 1544, "y": 696, "w": 36, "h": 38, "node": "n_srv_meet", "countries": ["VN"], "side": "N"}, {"id": "PH5", "name": "Phòng Họp 5", "en": "Meeting Room 5", "zone": "Dịch vụ Nhà B", "floor": "indoor", "x": 1580, "y": 696, "w": 38, "h": 38, "node": "n_srv_meet", "countries": ["VN"], "side": "N"}, {"id": "PH1", "name": "Phòng Họp 1", "en": "Meeting Room 1", "zone": "Dịch vụ Nhà B", "floor": "indoor", "x": 1706, "y": 658, "w": 37, "h": 38, "node": "n_srv_meet", "countries": ["VN"], "side": "N"}, {"id": "PH2", "name": "Phòng Họp 2", "en": "Meeting Room 2", "zone": "Dịch vụ Nhà B", "floor": "indoor", "x": 1743, "y": 658, "w": 37, "h": 38, "node": "n_srv_meet", "countries": ["VN"], "side": "N"}, {"id": "PH4", "name": "Phòng Họp 4", "en": "Meeting Room 4", "zone": "Dịch vụ Nhà B", "floor": "indoor", "x": 1706, "y": 696, "w": 37, "h": 38, "node": "n_srv_meet", "countries": ["VN"], "side": "N"}, {"id": "PH3", "name": "Phòng Họp 3", "en": "Meeting Room 3", "zone": "Dịch vụ Nhà B", "floor": "indoor", "x": 1743, "y": 696, "w": 37, "h": 38, "node": "n_srv_meet", "countries": ["VN"], "side": "N"}], "nodes": {"n_sp_c0": {"x": 108, "y": 336, "label": "Đầu Tây hành lang chính Nhà A (Lối vào)"}, "n_sp_c1": {"x": 188, "y": 336, "label": "Hành lang chính Nhà A (Khu A07–A20)"}, "n_sp_c2": {"x": 282, "y": 336, "label": "Hành lang chính Nhà A (Khu A24–A30)"}, "n_sp_c3": {"x": 366, "y": 336, "label": "Hành lang chính Nhà A (Khu A55 / Khu Pháp)"}, "n_info3": {"x": 415, "y": 336, "label": "Quầy Thông Tin 3 (Trước Khu US / A72)"}, "n_sp_c5": {"x": 486, "y": 336, "label": "Hành lang chính Nhà A (Khu A95–A111)"}, "n_sp_c6": {"x": 618, "y": 336, "label": "Hành lang chính Nhà A (Khu A127 / A151)"}, "n_sp_bqp": {"x": 704, "y": 336, "label": "Cửa chính Nhà A (Trước Bộ Quốc phòng A151)"}, "n_sp_rus": {"x": 935, "y": 336, "label": "Hành lang chính Nhà A (Lối vào Khu Nga A169–A187)"}, "n_info2": {"x": 995, "y": 336, "label": "Quầy Thông Tin 2 (Trước Viettel A231)"}, "n_sp_vt": {"x": 1045, "y": 336, "label": "Trước khu Tập đoàn Viettel (A231)"}, "n_sp_e1": {"x": 1150, "y": 336, "label": "Hành lang chính Đông Nhà A (Khu A295–A307)"}, "n_sp_e2": {"x": 1284, "y": 336, "label": "Hành lang chính Đông Nhà A (Khu A312–A353)"}, "n_info1": {"x": 1388, "y": 336, "label": "Quầy Thông Tin 1 (Cổng nối Nhà A – Nhà B)"}, "n_sp_b1": {"x": 1472, "y": 336, "label": "Trục chính Nhà B (Lối B01–B15 / B151–B176)"}, "n_sp_b2": {"x": 1602, "y": 336, "label": "Trục chính Nhà B (Lối B36–B56 / B180–B229)"}, "n_sp_b3": {"x": 1742, "y": 336, "label": "Trục chính Nhà B (Lối B64–B91 / B229–B277)"}, "n_sp_b4": {"x": 1890, "y": 336, "label": "Trục chính Nhà B (Lối B99–B124 / B295–B327)"}, "n_sp_b5": {"x": 2012, "y": 336, "label": "Trục chính Nhà B (Lối B134–B144 / B342–B373)"}, "n_sp_b6": {"x": 2205, "y": 336, "label": "Trục chính phía Đông Nhà B (Lối B392–B424)"}, "n_wc3": {"x": 2350, "y": 336, "label": "WC 3 (Cuối Đông Nhà B)"}, "n_a_c0_bot": {"x": 108, "y": 268, "label": "Hành lang Tây Nhà A (A01)"}, "n_a_c0_mid": {"x": 108, "y": 185, "label": "Hành lang Tây Nhà A (A05)"}, "n_a_c0_top": {"x": 108, "y": 124, "label": "Hành lang Tây Bắc Nhà A"}, "n_wc1": {"x": 54, "y": 124, "label": "WC 1 (Tây Bắc Nhà A)"}, "n_a_c1_bot": {"x": 188, "y": 268, "label": "Hành lang A07"}, "n_a_c1_mid": {"x": 188, "y": 185, "label": "Hành lang A13–A14"}, "n_a_c1_top": {"x": 188, "y": 124, "label": "Hành lang A19–A20"}, "n_a_c2_bot": {"x": 282, "y": 268, "label": "Hành lang A24"}, "n_a_c2_mid": {"x": 282, "y": 185, "label": "Hành lang A30 (Khu Nhật Bản)"}, "n_a_c2_top": {"x": 282, "y": 124, "label": "Hành lang A35–A51"}, "n_a_c3_bot": {"x": 366, "y": 268, "label": "Hành lang A55"}, "n_a_c3_mid": {"x": 366, "y": 185, "label": "Hành lang Khu Pháp (A56–A63)"}, "n_a_c3_top": {"x": 366, "y": 124, "label": "Hành lang A67–A89"}, "n_a_c4_bot": {"x": 422, "y": 268, "label": "Hành lang A72 (Lockheed Martin)"}, "n_a_c4_mid": {"x": 422, "y": 185, "label": "Hành lang A75–A83 (Khu US / Pháp)"}, "n_a_c4_top": {"x": 422, "y": 124, "label": "Hành lang A91"}, "n_a_c5_bot": {"x": 486, "y": 268, "label": "Hành lang A95–A99"}, "n_a_c5_mid": {"x": 486, "y": 185, "label": "Hành lang Khu US (A100–A105)"}, "n_a_c5_top": {"x": 486, "y": 124, "label": "Hành lang A107"}, "n_a_c6_bot": {"x": 618, "y": 268, "label": "Hành lang A111–A127"}, "n_a_c6_mid": {"x": 618, "y": 185, "label": "Hành lang A117"}, "n_a_c6_top": {"x": 618, "y": 124, "label": "Hành lang A124 (Khu Ba Lan)"}, "n_a_bqp": {"x": 704, "y": 312, "label": "Mặt tiền Bộ Quốc phòng Việt Nam (A151)"}, "n_a_rus_bot": {"x": 935, "y": 268, "label": "Hành lang Khu Nga (A169)"}, "n_a_rus_mid": {"x": 935, "y": 185, "label": "Hành lang Khu Nga (A178)"}, "n_a_rus_top": {"x": 935, "y": 124, "label": "Hành lang Khu Nga (A187)"}, "n_a_viettel": {"x": 1045, "y": 312, "label": "Mặt tiền Tập đoàn Viettel (A231)"}, "n_a_vt_top": {"x": 1045, "y": 100, "label": "Hành lang Bắc Viettel (A245–A254)"}, "n_a_e1_bot": {"x": 1150, "y": 268, "label": "Hành lang A295"}, "n_a_e1_mid": {"x": 1150, "y": 185, "label": "Hành lang A301"}, "n_a_e1_top": {"x": 1150, "y": 124, "label": "Hành lang A307"}, "n_a_e2_bot": {"x": 1284, "y": 268, "label": "Hành lang A312 / A335"}, "n_a_e2_mid": {"x": 1284, "y": 185, "label": "Hành lang A302–A303 / A344–A345"}, "n_a_e2_top": {"x": 1284, "y": 124, "label": "Hành lang A353 (Rolls-Royce)"}, "n_bn1_bot": {"x": 1472, "y": 268, "label": "Hành lang B01–B15"}, "n_bn1_mid": {"x": 1472, "y": 190, "label": "Hành lang B07–B25"}, "n_bn1_top": {"x": 1472, "y": 134, "label": "Hành lang B11–B31"}, "n_bn2_bot": {"x": 1602, "y": 268, "label": "Hành lang B36–B50"}, "n_bn2_mid": {"x": 1602, "y": 190, "label": "Hành lang B42–B56"}, "n_bn2_top": {"x": 1602, "y": 134, "label": "Hành lang B46–B62"}, "n_bn3_bot": {"x": 1742, "y": 268, "label": "Hành lang B64–B85"}, "n_bn3_mid": {"x": 1742, "y": 190, "label": "Hành lang B73–B95"}, "n_bn3_top": {"x": 1742, "y": 134, "label": "Hành lang B81–B98"}, "n_bn4_bot": {"x": 1866, "y": 268, "label": "Hành lang B99–B113"}, "n_bn4_mid": {"x": 1866, "y": 190, "label": "Hành lang B105–B130"}, "n_bn4_top": {"x": 1866, "y": 134, "label": "Hành lang B111–B133"}, "n_bn5_bot": {"x": 1992, "y": 268, "label": "Hành lang B134–B138"}, "n_bn5_mid": {"x": 1992, "y": 190, "label": "Hành lang B140–B145"}, "n_bn5_top": {"x": 1992, "y": 134, "label": "Hành lang B135–B147"}, "n_wc2": {"x": 2012, "y": 124, "label": "WC 2 (Đông Bắc Nhà B)"}, "n_bs1_top": {"x": 1472, "y": 404, "label": "Hành lang B151–B176"}, "n_bs1_mid": {"x": 1472, "y": 480, "label": "Hành lang giữa Nhà B Nam (B157–B192)"}, "n_bs1_bot": {"x": 1472, "y": 598, "label": "Hành lang dịch vụ Nhà B (Trước Tân Cảng B428 / BTC)"}, "n_bs2_top": {"x": 1602, "y": 404, "label": "Hành lang B180 / B229 (Bộ Công an)"}, "n_bs2_mid": {"x": 1602, "y": 480, "label": "Hành lang giữa Nhà B Nam (B183–B240)"}, "n_bs2_bot": {"x": 1602, "y": 598, "label": "Hành lang dịch vụ Nhà B (Trước Khu Phòng họp)"}, "n_bs3_top": {"x": 1752, "y": 404, "label": "Hành lang B277–B295"}, "n_bs3_mid": {"x": 1752, "y": 480, "label": "Hành lang giữa Nhà B Nam (B241–B266)"}, "n_bs3_bot": {"x": 1752, "y": 598, "label": "Hành lang dịch vụ Nhà B (Cuối Khu Phòng họp)"}, "n_bs4_top": {"x": 1892, "y": 404, "label": "Hành lang B319–B327"}, "n_bs4_mid": {"x": 1892, "y": 480, "label": "Hành lang giữa Nhà B Nam (MB Bank B289 / B307)"}, "n_bs4_bot": {"x": 1892, "y": 598, "label": "Hành lang dịch vụ Nhà B (Trước Khu Hội thảo)"}, "n_bs5_top": {"x": 2012, "y": 404, "label": "Hành lang B341–B373"}, "n_bs5_mid": {"x": 2012, "y": 480, "label": "Hành lang giữa Nhà B Nam (ELINCO B349 / B328–B355)"}, "n_bs5_bot": {"x": 2012, "y": 598, "label": "Hành lang dịch vụ Nhà B (Cửa Khu Hội thảo)"}, "n_bs6_top": {"x": 2205, "y": 404, "label": "Hành lang B392–B424"}, "n_bs6_mid": {"x": 2205, "y": 480, "label": "Hành lang giữa Nhà B Nam (B380–B403 / B425–B427)"}, "n_bs6_bot": {"x": 2205, "y": 598, "label": "Hành lang dịch vụ Nhà B (Trước Nhà ăn BTC)"}, "n_srv_btc": {"x": 1472, "y": 612, "label": "Cửa Tân Cảng Sài Gòn (B428) / BTC / Báo chí"}, "n_srv_meet": {"x": 1662, "y": 612, "label": "Cửa Khu Phòng họp & Phòng Hội đàm"}, "n_srv_sem": {"x": 1940, "y": 612, "label": "Cửa Khu Hội thảo (Seminar Hall)"}, "n_srv_food": {"x": 2205, "y": 612, "label": "Cửa Nhà ăn BTC / Khu Ẩm thực"}, "n_cor_junc": {"x": 1388, "y": 445, "label": "Ngã rẽ xuống Không gian KT-QP & Văn hóa 3 miền"}, "n_cor_e": {"x": 1065, "y": 445, "label": "Hành lang Khu Bộ Công Thương / Lào / NN-MT"}, "n_cor_mid": {"x": 704, "y": 445, "label": "Hành lang Không gian Sản phẩm Kinh tế Quốc phòng"}, "n_cor_c3": {"x": 366, "y": 445, "label": "Hành lang Photo Booth / Trải nghiệm MiG-21"}, "n_cor_w": {"x": 175, "y": 445, "label": "Hành lang Không gian Văn hóa / Cục Tuyên huấn"}, "n_cul_w": {"x": 175, "y": 514, "label": "Cửa Không gian Văn hóa / Cục Tuyên huấn"}, "n_cul_c3": {"x": 366, "y": 514, "label": "Cửa Khu Trải nghiệm MiG-21"}, "n_cul_mid": {"x": 704, "y": 514, "label": "Cửa Khu Sản phẩm Kinh tế Quốc phòng"}, "n_cul_e": {"x": 1065, "y": 514, "label": "Cửa Khu Bộ Công Thương / Lào / CT UAV / NN-MT"}, "n_wc4": {"x": 1330, "y": 752, "label": "WC 4 (Nam Lối nối Nhà A – B)"}, "n_wc5": {"x": 60, "y": 752, "label": "WC 5 (Tây Nam Khu Văn hóa)"}, "n_cor_junc_s": {"x": 1388, "y": 514, "label": "Hành lang trước Không gian KT-QP & Văn hóa 3 miền"}}, "edges": [["n_sp_c0", "n_sp_c1"], ["n_sp_c1", "n_sp_c2"], ["n_sp_c2", "n_sp_c3"], ["n_sp_c3", "n_info3"], ["n_info3", "n_sp_c5"], ["n_sp_c5", "n_sp_c6"], ["n_sp_c6", "n_sp_bqp"], ["n_sp_bqp", "n_sp_rus"], ["n_sp_rus", "n_info2"], ["n_info2", "n_sp_vt"], ["n_sp_vt", "n_sp_e1"], ["n_sp_e1", "n_sp_e2"], ["n_sp_e2", "n_info1"], ["n_info1", "n_sp_b1"], ["n_sp_b1", "n_sp_b2"], ["n_sp_b2", "n_sp_b3"], ["n_sp_b3", "n_sp_b4"], ["n_sp_b4", "n_sp_b5"], ["n_sp_b5", "n_sp_b6"], ["n_sp_b6", "n_wc3"], ["n_sp_c0", "n_a_c0_bot"], ["n_a_c0_bot", "n_a_c0_mid"], ["n_a_c0_mid", "n_a_c0_top"], ["n_a_c0_top", "n_wc1"], ["n_sp_c1", "n_a_c1_bot"], ["n_a_c1_bot", "n_a_c1_mid"], ["n_a_c1_mid", "n_a_c1_top"], ["n_sp_c2", "n_a_c2_bot"], ["n_a_c2_bot", "n_a_c2_mid"], ["n_a_c2_mid", "n_a_c2_top"], ["n_sp_c3", "n_a_c3_bot"], ["n_a_c3_bot", "n_a_c3_mid"], ["n_a_c3_mid", "n_a_c3_top"], ["n_info3", "n_a_c4_bot"], ["n_a_c4_bot", "n_a_c4_mid"], ["n_a_c4_mid", "n_a_c4_top"], ["n_sp_c5", "n_a_c5_bot"], ["n_a_c5_bot", "n_a_c5_mid"], ["n_a_c5_mid", "n_a_c5_top"], ["n_sp_c6", "n_a_c6_bot"], ["n_a_c6_bot", "n_a_c6_mid"], ["n_a_c6_mid", "n_a_c6_top"], ["n_sp_bqp", "n_a_bqp"], ["n_sp_rus", "n_a_rus_bot"], ["n_a_rus_bot", "n_a_rus_mid"], ["n_a_rus_mid", "n_a_rus_top"], ["n_sp_vt", "n_a_viettel"], ["n_sp_e1", "n_a_e1_bot"], ["n_a_e1_bot", "n_a_e1_mid"], ["n_a_e1_mid", "n_a_e1_top"], ["n_sp_e2", "n_a_e2_bot"], ["n_a_e2_bot", "n_a_e2_mid"], ["n_a_e2_mid", "n_a_e2_top"], ["n_a_c0_top", "n_a_c1_top"], ["n_a_c1_top", "n_a_c2_top"], ["n_a_c2_top", "n_a_c3_top"], ["n_a_c3_top", "n_a_c4_top"], ["n_a_c4_top", "n_a_c5_top"], ["n_a_c5_top", "n_a_c6_top"], ["n_a_rus_top", "n_a_vt_top"], ["n_a_vt_top", "n_a_e1_top"], ["n_a_e1_top", "n_a_e2_top"], ["n_sp_b1", "n_bn1_bot"], ["n_bn1_bot", "n_bn1_mid"], ["n_bn1_mid", "n_bn1_top"], ["n_sp_b2", "n_bn2_bot"], ["n_bn2_bot", "n_bn2_mid"], ["n_bn2_mid", "n_bn2_top"], ["n_sp_b3", "n_bn3_bot"], ["n_bn3_bot", "n_bn3_mid"], ["n_bn3_mid", "n_bn3_top"], ["n_sp_b4", "n_bn4_bot"], ["n_bn4_bot", "n_bn4_mid"], ["n_bn4_mid", "n_bn4_top"], ["n_sp_b5", "n_bn5_bot"], ["n_bn5_bot", "n_bn5_mid"], ["n_bn5_mid", "n_bn5_top"], ["n_bn5_top", "n_wc2"], ["n_bn1_mid", "n_bn2_mid"], ["n_bn2_mid", "n_bn3_mid"], ["n_bn3_mid", "n_bn4_mid"], ["n_bn4_mid", "n_bn5_mid"], ["n_bn1_top", "n_bn2_top"], ["n_bn2_top", "n_bn3_top"], ["n_bn3_top", "n_bn4_top"], ["n_bn4_top", "n_bn5_top"], ["n_sp_b1", "n_bs1_top"], ["n_bs1_top", "n_bs1_mid"], ["n_bs1_mid", "n_bs1_bot"], ["n_bs1_bot", "n_srv_btc"], ["n_sp_b2", "n_bs2_top"], ["n_bs2_top", "n_bs2_mid"], ["n_bs2_mid", "n_bs2_bot"], ["n_bs2_bot", "n_srv_meet"], ["n_sp_b3", "n_bs3_top"], ["n_bs3_top", "n_bs3_mid"], ["n_bs3_mid", "n_bs3_bot"], ["n_sp_b4", "n_bs4_top"], ["n_bs4_top", "n_bs4_mid"], ["n_bs4_mid", "n_bs4_bot"], ["n_bs4_bot", "n_srv_sem"], ["n_sp_b5", "n_bs5_top"], ["n_bs5_top", "n_bs5_mid"], ["n_bs5_mid", "n_bs5_bot"], ["n_bs5_bot", "n_srv_sem"], ["n_sp_b6", "n_bs6_top"], ["n_bs6_top", "n_bs6_mid"], ["n_bs6_mid", "n_bs6_bot"], ["n_bs6_bot", "n_srv_food"], ["n_bs1_mid", "n_bs2_mid"], ["n_bs2_mid", "n_bs3_mid"], ["n_bs3_mid", "n_bs4_mid"], ["n_bs4_mid", "n_bs5_mid"], ["n_bs5_mid", "n_bs6_mid"], ["n_bs1_bot", "n_bs2_bot"], ["n_bs2_bot", "n_bs3_bot"], ["n_bs3_bot", "n_bs4_bot"], ["n_bs4_bot", "n_bs5_bot"], ["n_bs5_bot", "n_bs6_bot"], ["n_info1", "n_cor_junc"], ["n_cor_junc", "n_cor_e"], ["n_cor_e", "n_cor_mid"], ["n_cor_mid", "n_cor_c3"], ["n_cor_c3", "n_cor_w"], ["n_sp_bqp", "n_cor_mid"], ["n_cor_w", "n_cul_w"], ["n_cor_c3", "n_cul_c3"], ["n_cor_mid", "n_cul_mid"], ["n_cor_e", "n_cul_e"], ["n_bs1_bot", "n_wc4"], ["n_sp_c0", "n_wc5"], ["n_cor_w", "n_wc5"], ["n_cor_junc", "n_cor_junc_s"], ["n_cor_junc_s", "n_cul_e"], ["n_cul_e", "n_cul_mid"], ["n_cul_mid", "n_cul_c3"], ["n_cul_c3", "n_cul_w"], ["n_cor_junc_s", "n_wc4"]]}, "outdoor": {"width": 2000, "height": 1087, "img": "./assets/map-outdoor.jpg", "booths": [{"id": "OUT_INFO1", "name": "Cổng nối Nhà A – Nhà B (Quầy Thông Tin 1)", "en": "Indoor Halls A–B / Information 1", "zone": "Ngoài trời", "floor": "outdoor", "x": 1610, "y": 65, "w": 110, "h": 62, "node": "o_info1", "countries": ["VN"], "isInfo": 1}, {"id": "OUT_STAGE", "name": "Khán đài Khai mạc", "en": "Opening Ceremony Grandstand", "zone": "Ngoài trời", "floor": "outdoor", "x": 1195, "y": 145, "w": 90, "h": 56, "node": "o_stage", "countries": ["VN"]}, {"id": "NT10", "name": "Khu Trưng bày Vũ khí, Trang bị Kỹ thuật Ngoài trời (NT10 – 24.000m²)", "en": "Outdoor Weapons & Equipment Display (NT10)", "zone": "Ngoài trời", "floor": "outdoor", "x": 1185, "y": 245, "w": 190, "h": 120, "node": "o_nt10", "countries": ["VN", "RU", "US", "FR"]}, {"id": "OUT_VIP", "name": "Khu Tiếp đón VIP & Khu Ẩm thực Ngoài trời", "en": "VIP Reception & Outdoor Dining", "zone": "Ngoài trời", "floor": "outdoor", "x": 810, "y": 120, "w": 180, "h": 90, "node": "o_vip", "countries": ["VN"]}, {"id": "OUT_BCA", "name": "Khu Trưng bày của Bộ Công an", "en": "Ministry of Public Security Display", "zone": "Ngoài trời", "floor": "outdoor", "x": 600, "y": 330, "w": 185, "h": 140, "node": "o_bca", "countries": ["VN"]}, {"id": "OUT_QDND", "name": "Khu Trưng bày VKTBKT của QĐND Việt Nam", "en": "Vietnam People's Army Equipment Display", "zone": "Ngoài trời", "floor": "outdoor", "x": 480, "y": 525, "w": 180, "h": 140, "node": "o_qdnd", "countries": ["VN"]}, {"id": "OUT_EXP", "name": "Khu Trải nghiệm Quốc phòng (11.000m²)", "en": "Interactive Defence Experience Zone (11,000m²)", "zone": "Ngoài trời", "floor": "outdoor", "x": 760, "y": 490, "w": 260, "h": 190, "node": "o_exp", "countries": ["VN"]}, {"id": "OUT_REG", "name": "Khu Đăng ký Khách tham quan", "en": "Visitor Registration", "zone": "Ngoài trời", "floor": "outdoor", "x": 225, "y": 285, "w": 155, "h": 90, "node": "o_reg", "countries": ["VN"]}, {"id": "OUT_SHUTTLE", "name": "Khu Tập kết Xe điện", "en": "Electric Shuttle Hub", "zone": "Ngoài trời", "floor": "outdoor", "x": 1305, "y": 655, "w": 135, "h": 70, "node": "o_shuttle", "countries": ["VN"]}, {"id": "OUT_PARK_VIP", "name": "Bãi đỗ xe Công vụ", "en": "Official Vehicle Parking", "zone": "Ngoài trời", "floor": "outdoor", "x": 1100, "y": 765, "w": 260, "h": 175, "node": "o_park_vip", "countries": ["VN"]}, {"id": "OUT_PARK_VIS", "name": "Khu vực Đỗ xe Ô tô Khách tham quan & Xe máy", "en": "Visitor Car & Motorbike Parking", "zone": "Ngoài trời", "floor": "outdoor", "x": 220, "y": 55, "w": 250, "h": 145, "node": "o_park_vis", "countries": ["VN"]}], "nodes": {"o_info1": {"x": 1660, "y": 115, "label": "Cổng nối Nhà A – Nhà B (Quầy Thông Tin 1)"}, "o_stage": {"x": 1240, "y": 185, "label": "Khán đài Khai mạc"}, "o_nt10": {"x": 1280, "y": 310, "label": "Khu Trưng bày Vũ khí Ngoài trời (NT10)"}, "o_vip": {"x": 900, "y": 220, "label": "Khu Tiếp đón VIP & Ẩm thực"}, "o_mid_rd": {"x": 950, "y": 380, "label": "Trục đường chính Sân bay Gia Lâm"}, "o_bca": {"x": 690, "y": 410, "label": "Khu Trưng bày Bộ Công an"}, "o_reg": {"x": 310, "y": 330, "label": "Khu Đăng ký Khách tham quan"}, "o_qdnd": {"x": 575, "y": 600, "label": "Khu Trưng bày VKTBKT QĐND Việt Nam"}, "o_exp": {"x": 895, "y": 590, "label": "Khu Trải nghiệm Quốc phòng (11.000m²)"}, "o_east_rd": {"x": 1220, "y": 550, "label": "Trục đường đi Khu Xe điện / Bãi xe Công vụ"}, "o_shuttle": {"x": 1370, "y": 690, "label": "Khu Tập kết Xe điện"}, "o_park_vip": {"x": 1220, "y": 845, "label": "Bãi đỗ xe Công vụ"}, "o_park_vis": {"x": 340, "y": 140, "label": "Bãi đỗ xe Khách tham quan"}}, "edges": [["o_info1", "o_stage"], ["o_stage", "o_nt10"], ["o_stage", "o_vip"], ["o_vip", "o_mid_rd"], ["o_nt10", "o_mid_rd"], ["o_nt10", "o_east_rd"], ["o_mid_rd", "o_bca"], ["o_mid_rd", "o_exp"], ["o_mid_rd", "o_east_rd"], ["o_bca", "o_reg"], ["o_bca", "o_qdnd"], ["o_qdnd", "o_exp"], ["o_reg", "o_park_vis"], ["o_vip", "o_park_vis"], ["o_exp", "o_east_rd"], ["o_east_rd", "o_shuttle"], ["o_east_rd", "o_park_vip"], ["o_shuttle", "o_park_vip"]]}, "companies": [{"name": "Tập đoàn Công nghiệp - Viễn thông Quân đội (Viettel)", "en": "Viettel Group", "aliases": ["viettel", "vt"], "booths": ["A231", "VIETTEL_KTQP"], "countries": ["VN"]}, {"name": "Bộ Quốc phòng Việt Nam / Tổng cục CNQP (Ba Sơn, Sông Thu, Viện Vũ khí...)", "en": "Vietnam Ministry of National Defence", "aliases": ["bqp", "bo quoc phong", "tccnqp", "ba son", "song thu", "z111", "z113", "z121"], "booths": ["A151"], "countries": ["VN"]}, {"name": "JSC Rosoboronexport (Liên bang Nga)", "en": "JSC Rosoboronexport", "aliases": ["nga", "russia", "rosoboronexport"], "booths": ["A169", "A178", "A187", "NT10"], "countries": ["RU"]}, {"name": "Kalashnikov Group", "en": "Kalashnikov Group", "aliases": ["kalashnikov", "ak"], "booths": ["A169", "A178", "A187", "NT10"], "countries": ["RU"]}, {"name": "Tập đoàn Phòng không - Vũ trụ Almaz-Antey", "en": "Almaz-Antey", "aliases": ["almaz", "antey"], "booths": ["A169", "A178", "A187", "NT10"], "countries": ["RU"]}, {"name": "Lockheed Martin", "en": "Lockheed Martin", "aliases": ["lockheed", "lm", "my", "us"], "booths": ["A72"], "countries": ["US"]}, {"name": "L3Harris Technologies", "en": "L3Harris Technologies", "aliases": ["l3harris", "harris"], "booths": ["A75"], "countries": ["US"]}, {"name": "Echodyne", "en": "Echodyne", "aliases": ["echodyne"], "booths": ["A76"], "countries": ["US"]}, {"name": "Shield AI", "en": "Shield AI", "aliases": ["shield ai"], "booths": ["A95"], "countries": ["US"]}, {"name": "Anduril", "en": "Anduril", "aliases": ["anduril"], "booths": ["A98"], "countries": ["US"]}, {"name": "RTX / Raytheon / Pratt & Whitney", "en": "RTX / Pratt & Whitney", "aliases": ["rtx", "raytheon", "pratt"], "booths": ["A99"], "countries": ["US"]}, {"name": "Bell Textron / Textron Aviation", "en": "Bell Textron", "aliases": ["bell", "textron"], "booths": ["A103"], "countries": ["US"]}, {"name": "Honeywell Aerospace", "en": "Honeywell Aerospace", "aliases": ["honeywell"], "booths": ["A105"], "countries": ["US"]}, {"name": "Thales", "en": "Thales", "aliases": ["thales", "phap", "france"], "booths": ["A83"], "countries": ["FR"]}, {"name": "Naval Group", "en": "Naval Group", "aliases": ["naval group"], "booths": ["A63"], "countries": ["FR"]}, {"name": "KNDS", "en": "KNDS", "aliases": ["knds"], "booths": ["A80"], "countries": ["FR", "DE"]}, {"name": "BAE Systems / UK MOD", "en": "BAE Systems", "aliases": ["bae", "anh", "uk"], "booths": ["A07"], "countries": ["GB"]}, {"name": "Rafael Advanced Defense Systems", "en": "Rafael", "aliases": ["rafael", "israel"], "booths": ["A24"], "countries": ["IL"]}, {"name": "Israel Aerospace Industries (IAI)", "en": "IAI", "aliases": ["iai", "israel"], "booths": ["A55"], "countries": ["IL"]}, {"name": "Elbit Systems", "en": "Elbit Systems", "aliases": ["elbit"], "booths": ["B169"], "countries": ["IL"]}, {"name": "ASELSAN", "en": "ASELSAN", "aliases": ["aselsan", "tho nhi ky", "turkey"], "booths": ["A111"], "countries": ["TR"]}, {"name": "ROKETSAN", "en": "ROKETSAN", "aliases": ["roketsan"], "booths": ["A295"], "countries": ["TR"]}, {"name": "Turkish Aerospace (TUSAŞ)", "en": "Turkish Aerospace", "aliases": ["tusas", "turkish aerospace"], "booths": ["A307"], "countries": ["TR"]}, {"name": "HAVELSAN", "en": "HAVELSAN", "aliases": ["havelsan"], "booths": ["A344"], "countries": ["TR"]}, {"name": "Rolls-Royce Solutions Asia", "en": "Rolls-Royce", "aliases": ["rolls royce", "rolls-royce"], "booths": ["A353"], "countries": ["GB", "DE"]}, {"name": "BrahMos Aerospace", "en": "BrahMos", "aliases": ["brahmos", "an do", "india"], "booths": ["B01"], "countries": ["IN", "RU"]}, {"name": "Tổng Công ty GAET", "en": "GAET", "aliases": ["gaet"], "booths": ["B15"], "countries": ["VN"]}, {"name": "Colt CZ Group / Ceska Zbrojovka", "en": "Colt CZ Group", "aliases": ["cz", "colt", "sec", "czech"], "booths": ["B42"], "countries": ["CZ"]}, {"name": "Safran / Liebherr / Rohde & Schwarz / Sony", "en": "Safran / Liebherr / Rohde & Schwarz", "aliases": ["safran", "liebherr", "rohde", "schwarz", "sony"], "booths": ["B64"], "countries": ["FR", "DE", "JP"]}, {"name": "ST Engineering", "en": "ST Engineering", "aliases": ["st engineering", "singapore"], "booths": ["B85"], "countries": ["SG"]}, {"name": "Leonardo", "en": "Leonardo", "aliases": ["leonardo", "italy", "y"], "booths": ["B151"], "countries": ["IT"]}, {"name": "Fincantieri / Khu Ý (ITA)", "en": "Fincantieri / Italy Pavilion", "aliases": ["fincantieri", "ita", "italy"], "booths": ["B180"], "countries": ["IT"]}, {"name": "Khu Bộ Công an / Mobifone / MK Group / Nam Triều", "en": "Ministry of Public Security / Mobifone / MK", "aliases": ["bca", "bo cong an", "mobifone", "mk", "nam trieu", "thanh binh"], "booths": ["B229", "OUT_BCA"], "countries": ["VN"]}, {"name": "NORINCO", "en": "NORINCO", "aliases": ["norinco", "trung quoc", "china"], "booths": ["B240"], "countries": ["CN"]}, {"name": "Tập đoàn Hyundai", "en": "Hyundai Corporation Group", "aliases": ["hyundai", "han quoc", "korea"], "booths": ["B241"], "countries": ["KR"]}, {"name": "Ngân hàng TMCP Quân đội (MB Bank)", "en": "Military Bank (MB)", "aliases": ["mb", "mb bank", "military bank", "ngan hang quan doi"], "booths": ["B289"], "countries": ["VN"]}, {"name": "Công ty TNHH Hytec Inter", "en": "Hytec Inter", "aliases": ["hytec", "hytec inter"], "booths": ["A30", "B342"], "countries": ["JP"]}, {"name": "Công ty CP Điện tử Tin học Hóa chất (ELINCO)", "en": "ELINCO", "aliases": ["elinco"], "booths": ["B349"], "countries": ["VN"]}, {"name": "Tổng Công ty Xây dựng Lũng Lô", "en": "Lung Lo Construction", "aliases": ["lung lo"], "booths": ["B363"], "countries": ["VN"]}, {"name": "Bộ Quốc phòng Cộng hòa Hồi giáo Iran", "en": "Ministry of Defence of Iran", "aliases": ["iran"], "booths": ["B373"], "countries": ["IR"]}, {"name": "Dhruva Space", "en": "Dhruva Space", "aliases": ["dhruva"], "booths": ["B386"], "countries": ["IN"]}, {"name": "Công ty TNHH Công nghệ HP Việt Nam", "en": "HP Inc Vietnam", "aliases": ["hp", "hp vietnam"], "booths": ["B409"], "countries": ["US", "VN"]}, {"name": "Tổng Công ty Tân Cảng Sài Gòn", "en": "Saigon Newport Corporation", "aliases": ["tan cang", "saigon newport", "snp"], "booths": ["B428", "TANCANG_KTQP"], "countries": ["VN"]}, {"name": "Bộ Quốc phòng Lào", "en": "Ministry of Defence of Lao PDR", "aliases": ["lao", "laos"], "booths": ["LAO"], "countries": ["LA"]}, {"name": "Khu Hội thảo (Seminar Hall)", "en": "Seminar Hall", "aliases": ["hoi thao", "seminar"], "booths": ["SEMINAR"], "countries": ["VN"]}, {"name": "Khu Phòng họp & Phòng Hội đàm", "en": "Meeting Rooms", "aliases": ["phong hop", "hoi dam", "meeting"], "booths": ["MEETING"], "countries": ["VN"]}, {"name": "Nhà ăn BTC / Khu Ẩm thực (Food Court)", "en": "Food Court", "aliases": ["nha an", "an uong", "am thuc", "food court"], "booths": ["FOOD"], "countries": ["VN"]}, {"name": "Ban Tổ chức", "en": "Organizing Committee", "aliases": ["btc", "ban to chuc"], "booths": ["BTC"], "countries": ["VN"]}, {"name": "Khu Báo chí", "en": "Media Center", "aliases": ["bao chi", "media", "press"], "booths": ["MEDIA"], "countries": ["VN"]}, {"name": "Photo Booth", "en": "Photo Booth", "aliases": ["photo", "chup anh"], "booths": ["PHOTO"], "countries": ["VN"]}, {"name": "Không gian Văn hóa / Cục Tuyên huấn", "en": "Cultural Space", "aliases": ["van hoa", "cuc tuyen huan", "3 mien"], "booths": ["CULTURE"], "countries": ["VN"]}, {"name": "Trải nghiệm Lái máy bay MiG-21", "en": "MiG-21 Simulator", "aliases": ["mig", "mig21", "may bay"], "booths": ["MIG21"], "countries": ["VN"]}, {"name": "Khu Sản phẩm Kinh tế Quốc phòng (3.1, 3.2, 3.4)", "en": "Defence Economic Products (3.1–3.4)", "aliases": ["ktqp", "3.1", "3.2", "3.4", "vien khcn"], "booths": ["KTQP_31", "KTQP_32", "KTQP_34"], "countries": ["VN"]}, {"name": "Khu Trải nghiệm Tàu thủy & Xe tăng", "en": "Ship & Tank Simulators", "aliases": ["tau thuy", "xe tang", "trai nghiem"], "booths": ["EXP_SHIP", "EXP_TANK"], "countries": ["VN"]}, {"name": "Phòng Hội Đàm 1 & 2", "en": "Conference Rooms 1 & 2", "aliases": ["hoi dam", "hd1", "hd2"], "booths": ["HD1", "HD2"], "countries": ["VN"]}]}</script>
 
 <script>
 const DATA = JSON.parse(document.getElementById('expo-data').textContent);
 const COUNTRY_MAP = Object.fromEntries(DATA.countries.map(c => [c.code, c]));
-const TURN_PENALTY = 260; // Always prioritize fewest turns
+const TURN_PENALTY = 260;
 const PIXELS_PER_METER = 9.2;
+
+// =========================================================================
+// 7-LANGUAGE RECEPTIONIST GUIDE ENGINE (VI, EN, RU, ZH, JA, KO, FR)
+// =========================================================================
+const LANGS = {
+  vi: {
+    code:'vi', flag:'🇻🇳', label:'VI', speech:'vi-VN',
+    infoName: n => `Quầy Thông Tin ${n}`,
+    fromBooth: id => `gian hàng ${id}`,
+    rel: { left:'rẽ sang tay trái', right:'rẽ sang tay phải', straight:'đi thẳng về phía trước', back:'đi về phía sau' },
+    act: { straight:'Đi thẳng', right:'Rẽ phải', left:'Rẽ trái', arrive:'Đến nơi' },
+    turns: t => t === 0 ? 'đi thẳng (không cần rẽ)' : `chỉ ${t} lần rẽ`,
+    min: m => `${m} phút`,
+    qrTitle: 'Quét QR mang bản đồ đi',
+    qrSub: 'Mở Camera iPhone quét mã để xem lộ trình ngay trên điện thoại của bạn.',
+    sameSpot: 'Bạn đang đứng ngay tại vị trí này.',
+    sentence: ({ orig, rel, meters, turnsTxt, minTxt, tgtId, tgtName, zone, finalSide }) =>
+      `Từ ${orig}, mời Quý khách ${rel}, đi khoảng ${meters}m (${turnsTxt}, ~${minTxt}). Gian hàng ${tgtId} (${tgtName}) nằm tại ${zone}${finalSide}.`
+  },
+  en: {
+    code:'en', flag:'🇬🇧', label:'EN', speech:'en-US',
+    infoName: n => `Information Counter ${n}`,
+    fromBooth: id => `Booth ${id}`,
+    rel: { left:'go to your left', right:'go to your right', straight:'walk straight ahead', back:'head behind you' },
+    act: { straight:'Go straight', right:'Turn right', left:'Turn left', arrive:'Arrive' },
+    turns: t => t === 0 ? 'straight ahead, no turns' : `${t} turn${t>1?'s':''}`,
+    min: m => `${m} min`,
+    qrTitle: 'Scan to take map',
+    qrSub: 'Point your phone camera here to keep this route on your device.',
+    sameSpot: 'You are right at this location.',
+    sentence: ({ orig, rel, meters, turnsTxt, minTxt, tgtId, tgtName, zone, finalSide }) =>
+      `From ${orig}, please ${rel} and walk about ${meters}m (${turnsTxt}, ~${minTxt}). Booth ${tgtId} (${tgtName}) is in ${zone}${finalSide}.`
+  },
+  ru: {
+    code:'ru', flag:'🇷🇺', label:'RU', speech:'ru-RU',
+    infoName: n => `стойки информации ${n}`,
+    fromBooth: id => `стенда ${id}`,
+    rel: { left:'поверните налево', right:'поверните направо', straight:'идите прямо вперёд', back:'пройдите назад' },
+    act: { straight:'Прямо', right:'Направо', left:'Налево', arrive:'Цель' },
+    turns: t => t === 0 ? 'прямо без поворотов' : `${t} поворот${t===1?'':'а'}`,
+    min: m => `${m} мин`,
+    qrTitle: 'Сканируйте QR-код',
+    qrSub: 'Наведите камеру телефона, чтобы открыть маршрут у себя.',
+    sameSpot: 'Вы уже находитесь здесь.',
+    sentence: ({ orig, rel, meters, turnsTxt, minTxt, tgtId, tgtName, zone, finalSide }) =>
+      `От ${orig} ${rel} и пройдите около ${meters} м (${turnsTxt}, ~${minTxt}). Стенд ${tgtId} (${tgtName}) находится в зоне ${zone}${finalSide}.`
+  },
+  zh: {
+    code:'zh', flag:'🇨🇳', label:'ZH', speech:'zh-CN',
+    infoName: n => `${n}号咨询台`,
+    fromBooth: id => `${id}展位`,
+    rel: { left:'向左走', right:'向右走', straight:'向前直走', back:'向后方走' },
+    act: { straight:'直走', right:'右转', left:'左转', arrive:'到达' },
+    turns: t => t === 0 ? '直达无需转弯' : `仅需转弯${t}次`,
+    min: m => `约${m}分钟`,
+    qrTitle: '扫码带走路线',
+    qrSub: '使用手机相机扫描二维码，在手机上查看导航。',
+    sameSpot: '您就在该位置。',
+    sentence: ({ orig, rel, meters, turnsTxt, minTxt, tgtId, tgtName, zone, finalSide }) =>
+      `请从${orig}出发${rel}，步行约${meters}米（${turnsTxt}，${minTxt}）。${tgtId}展位（${tgtName}）位于${zone}${finalSide}。`
+  },
+  ja: {
+    code:'ja', flag:'🇯🇵', label:'JA', speech:'ja-JP',
+    infoName: n => `インフォメーション${n}`,
+    fromBooth: id => `ブース${id}`,
+    rel: { left:'左へ進み', right:'右へ進み', straight:'まっすぐ進み', back:'後ろ方向へ進み' },
+    act: { straight:'直進', right:'右折', left:'左折', arrive:'到着' },
+    turns: t => t === 0 ? '曲がらず直進' : `曲がり角${t}回`,
+    min: m => `約${m}分`,
+    qrTitle: 'QRコードで地図を保存',
+    qrSub: 'スマホのカメラで読み取るとルートを持ち歩けます。',
+    sameSpot: '現在地が目的地です。',
+    sentence: ({ orig, rel, meters, turnsTxt, minTxt, tgtId, tgtName, zone, finalSide }) =>
+      `${orig}から${rel}、約${meters}mお進みください（${turnsTxt}・${minTxt}）。ブース${tgtId}（${tgtName}）は${zone}にあります${finalSide}。`
+  },
+  ko: {
+    code:'ko', flag:'🇰🇷', label:'KO', speech:'ko-KR',
+    infoName: n => `안내 데스크 ${n}`,
+    fromBooth: id => `부스 ${id}`,
+    rel: { left:'왼쪽으로 이동해', right:'오른쪽으로 이동해', straight:'앞으로 직진해', back:'뒤쪽으로 이동해' },
+    act: { straight:'직진', right:'우회전', left:'좌회전', arrive:'도착' },
+    turns: t => t === 0 ? '회전 없이 직진' : `회전 ${t}회`,
+    min: m => `약 ${m}분`,
+    qrTitle: 'QR 스캔으로 길안내 저장',
+    qrSub: '휴대폰 카메라로 스캔하면 경로를 바로 볼 수 있습니다.',
+    sameSpot: '현재 위치가 목적지입니다.',
+    sentence: ({ orig, rel, meters, turnsTxt, minTxt, tgtId, tgtName, zone, finalSide }) =>
+      `${orig}에서 ${rel} 약 ${meters}m 걸어가세요 (${turnsTxt}, ${minTxt}). ${tgtId} 부스(${tgtName})는 ${zone}에 있습니다${finalSide}.`
+  },
+  fr: {
+    code:'fr', flag:'🇫🇷', label:'FR', speech:'fr-FR',
+    infoName: n => `le comptoir d'information ${n}`,
+    fromBooth: id => `le stand ${id}`,
+    rel: { left:'allez vers la gauche', right:'allez vers la droite', straight:'allez tout droit', back:'dirigez-vous vers l’arrière' },
+    act: { straight:'Tout droit', right:'À droite', left:'À gauche', arrive:'Arrivée' },
+    turns: t => t === 0 ? 'tout droit sans tourner' : `${t} virage${t>1?'s':''}`,
+    min: m => `~${m} min`,
+    qrTitle: 'Scannez pour garder le plan',
+    qrSub: 'Scannez avec votre téléphone pour suivre l’itinéraire.',
+    sameSpot: 'Vous êtes déjà à cet endroit.',
+    sentence: ({ orig, rel, meters, turnsTxt, minTxt, tgtId, tgtName, zone, finalSide }) =>
+      `Depuis ${orig}, ${rel} sur environ ${meters}m (${turnsTxt}, ${minTxt}). Le stand ${tgtId} (${tgtName}) se trouve dans ${zone}${finalSide}.`
+  }
+};
+
+function translateZone(zone, lang) {
+  if (lang === 'vi') return zone;
+  const z = (zone || '').toLowerCase();
+  const map = {
+    en: { a:'Hall A', bn:'Hall B (North)', bs:'Hall B (South)', srv:'Hall B Service Area', ktqp:'Cultural & Economic-Defence Zone', out:'Outdoor Exhibition', ut:'Facilities' },
+    ru: { a:'Зал A', bn:'Зал B (Север)', bs:'Зал B (Юг)', srv:'Сервисная зона Зала B', ktqp:'Зона культуры и экономики', out:'Открытая площадка', ut:'Удобства' },
+    zh: { a:'A馆', bn:'B馆（北区）', bs:'B馆（南区）', srv:'B馆服务区', ktqp:'国防经济与文化展区', out:'室外展区', ut:'公共设施' },
+    ja: { a:'ホールA', bn:'ホールB（北）', bs:'ホールB（南）', srv:'ホールBサービスエリア', ktqp:'文化・防衛経済ゾーン', out:'屋外展示エリア', ut:'施設' },
+    ko: { a:'A홀', bn:'B홀(북쪽)', bs:'B홀(남쪽)', srv:'B홀 서비스 구역', ktqp:'문화·방산경제 구역', out:'야외 전시장', ut:'편의시설' },
+    fr: { a:'le Hall A', bn:'le Hall B (Nord)', bs:'le Hall B (Sud)', srv:'la zone Services Hall B', ktqp:'la zone Culture & Économie', out:'la zone Extérieure', ut:'les commodités' }
+  };
+  const m = map[lang] || map.en;
+  if (z.includes('nhà a')) return m.a;
+  if (z.includes('bắc')) return m.bn;
+  if (z.includes('nam')) return m.bs;
+  if (z.includes('dịch vụ')) return m.srv;
+  if (z.includes('văn hóa') || z.includes('kt-qp') || z.includes('hành lang')) return m.ktqp;
+  if (z.includes('ngoài trời')) return m.out;
+  return m.ut;
+}
 
 let state = {
   floor: 'indoor',
@@ -391,12 +666,21 @@ let state = {
   targetId: null,
   activeCompany: null,
   selectedCountry: null,
+  lang: 'vi',
   rotation: 0,
   settingOrigin: false,
   lastRoute: null,
   activeStepIdx: 0,
+  recent: [],
   transform: { x: 0, y: 0, scale: 1 }
 };
+
+try { state.recent = JSON.parse(localStorage.getItem('vde2026_recent') || '[]').slice(0, 5); } catch (_) { state.recent = []; }
+function pushRecent(id) {
+  if (!id || id.startsWith('INFO')) return;
+  state.recent = [id, ...state.recent.filter(x => x !== id)].slice(0, 5);
+  try { localStorage.setItem('vde2026_recent', JSON.stringify(state.recent)); } catch (_) {}
+}
 
 function norm(str) {
   return (str || '').toLowerCase()
@@ -430,11 +714,9 @@ const ADJ = { indoor: buildAdj('indoor'), outdoor: buildAdj('outdoor') };
 function dirBucket(dx, dy) { return Math.round(Math.atan2(dy, dx) / (Math.PI / 4)); }
 
 function computeBoothApproach(floor, nodePt, booth) {
-  const cx = booth.x + booth.w / 2;
-  const cy = booth.y + booth.h / 2;
+  const cx = booth.x + booth.w / 2, cy = booth.y + booth.h / 2;
   if (floor !== 'indoor') return [{ x: cx, y: cy, label: booth.id }];
-  const side = booth.side || 'auto';
-  const pts = [];
+  const side = booth.side || 'auto', pts = [];
   if (side === 'E' || side === 'W') {
     if (Math.abs(cy - nodePt.y) > 4) pts.push({ x: nodePt.x, y: cy, label: `Trước cửa gian ${booth.id}` });
     pts.push({ x: cx, y: cy, label: `Gian hàng ${booth.id}` });
@@ -511,40 +793,111 @@ function findRouteToBooth(floor, origBooth, tgtBooth) {
   const turns = Math.max(0, corridorSegs.length - 1);
 
   const steps = segments.map((seg, idx) => {
-    let action = 'Đi thẳng';
+    let actKey = 'straight';
     if (idx > 0) {
       const p = segments[idx - 1];
       const cross = (p.to.x - p.from.x)*(seg.to.y - seg.from.y) - (p.to.y - p.from.y)*(seg.to.x - seg.from.x);
-      action = cross > 0 ? 'Rẽ phải' : 'Rẽ trái';
+      actKey = cross > 0 ? 'right' : 'left';
     }
     const isFinalDoor = (idx === segments.length - 1);
     const meters = Math.max(2, Math.round(seg.len / PIXELS_PER_METER));
-    let text;
-    if (isFinalDoor && idx > 0 && seg.len < 85) {
-      text = `${action} vào đúng gian hàng ${tgtBooth.id} (${tgtBooth.name})`;
-    } else if (idx === 0) {
-      text = `Đi thẳng khoảng ${meters}m dọc hành lang tới ${seg.to.label}`;
-    } else {
-      text = `${action} tại ${seg.from.label}, đi thẳng ${meters}m tới ${seg.to.label}`;
-    }
-    return { idx: idx + 1, action, meters, text, turnX: seg.from.x, turnY: seg.from.y };
+    return {
+      idx: idx + 1,
+      actKey,
+      isFinalDoor,
+      meters,
+      fromLabel: seg.from.label,
+      toLabel: seg.to.label,
+      turnX: seg.from.x,
+      turnY: seg.from.y
+    };
   });
 
   return { points: rawPts, meters: Math.max(3, Math.round(totalPx / PIXELS_PER_METER)), turns, steps };
 }
 
-function getFacingHint(route) {
-  if (!route || !route.points || route.points.length < 2) return '';
+function getRelativeStartDir(route) {
+  if (!route || !route.points || route.points.length < 2) return 'straight';
   const a = route.points[0], b = route.points[1];
   const rad = (state.rotation * Math.PI) / 180;
   const dx = b.x - a.x, dy = b.y - a.y;
   const rx = dx * Math.cos(rad) - dy * Math.sin(rad);
   const ry = dx * Math.sin(rad) + dy * Math.cos(rad);
-  let rel = 'về phía trước';
-  if (Math.abs(rx) > Math.abs(ry)) rel = rx > 0 ? 'sang phía TAY PHẢI' : 'sang phía TAY TRÁI';
-  else rel = ry > 0 ? 'xuống phía dưới' : 'thẳng về phía trước';
-  const orig = getBoothById(state.originId);
-  return `🧭 Từ ${orig ? orig.name : 'Quầy Thông Tin 1'} (${state.rotation}°): đi ${rel}.`;
+  if (Math.abs(rx) > Math.abs(ry)) return rx > 0 ? 'right' : 'left';
+  return ry > 0 ? 'back' : 'straight';
+}
+
+function buildReceptionSentence(langCode, origBooth, tgtBooth, route) {
+  const L = LANGS[langCode] || LANGS.vi;
+  if (!route || !route.steps || !route.steps.length) return L.sameSpot;
+  const origTxt = origBooth && origBooth.isInfo ? L.infoName(origBooth.isInfo) : L.fromBooth(origBooth ? origBooth.id : 'INFO1');
+  const relDir = L.rel[getRelativeStartDir(route)];
+  const walkMin = Math.max(1, Math.round(route.meters / 65));
+  const tgtName = langCode === 'vi' ? tgtBooth.name : (tgtBooth.en || tgtBooth.name);
+  const zone = translateZone(tgtBooth.zone, langCode);
+  return L.sentence({
+    orig: origTxt,
+    rel: relDir,
+    meters: route.meters,
+    turnsTxt: L.turns(route.turns),
+    minTxt: L.min(walkMin),
+    tgtId: tgtBooth.id,
+    tgtName,
+    zone,
+    finalSide: ''
+  });
+}
+
+function formatStepText(st, tgtBooth, langCode) {
+  const L = LANGS[langCode] || LANGS.vi;
+  const act = L.act[st.actKey];
+  if (langCode === 'vi') {
+    if (st.isFinalDoor && st.idx > 1 && st.meters <= 9) return `${act} vào đúng gian ${tgtBooth.id}`;
+    return st.idx === 1 ? `${act} ${st.meters}m → ${st.toLabel}` : `${act}, đi ${st.meters}m → ${st.toLabel}`;
+  }
+  if (st.isFinalDoor) return `${act} → ${tgtBooth.id} (${st.meters}m)`;
+  return `${act} ~${st.meters}m`;
+}
+
+function stepIcon(st) {
+  if (st.isFinalDoor && st.actKey === 'straight') return '🏁';
+  if (st.actKey === 'right') return '↱';
+  if (st.actKey === 'left') return '↰';
+  return '⬆️';
+}
+
+// =========================================================================
+// OFFLINE VOICE TTS (IOS SAFARI SPEECHSYNTHESIS)
+// =========================================================================
+let isSpeaking = false;
+function stopSpeak() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  isSpeaking = false;
+  updateSpeakButtons();
+}
+function updateSpeakButtons() {
+  ['route-speak-btn', 'guest-speak-btn'].forEach(id => {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.classList.toggle('speaking', isSpeaking);
+    b.textContent = isSpeaking ? '🔇 Dừng / Stop' : '🔊 Nghe / Listen';
+  });
+}
+function toggleSpeak() {
+  if (!('speechSynthesis' in window)) { alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  if (isSpeaking) { stopSpeak(); return; }
+  const orig = getBoothById(state.originId), tgt = getBoothById(state.targetId);
+  if (!orig || !tgt || !state.lastRoute) return;
+  const text = buildReceptionSentence(state.lang, orig, tgt, state.lastRoute);
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = (LANGS[state.lang] || LANGS.vi).speech;
+  u.rate = 0.96;
+  u.onend = () => { isSpeaking = false; updateSpeakButtons(); };
+  u.onerror = () => { isSpeaking = false; updateSpeakButtons(); };
+  isSpeaking = true;
+  updateSpeakButtons();
+  window.speechSynthesis.speak(u);
 }
 
 // =========================================================================
@@ -660,11 +1013,7 @@ function fitMap() {
   const g = DATA[state.floor];
   const vw = vp.clientWidth, vh = vp.clientHeight - 155;
   const scale = Math.max(0.16, Math.min(vw / g.width, vh / g.height) * 0.96);
-  state.transform = {
-    scale,
-    x: (vw - g.width * scale) / 2,
-    y: (vh - g.height * scale) / 2 + 42
-  };
+  state.transform = { scale, x: (vw - g.width * scale) / 2, y: (vh - g.height * scale) / 2 + 42 };
   applyTransform();
 }
 
@@ -696,9 +1045,7 @@ function toggleContrast() {
 
 (function initIOSGestures() {
   const vp = document.getElementById('map-viewport');
-  let mode = null;
-  let lastX = 0, lastY = 0, moved = 0;
-  let lastDist = 0, lastMid = { x: 0, y: 0 };
+  let mode = null, lastX = 0, lastY = 0, moved = 0, lastDist = 0, lastMid = { x: 0, y: 0 };
   let lastTapTime = 0, lastTapPos = { x: 0, y: 0 };
 
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev =>
@@ -707,13 +1054,9 @@ function toggleContrast() {
 
   vp.addEventListener('touchstart', e => {
     if (e.touches.length === 1) {
-      mode = 'pan';
-      lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
-      moved = 0; isDraggingMap = false;
+      mode = 'pan'; lastX = e.touches[0].clientX; lastY = e.touches[0].clientY; moved = 0; isDraggingMap = false;
     } else if (e.touches.length === 2) {
-      e.preventDefault();
-      mode = 'pinch'; isDraggingMap = true;
-      suppressTapUntil = Date.now() + 360;
+      e.preventDefault(); mode = 'pinch'; isDraggingMap = true; suppressTapUntil = Date.now() + 360;
       const [t1, t2] = e.touches;
       lastDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
       lastMid = { x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 };
@@ -727,15 +1070,13 @@ function toggleContrast() {
       const dx = x - lastX, dy = y - lastY;
       moved += Math.hypot(dx, dy);
       if (moved > 8) { isDraggingMap = true; suppressTapUntil = Date.now() + 260; }
-      state.transform.x += dx; state.transform.y += dy;
-      lastX = x; lastY = y; applyTransform();
+      state.transform.x += dx; state.transform.y += dy; lastX = x; lastY = y; applyTransform();
     } else if (mode === 'pinch' && e.touches.length === 2) {
       const [t1, t2] = e.touches;
       const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
       const mid = { x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 };
       if (lastDist > 0) {
-        const oldS = state.transform.scale;
-        const newS = Math.min(3.8, Math.max(0.16, oldS * (dist / lastDist)));
+        const oldS = state.transform.scale, newS = Math.min(3.8, Math.max(0.16, oldS * (dist / lastDist)));
         const ratio = newS / oldS;
         state.transform.x = mid.x - (mid.x - state.transform.x) * ratio + (mid.x - lastMid.x);
         state.transform.y = mid.y - (mid.y - state.transform.y) * ratio + (mid.y - lastMid.y);
@@ -750,17 +1091,12 @@ function toggleContrast() {
       if (mode === 'pan' && moved <= 8 && e.changedTouches.length === 1) {
         const now = Date.now(), t = e.changedTouches[0];
         if (now - lastTapTime < 300 && Math.hypot(t.clientX - lastTapPos.x, t.clientY - lastTapPos.y) < 32) {
-          suppressTapUntil = now + 300;
-          zoomAt(t.clientX, t.clientY, 1.55);
-          lastTapTime = 0;
-        } else {
-          lastTapTime = now; lastTapPos = { x: t.clientX, y: t.clientY };
-        }
+          suppressTapUntil = now + 300; zoomAt(t.clientX, t.clientY, 1.55); lastTapTime = 0;
+        } else { lastTapTime = now; lastTapPos = { x: t.clientX, y: t.clientY }; }
       }
       mode = null; lastDist = 0; isDraggingMap = false;
     } else if (e.touches.length === 1) {
-      mode = 'pan'; lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
-      suppressTapUntil = Date.now() + 260;
+      mode = 'pan'; lastX = e.touches[0].clientX; lastY = e.touches[0].clientY; suppressTapUntil = Date.now() + 260;
     }
   };
   vp.addEventListener('touchend', resetTouch, { passive: true });
@@ -780,103 +1116,70 @@ function toggleContrast() {
 })();
 
 // =========================================================================
-// SMOOTH VERTICAL DRAG-UP / DRAG-DOWN ON BOTTOM SHEET CONTROLS ZONE
+// SMOOTH VERTICAL DRAG ON BOTTOM SHEET CONTROLS ZONE
 // =========================================================================
 (function initSheetDrag() {
   const sheet = document.getElementById('sheet');
   const dragZone = document.getElementById('sheet-drag-zone');
-  let startX = 0, startY = 0, startH = 0, lastY = 0, lastTime = 0, velY = 0;
-  let dragging = false, lockedAxis = null; // 'v' | 'h' | null
+  let startX = 0, startY = 0, startH = 0, lastY = 0, lastTime = 0, velY = 0, dragging = false, lockedAxis = null;
 
   function snapBounds() {
     const vh = window.innerHeight;
-    return { low: 142, mid: Math.round(vh * 0.46), high: Math.round(vh * 0.78) };
+    return { low: 142, mid: Math.round(vh * 0.48), high: Math.round(vh * 0.80) };
   }
-
   function startDrag(x, y) {
-    startX = x; startY = lastY = y;
-    startH = sheet.getBoundingClientRect().height;
-    lastTime = Date.now(); velY = 0;
-    dragging = false; lockedAxis = null;
+    startX = x; startY = lastY = y; startH = sheet.getBoundingClientRect().height;
+    lastTime = Date.now(); velY = 0; dragging = false; lockedAxis = null;
   }
-
   function moveDrag(x, y, ev) {
     const dx = x - startX, dy = y - startY;
     if (!lockedAxis) {
       if (Math.abs(dy) > 7 && Math.abs(dy) > Math.abs(dx) * 1.15) {
-        lockedAxis = 'v';
-        dragging = true;
-        sheet.classList.add('dragging');
+        lockedAxis = 'v'; dragging = true; sheet.classList.add('dragging');
       } else if (Math.abs(dx) > 7 && Math.abs(dx) >= Math.abs(dy)) {
-        lockedAxis = 'h';
-        return;
-      } else {
-        return;
-      }
+        lockedAxis = 'h'; return;
+      } else return;
     }
     if (lockedAxis !== 'v') return;
     if (ev && ev.cancelable) ev.preventDefault();
-    const now = Date.now();
-    const dt = Math.max(1, now - lastTime);
-    velY = (y - lastY) / dt; // px/ms (+ = down, - = up)
-    lastY = y; lastTime = now;
+    const now = Date.now(), dt = Math.max(1, now - lastTime);
+    velY = (y - lastY) / dt; lastY = y; lastTime = now;
     const b = snapBounds();
-    const newH = Math.min(b.high + 20, Math.max(b.low - 14, startH - dy));
-    sheet.style.height = newH + 'px';
+    sheet.style.height = Math.min(b.high + 20, Math.max(b.low - 14, startH - dy)) + 'px';
   }
-
   function endDrag() {
     if (!dragging) { lockedAxis = null; return; }
     dragging = false; lockedAxis = null;
-    const curH = sheet.getBoundingClientRect().height;
-    const b = snapBounds();
-    sheet.classList.remove('dragging');
-    sheet.style.height = '';
-
-    // Velocity-aware snapping (like iOS Maps)
+    const curH = sheet.getBoundingClientRect().height, b = snapBounds();
+    sheet.classList.remove('dragging'); sheet.style.height = '';
     let target = 'mid';
-    if (velY < -0.45) {
-      target = curH < b.mid ? 'mid' : 'high';
-    } else if (velY > 0.45) {
-      target = curH > b.mid ? 'mid' : 'low';
-    } else {
-      const dists = [
-        ['low', Math.abs(curH - b.low)],
-        ['mid', Math.abs(curH - b.mid)],
-        ['high', Math.abs(curH - b.high)]
-      ];
-      dists.sort((a, c) => a[1] - c[1]);
-      target = dists[0][0];
+    if (velY < -0.45) target = curH < b.mid ? 'mid' : 'high';
+    else if (velY > 0.45) target = curH > b.mid ? 'mid' : 'low';
+    else {
+      const dists = [['low', Math.abs(curH - b.low)], ['mid', Math.abs(curH - b.mid)], ['high', Math.abs(curH - b.high)]];
+      dists.sort((a, c) => a[1] - c[1]); target = dists[0][0];
     }
     setSheetSnap(target);
   }
-
-  dragZone.addEventListener('touchstart', e => {
-    if (e.touches.length !== 1) return;
-    startDrag(e.touches[0].clientX, e.touches[0].clientY);
-  }, { passive: true });
-
-  dragZone.addEventListener('touchmove', e => {
-    if (e.touches.length !== 1) return;
-    moveDrag(e.touches[0].clientX, e.touches[0].clientY, e);
-  }, { passive: false });
-
+  dragZone.addEventListener('touchstart', e => { if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  dragZone.addEventListener('touchmove', e => { if (e.touches.length === 1) moveDrag(e.touches[0].clientX, e.touches[0].clientY, e); }, { passive: false });
   dragZone.addEventListener('touchend', endDrag, { passive: true });
   dragZone.addEventListener('touchcancel', endDrag, { passive: true });
-
-  // Mouse drag support for desktop preview
   let mDown = false;
-  dragZone.addEventListener('mousedown', e => {
-    if (e.button !== 0 || e.target.tagName === 'INPUT') return;
-    mDown = true; startDrag(e.clientX, e.clientY);
-  });
+  dragZone.addEventListener('mousedown', e => { if (e.button === 0 && e.target.tagName !== 'INPUT') { mDown = true; startDrag(e.clientX, e.clientY); } });
   window.addEventListener('mousemove', e => { if (mDown) moveDrag(e.clientX, e.clientY, e); });
   window.addEventListener('mouseup', () => { if (mDown) { mDown = false; endDrag(); } });
 })();
 
 // =========================================================================
-// COUNTRY FILTER
+// COUNTRY FILTER & SMART CHIP COLLAPSE
 // =========================================================================
+function updateChipsVisibility(forceShow = false) {
+  const wrap = document.getElementById('chips-wrapper');
+  const shouldHide = !forceShow && Boolean(state.targetId) && !state.selectedCountry && !searchInput.value.trim();
+  wrap.classList.toggle('collapsed', shouldHide);
+}
+
 function renderCountryBar() {
   const bar = document.getElementById('country-bar');
   const counts = {};
@@ -897,6 +1200,7 @@ function selectCountry(code) {
   renderCountryBar();
   renderMap();
   renderCountryResults();
+  updateChipsVisibility(true);
   if (state.selectedCountry) setSheetSnap('mid');
 }
 
@@ -912,7 +1216,7 @@ function renderCountryResults() {
 
   box.innerHTML = `
     <div class="country-header">
-      <span>${cObj.flag} ${cObj.name} — ${matched.length} gian hàng (${state.floor === 'indoor' ? 'Trong nhà' : 'Ngoài trời'})</span>
+      <span>${cObj.flag} ${cObj.name} — ${matched.length} gian (${state.floor === 'indoor' ? 'Trong nhà' : 'Ngoài trời'})</span>
       <button class="country-clear" onclick="selectCountry(null)">Bỏ lọc ✕</button>
     </div>
     ${matched.map(({ b, r }) => `
@@ -927,7 +1231,7 @@ function renderCountryResults() {
 }
 
 // =========================================================================
-// ORIGIN, SEARCH & ROUTING (ZOOM & POSITION LOCKED ON SELECTION)
+// ORIGIN, SEARCH, RECENT & ROUTING
 // =========================================================================
 function onInfoTap(id) { if (isDraggingMap || Date.now() < suppressTapUntil) return; setOrigin(id); }
 function onBoothTap(id) {
@@ -958,7 +1262,7 @@ function updateOriginUI() {
   cBtn.textContent = state.settingOrigin ? 'Chạm map' : (isCustom ? `📍 ${state.originId}` : '📍 Khác');
   const b = getBoothById(state.originId);
   document.getElementById('top-origin-badge').textContent =
-    b && b.isInfo ? `VDE 2026 • Quầy TT ${b.isInfo}` : `VDE 2026 • Từ ${state.originId}`;
+    b && b.isInfo ? `VDE 2026 • Quầy ${b.isInfo}` : `VDE 2026 • ${state.originId}`;
 }
 
 function toggleSetOriginMode() { state.settingOrigin = !state.settingOrigin; updateOriginUI(); }
@@ -972,16 +1276,43 @@ function setFloor(fl) {
   updateOriginUI(); renderCountryBar(); renderCountryResults(); renderMap(); fitMap();
 }
 
+function setLang(code) {
+  if (!LANGS[code]) return;
+  stopSpeak();
+  state.lang = code;
+  if (state.targetId) {
+    renderRoutePanel();
+    syncUrl();
+    if (document.getElementById('guest-modal').classList.contains('open')) renderGuestModal();
+  }
+}
+
 function selectTarget(id, companyObj = null) {
   const b = getBoothById(id);
   if (!b) return;
+  stopSpeak();
   if (b.floor !== state.floor) setFloor(b.floor);
   state.targetId = id; state.activeCompany = companyObj; state.activeStepIdx = 0;
+  pushRecent(id);
   document.getElementById('suggestions').innerHTML = '';
   document.getElementById('numpad').classList.remove('open');
+  document.getElementById('btn-pad').classList.remove('primary');
   computeAndRenderRoute();
+  updateChipsVisibility(false);
   if (state.selectedCountry) renderCountryResults();
   setSheetSnap('mid');
+}
+
+function clearRoute() {
+  stopSpeak();
+  state.targetId = null;
+  state.activeCompany = null;
+  state.lastRoute = null;
+  document.getElementById('route-panel').innerHTML = '';
+  updateChipsVisibility(true);
+  renderMap();
+  setSheetSnap('low');
+  syncUrl();
 }
 
 function selectCompany(comp) {
@@ -1009,27 +1340,40 @@ function routeNearestWC() {
   if (best) selectTarget(best.id);
 }
 
-function computeAndRenderRoute() {
-  const orig = getBoothById(state.originId), tgt = getBoothById(state.targetId);
-  if (!orig || !tgt) return;
-  const r = findRouteToBooth(state.floor, orig, tgt);
-  state.lastRoute = r;
-  renderMap();
-  renderRoutePanel();
+function syncUrl() {
   try {
     const u = new URL(location.href);
-    u.searchParams.set('from', state.originId); u.searchParams.set('to', state.targetId);
+    u.searchParams.set('from', state.originId);
+    if (state.targetId) u.searchParams.set('to', state.targetId); else u.searchParams.delete('to');
     u.searchParams.set('floor', state.floor);
+    u.searchParams.set('lang', state.lang);
     history.replaceState(null, '', u.toString());
   } catch (_) {}
 }
 
+function computeAndRenderRoute() {
+  const orig = getBoothById(state.originId), tgt = getBoothById(state.targetId);
+  if (!orig || !tgt) return;
+  state.lastRoute = findRouteToBooth(state.floor, orig, tgt);
+  renderMap();
+  renderRoutePanel();
+  syncUrl();
+}
+
+function langBarHtml() {
+  return Object.values(LANGS).map(L =>
+    `<button class="lang-pill ${state.lang === L.code ? 'active' : ''}" onclick="setLang('${L.code}')">${L.flag} ${L.label}</button>`
+  ).join('');
+}
+
 function renderRoutePanel() {
   const el = document.getElementById('route-panel');
-  const tgt = getBoothById(state.targetId), r = state.lastRoute;
+  const orig = getBoothById(state.originId), tgt = getBoothById(state.targetId), r = state.lastRoute;
   if (!tgt || !r) { el.innerHTML = ''; return; }
   const walkMin = Math.max(1, Math.round(r.meters / 65));
   const flags = (tgt.countries || []).filter(c => c !== 'INT').map(c => COUNTRY_MAP[c] ? `${COUNTRY_MAP[c].flag} ${COUNTRY_MAP[c].name}` : c).join(', ');
+  const sentence = buildReceptionSentence(state.lang, orig, tgt, r);
+
   let multiHtml = '';
   if (state.activeCompany && state.activeCompany.booths.length > 1) {
     multiHtml = `<div class="multi-bar">` + state.activeCompany.booths.map(bid => {
@@ -1037,30 +1381,46 @@ function renderRoutePanel() {
       return `<button class="multi-btn ${bid === state.targetId ? 'active' : ''}" onclick="selectTarget('${bid}', state.activeCompany)">${bid} • ${b && b.floor==='outdoor'?'Ngoài trời':'Trong nhà'}</button>`;
     }).join('') + `</div>`;
   }
+
   const stepsHtml = r.steps.length
     ? `<div class="steps-carousel">` + r.steps.map((st, idx) => `
         <div class="step-card ${idx === state.activeStepIdx ? 'active' : ''}" onclick="selectStep(${idx})">
-          <div class="step-num">Bước ${st.idx}/${r.steps.length} • ${st.action}</div>
-          <div class="step-txt">${st.text}</div>
-          <div class="step-meta">Khoảng ${st.meters}m • Chạm để đánh dấu ngã rẽ</div>
+          <div class="step-ico">${stepIcon(st)}</div>
+          <div>
+            <div class="step-num">${idx + 1}/${r.steps.length} • ${(LANGS[state.lang]||LANGS.vi).act[st.actKey]}</div>
+            <div class="step-txt">${formatStepText(st, tgt, state.lang)}</div>
+          </div>
         </div>`).join('') + `</div>`
-    : `<div class="facing-banner">✅ Bạn đang đứng ngay tại gian hàng này!</div>`;
+    : '';
 
   el.innerHTML = `
     <div class="route-card">
-      <div class="route-dest">${tgt.id} — ${tgt.name}</div>
-      <div style="font-size:11.5px;color:#64748b;">${tgt.zone} • ${tgt.en}</div>
+      <div class="route-top">
+        <div>
+          <div class="route-dest">${tgt.id} — ${tgt.name}</div>
+          <div style="font-size:11.5px;color:#64748b;">${tgt.zone} • ${tgt.en}</div>
+        </div>
+        <button class="route-close" onclick="clearRoute()" title="Xóa lộ trình / Tìm lượt mới">✕</button>
+      </div>
       <div class="route-metrics">
-        <span class="badge turns">↪ ${r.turns} lần rẽ</span>
+        <span class="badge turns">↪ ${r.turns} rẽ</span>
         <span class="badge dist">📏 ~${r.meters}m</span>
-        <span class="badge time">🚶 ~${walkMin} phút</span>
+        <span class="badge time">🚶 ~${walkMin}p</span>
         ${flags ? `<span class="badge flag">${flags}</span>` : ''}
       </div>
       ${multiHtml}
-      <div class="facing-banner">${getFacingHint(r)}</div>
+      <div class="lang-bar">${langBarHtml()}</div>
+      <div class="guide-box">
+        <div class="guide-text">${sentence}</div>
+        <div class="guide-actions">
+          <button class="guide-btn primary" onclick="openGuestView()">👁️ Đưa khách xem</button>
+          <button class="guide-btn" id="route-speak-btn" onclick="toggleSpeak()">🔊 Nghe / Listen</button>
+        </div>
+      </div>
     </div>
     ${stepsHtml}
   `;
+  updateSpeakButtons();
 }
 
 function selectStep(idx) {
@@ -1069,17 +1429,67 @@ function selectStep(idx) {
   renderMap(); renderRoutePanel();
 }
 
+// =========================================================================
+// SHOW-TO-GUEST FULLSCREEN MODAL & SCHEDULE MODAL
+// =========================================================================
+function openGuestView() {
+  if (!state.targetId || !state.lastRoute) return;
+  renderGuestModal();
+  document.getElementById('guest-modal').classList.add('open');
+}
+function closeGuestView() {
+  stopSpeak();
+  document.getElementById('guest-modal').classList.remove('open');
+}
+function renderGuestModal() {
+  const orig = getBoothById(state.originId), tgt = getBoothById(state.targetId), r = state.lastRoute;
+  if (!tgt || !r) return;
+  const L = LANGS[state.lang] || LANGS.vi;
+  document.getElementById('guest-lang-bar').innerHTML = langBarHtml();
+  document.getElementById('guest-code').textContent = tgt.id;
+  document.getElementById('guest-name').textContent = state.lang === 'vi' ? tgt.name : `${tgt.en} (${tgt.name})`;
+  document.getElementById('guest-sentence').textContent = buildReceptionSentence(state.lang, orig, tgt, r);
+  document.getElementById('guest-steps-strip').innerHTML = r.steps.map(st =>
+    `<span class="guest-step-pill">${stepIcon(st)} ${L.act[st.actKey]} ${st.meters}m</span>`
+  ).join('');
+  document.getElementById('guest-qr-title').textContent = L.qrTitle;
+  document.getElementById('guest-qr-sub').textContent = L.qrSub;
+  drawQRToCanvas(getShareUrl(), document.getElementById('guest-qr-canvas'));
+  updateSpeakButtons();
+}
+
+function openSchedule() { document.getElementById('sched-modal').classList.add('open'); }
+function closeSchedule() { document.getElementById('sched-modal').classList.remove('open'); }
+
+// =========================================================================
+// SEARCH + RECENT 5 BOOTHS
+// =========================================================================
 const searchInput = document.getElementById('search-input');
 searchInput.addEventListener('input', () => {
   const q = norm(searchInput.value);
   document.getElementById('btn-clear').style.display = q ? 'block' : 'none';
-  renderSuggestions(q);
+  if (!q) { renderRecentInSuggestions(); updateChipsVisibility(true); }
+  else renderSuggestions(q);
 });
-searchInput.addEventListener('focus', () => { if (document.getElementById('sheet').dataset.snap === 'low') setSheetSnap('mid'); });
+searchInput.addEventListener('focus', () => {
+  updateChipsVisibility(true);
+  if (document.getElementById('sheet').dataset.snap === 'low') setSheetSnap('mid');
+  if (!norm(searchInput.value)) renderRecentInSuggestions();
+});
+
+function renderRecentInSuggestions() {
+  const box = document.getElementById('suggestions');
+  if (!state.recent.length) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="recent-bar"><span class="recent-label">Gần đây:</span>` +
+    state.recent.map(id => {
+      const b = getBoothById(id);
+      return b ? `<button class="chip recent" onclick="selectTarget('${b.id}')">${b.id}</button>` : '';
+    }).join('') + `</div>`;
+}
 
 function renderSuggestions(q) {
   const box = document.getElementById('suggestions');
-  if (!q) { box.innerHTML = ''; return; }
+  if (!q) { renderRecentInSuggestions(); return; }
   const results = [];
   for (const c of DATA.companies) {
     const cNames = (c.countries || []).map(cc => COUNTRY_MAP[cc]?.name || '').join(' ');
@@ -1111,7 +1521,13 @@ function renderSuggestions(q) {
          <span class="sug-code">${r.booth.id}</span></div>`
   ).join('');
 }
-function clearSearch() { searchInput.value = ''; document.getElementById('btn-clear').style.display = 'none'; document.getElementById('suggestions').innerHTML = ''; }
+
+function clearSearch() {
+  searchInput.value = '';
+  document.getElementById('btn-clear').style.display = 'none';
+  document.getElementById('suggestions').innerHTML = '';
+  updateChipsVisibility(!state.targetId);
+}
 function setSheetSnap(snap) { document.getElementById('sheet').dataset.snap = snap; }
 function cycleSheetSnap() { const s = document.getElementById('sheet'); const o = ['low','mid','high']; setSheetSnap(o[(o.indexOf(s.dataset.snap)+1)%3]); }
 
@@ -1216,22 +1632,30 @@ const QR = (() => {
   return { encode };
 })();
 
-function getShareUrl() {
-  const base = location.href.split('?')[0], p = new URLSearchParams();
-  p.set('from', state.originId); if (state.targetId) p.set('to', state.targetId);
-  p.set('floor', state.floor);
-  return `${base}?${p.toString()}`;
-}
-function openQR() {
-  const url = getShareUrl(), mat = QR.encode(url);
-  const canvas = document.getElementById('qr-canvas'), ctx = canvas.getContext('2d');
+function drawQRToCanvas(url, canvas) {
+  const mat = QR.encode(url), ctx = canvas.getContext('2d');
   const N = mat.length, pad = 2, cell = Math.floor(canvas.width / (N + pad * 2));
   const off = Math.floor((canvas.width - cell * N) / 2);
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = '#0f172a';
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (mat[r][c] === 1) ctx.fillRect(off + c * cell, off + r * cell, cell, cell);
+}
+
+function getShareUrl() {
+  const base = location.href.split('?')[0], p = new URLSearchParams();
+  p.set('from', state.originId);
+  if (state.targetId) p.set('to', state.targetId);
+  p.set('floor', state.floor);
+  p.set('lang', state.lang);
+  return `${base}?${p.toString()}`;
+}
+function openQR() {
+  const url = getShareUrl();
+  drawQRToCanvas(url, document.getElementById('qr-canvas'));
   const tgt = getBoothById(state.targetId);
-  document.getElementById('qr-desc').textContent = tgt ? `Lộ trình từ ${state.originId} → ${tgt.id} (${tgt.name})` : 'Mã QR mở ứng dụng chỉ đường VDE 2026.';
+  document.getElementById('qr-desc').textContent = tgt
+    ? `Lộ trình (${state.lang.toUpperCase()}): ${state.originId} → ${tgt.id} (${tgt.name})`
+    : 'Mã QR mở ứng dụng chỉ đường VDE 2026.';
   document.getElementById('qr-url-text').textContent = url;
   document.getElementById('qr-modal').classList.add('open');
 }
@@ -1242,6 +1666,7 @@ function copyShareUrl() { if (navigator.clipboard) navigator.clipboard.writeText
   const params = new URLSearchParams(location.search);
   if (params.get('floor') === 'outdoor') state.floor = 'outdoor';
   if (params.get('from') && getBoothById(params.get('from'))) state.originId = params.get('from');
+  if (params.get('lang') && LANGS[params.get('lang')]) state.lang = params.get('lang');
   updateOriginUI(); renderCountryBar(); renderMap(); fitMap();
   if (params.get('to') && getBoothById(params.get('to'))) selectTarget(params.get('to'));
   window.addEventListener('resize', fitMap);
