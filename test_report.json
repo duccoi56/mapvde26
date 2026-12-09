@@ -1,15 +1,10 @@
 {
   "status": "PASS",
-  "version": "v4.0.0",
-  "indoor_booths_individual": 223,
-  "outdoor_zones": 11,
-  "ktqp_31_turns_from_info1": 2,
-  "ios_native_touch_engine": true,
-  "zero_flicker_svg_overlay": true,
+  "version": "v5.0.0",
+  "sheet_drag_zone_enabled": true,
+  "shortest_mode_removed": true,
+  "always_min_turns": true,
+  "compact_origin_grid": true,
   "zoom_pan_locked_on_select": true,
-  "unreachable": [],
-  "bad_endpoint": [],
-  "missing_company_booths": [],
-  "zero_external_cdn": true,
-  "pwa_assets_complete": true
+  "zero_external_cdn": true
 }

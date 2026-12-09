@@ -21,12 +21,12 @@
     --primary: #0066ff;
     --primary-dark: #0044b3;
     --emerald: #059669;
-    --border: #cbd5e1;
+    --border: #e2e8f0;
     --map-bg: #0070ba;
     --route-color: #ff5500;
     --route-glow: rgba(255, 255, 255, 0.94);
     --safe-top: env(safe-area-inset-top, 44px);
-    --safe-bot: env(safe-area-inset-bottom, 22px);
+    --safe-bot: env(safe-area-inset-bottom, 20px);
   }
   body.high-contrast {
     --route-color: #e60023;
@@ -40,45 +40,49 @@
     touch-action: none;
     overscroll-behavior: none;
   }
+
+  /* Top Floating Bar */
   .top-bar {
     position: fixed; top: 0; left: 0; right: 0; z-index: 30;
-    padding: calc(var(--safe-top) + 6px) 12px 8px;
-    background: linear-gradient(180deg, rgba(11,25,44,0.92) 0%, rgba(11,25,44,0.68) 80%, rgba(11,25,44,0) 100%);
+    padding: calc(var(--safe-top) + 4px) 12px 6px;
+    background: linear-gradient(180deg, rgba(11,25,44,0.9) 0%, rgba(11,25,44,0.6) 78%, rgba(11,25,44,0) 100%);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     pointer-events: none;
   }
   .top-bar > * { pointer-events: auto; }
   .brand-pill {
-    display: flex; align-items: center; gap: 7px;
-    background: rgba(15,23,42,0.9); color: #fff;
-    padding: 7px 11px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18);
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(15,23,42,0.88); color: #fff;
+    padding: 6px 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    font-size: 13px; font-weight: 800; white-space: nowrap;
+    font-size: 12.5px; font-weight: 800; white-space: nowrap;
   }
-  .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.32); }
+  .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.3); }
   .seg-floor {
-    display: flex; background: rgba(15,23,42,0.9); border-radius: 14px; padding: 3px;
-    border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(12px);
+    display: flex; background: rgba(15,23,42,0.88); border-radius: 12px; padding: 2.5px;
+    border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(12px);
   }
   .seg-floor button {
-    border: none; background: transparent; color: #cbd5e1; font-size: 12px; font-weight: 700;
-    padding: 6px 10px; border-radius: 11px; cursor: pointer; white-space: nowrap;
+    border: none; background: transparent; color: #cbd5e1; font-size: 11.5px; font-weight: 700;
+    padding: 5px 10px; border-radius: 9.5px; cursor: pointer; white-space: nowrap;
   }
   .seg-floor button.active { background: #fff; color: #0f172a; }
 
+  /* Floating Map Controls */
   .map-fab-col {
-    position: fixed; right: 12px; top: calc(var(--safe-top) + 56px); z-index: 25;
-    display: flex; flex-direction: column; gap: 8px;
+    position: fixed; right: 10px; top: calc(var(--safe-top) + 50px); z-index: 25;
+    display: flex; flex-direction: column; gap: 7px;
   }
   .fab {
-    width: 44px; height: 44px; border-radius: 14px; border: 1px solid rgba(15,23,42,0.12);
-    background: rgba(255,255,255,0.95); color: #0f172a; font-size: 15px; font-weight: 800;
+    width: 40px; height: 40px; border-radius: 12px; border: 1px solid rgba(15,23,42,0.1);
+    background: rgba(255,255,255,0.94); color: #0f172a; font-size: 15px; font-weight: 800;
     display: flex; align-items: center; justify-content: center; flex-direction: column;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.22); cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.2); cursor: pointer;
   }
-  .fab small { font-size: 9px; font-weight: 700; line-height: 1; margin-top: 1px; }
+  .fab small { font-size: 8.5px; font-weight: 800; line-height: 1; margin-top: 1px; }
   .fab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
+  /* Map Viewport */
   #map-viewport { position: fixed; inset: 0; background: var(--map-bg); overflow: hidden; touch-action: none; }
   #map-stage { transform-origin: 0 0; will-change: transform; position: absolute; top: 0; left: 0; }
   svg#expo-svg { display: block; user-select: none; -webkit-user-select: none; }
@@ -92,59 +96,57 @@
   .pulse-ring { transform-box: fill-box; transform-origin: center; animation: pulseAnim 1.8s ease-out infinite; }
   @keyframes pulseAnim { 0% { transform: scale(1); opacity: 0.85; } 100% { transform: scale(2.8); opacity: 0; } }
 
-  /* Thumb-Zone Bottom Sheet (Safari iPhone 13 Pro Max Optimized) */
+  /* Ultra-Compact Draggable Bottom Sheet (iPhone 13 Pro Max) */
   .sheet {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-    background: var(--surface); border-radius: 22px 22px 0 0;
-    box-shadow: 0 -8px 30px rgba(0,0,0,0.28);
-    padding-bottom: calc(var(--safe-bot) + 6px);
+    background: var(--surface); border-radius: 20px 20px 0 0;
+    box-shadow: 0 -6px 26px rgba(0,0,0,0.24);
+    padding-bottom: calc(var(--safe-bot) + 4px);
     display: flex; flex-direction: column;
-    transition: height 0.24s cubic-bezier(0.22,1,0.36,1);
+    transition: height 0.26s cubic-bezier(0.22,1,0.36,1);
     max-height: 82vh;
+    will-change: height;
   }
-  .sheet[data-snap="low"]  { height: 158px; }
-  .sheet[data-snap="mid"]  { height: 47vh; }
+  .sheet.dragging { transition: none !important; }
+  .sheet[data-snap="low"]  { height: 142px; }
+  .sheet[data-snap="mid"]  { height: 46vh; }
   .sheet[data-snap="high"] { height: 78vh; }
 
+  /* Entire Top Control Zone is Vertically Draggable */
+  #sheet-drag-zone {
+    flex-shrink: 0;
+    touch-action: pan-x;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
   .sheet-handle-area {
-    padding: 7px 14px 4px; display: flex; align-items: center; justify-content: center;
-    position: relative; cursor: pointer;
+    padding: 8px 14px 5px; display: flex; align-items: center; justify-content: center;
+    cursor: grab;
   }
-  .sheet-handle { width: 42px; height: 5px; border-radius: 99px; background: #cbd5e1; }
-  .snap-toggle-btn {
-    position: absolute; right: 14px; top: 4px; border: none; background: var(--surface-2);
-    color: var(--muted); font-size: 11px; font-weight: 800; padding: 3px 8px;
-    border-radius: 99px; cursor: pointer; white-space: nowrap;
-  }
+  .sheet-handle { width: 40px; height: 4.5px; border-radius: 99px; background: #cbd5e1; }
 
-  .sheet-head { padding: 2px 14px 6px; }
-  .origin-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    margin-bottom: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  .sheet-head { padding: 0 12px 5px; }
+
+  /* Clean 4-column Origin Segmented Row (No shortest-path clutter!) */
+  .origin-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    margin-bottom: 6px;
   }
-  .origin-row::-webkit-scrollbar { display: none; }
-  .info-switch { display: inline-flex; gap: 4px; align-items: center; flex-shrink: 0; }
   .info-btn {
-    border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8;
-    font-size: 11.5px; font-weight: 800; padding: 5px 8px; border-radius: 99px;
-    cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    border: 1px solid #dbeafe; background: #f1f5f9; color: #334155;
+    font-size: 12px; font-weight: 800; padding: 6px 4px; border-radius: 10px;
+    cursor: pointer; white-space: nowrap; text-align: center;
+    transition: background 0.15s, color 0.15s;
   }
-  .info-btn.active { background: #0066ff; color: #fff; border-color: #0066ff; }
-  .mode-toggle {
-    display: inline-flex; background: var(--surface-2); border-radius: 99px;
-    padding: 2px; border: 1px solid var(--border); flex-shrink: 0;
-  }
-  .mode-toggle button {
-    border: none; background: transparent; font-size: 11px; font-weight: 700; color: var(--muted);
-    padding: 4px 8px; border-radius: 99px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-  }
-  .mode-toggle button.active { background: var(--primary); color: #fff; }
+  .info-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 2px 6px rgba(0,102,255,0.28); }
 
-  .search-row { display: flex; gap: 6px; align-items: center; }
+  /* Compact Search Row */
+  .search-row { display: flex; gap: 5px; align-items: center; }
   .search-box {
     flex: 1; display: flex; align-items: center; gap: 6px;
-    background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 14px;
-    padding: 0 10px; height: 42px;
+    background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 0 10px; height: 40px;
   }
   .search-box:focus-within { border-color: var(--primary); background: #fff; }
   .search-box input {
@@ -152,92 +154,94 @@
     font-size: 16px; color: var(--text); font-weight: 600; min-width: 0;
   }
   .icon-btn {
-    height: 42px; min-width: 42px; padding: 0 10px; border-radius: 14px;
+    height: 40px; min-width: 40px; padding: 0 9px; border-radius: 12px;
     border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
-    font-size: 13px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 12.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center;
     white-space: nowrap;
   }
   .icon-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
 
+  /* Compact Scrollable Chips */
   .chip-row {
-    display: flex; gap: 6px; overflow-x: auto; padding: 4px 14px 4px;
+    display: flex; gap: 5px; overflow-x: auto; padding: 3px 12px 4px;
     scrollbar-width: none; -webkit-overflow-scrolling: touch; flex-shrink: 0;
   }
   .chip-row::-webkit-scrollbar { display: none; }
   .chip {
     flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-    border-radius: 99px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    border-radius: 99px; padding: 4.5px 9.5px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
   .chip.wc { background: #ecfeff; border-color: #67e8f9; color: #0e7490; }
   .chip.country { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
-  .chip.country.active { background: #059669; border-color: #059669; color: #ffffff; }
+  .chip.country.active { background: var(--emerald); border-color: var(--emerald); color: #ffffff; }
 
-  .sheet-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 14px 12px; }
+  /* Scrollable Results & Route Body */
+  .sheet-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 12px 10px; }
 
   .sug-item {
-    padding: 9px 8px; border-bottom: 1px solid #e2e8f0; cursor: pointer;
+    padding: 8px 6px; border-bottom: 1px solid #f1f5f9; cursor: pointer;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
   .sug-item.active-item { background: #fff7ed; border-radius: 10px; }
-  .sug-code { background: #0f172a; color: #fff; font-size: 11px; font-weight: 800; padding: 4px 7px; border-radius: 8px; white-space: nowrap; }
+  .sug-code { background: #0f172a; color: #fff; font-size: 11px; font-weight: 800; padding: 3.5px 7px; border-radius: 7px; white-space: nowrap; }
   .sug-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
   .sug-sub { font-size: 11.5px; color: var(--muted); }
 
   .country-header {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 12px;
-    padding: 8px 10px; margin-bottom: 6px; font-size: 13px; font-weight: 800; color: #065f46;
+    background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 10px;
+    padding: 6px 10px; margin-bottom: 5px; font-size: 12.5px; font-weight: 800; color: #065f46;
   }
   .country-clear {
-    border: none; background: #059669; color: #fff; border-radius: 8px;
-    padding: 4px 8px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    border: none; background: var(--emerald); color: #fff; border-radius: 7px;
+    padding: 3.5px 8px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
   }
 
   .route-card {
-    background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 16px;
-    padding: 10px 12px; margin-bottom: 10px;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 9px 11px; margin-bottom: 8px;
   }
-  .route-dest { font-size: 15px; font-weight: 800; color: var(--text); }
-  .route-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; padding: 4px 8px; border-radius: 8px; }
+  .route-dest { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.3; }
+  .route-metrics { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+  .badge { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 800; padding: 3.5px 7px; border-radius: 7px; }
   .badge.turns { background: #fef3c7; color: #b45309; }
   .badge.dist  { background: #dbeafe; color: #1d4ed8; }
   .badge.time  { background: #dcfce7; color: #047857; }
-  .badge.flag  { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+  .badge.flag  { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
   .facing-banner {
-    margin-top: 8px; padding: 7px 10px; border-radius: 10px;
-    background: #eff6ff; border-left: 4px solid var(--primary);
-    font-size: 12.5px; font-weight: 700; color: #1e3a8a;
+    margin-top: 7px; padding: 6px 9px; border-radius: 9px;
+    background: #eff6ff; border-left: 3.5px solid var(--primary);
+    font-size: 12px; font-weight: 700; color: #1e3a8a;
   }
-  .multi-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+  .multi-bar { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0 2px; }
   .multi-btn {
     border: 1.5px solid var(--border); background: #fff; color: var(--text);
-    border-radius: 10px; padding: 5px 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+    border-radius: 9px; padding: 4px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer;
   }
   .multi-btn.active { border-color: var(--primary); background: #eff6ff; color: var(--primary-dark); }
 
   .steps-carousel {
-    display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory;
-    padding: 4px 0 8px; -webkit-overflow-scrolling: touch;
+    display: flex; gap: 7px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 2px 0 6px; -webkit-overflow-scrolling: touch;
   }
   .step-card {
-    flex: 0 0 84%; scroll-snap-align: start;
-    background: #fff; border: 1.5px solid var(--border); border-radius: 14px;
-    padding: 10px 12px; cursor: pointer;
+    flex: 0 0 82%; scroll-snap-align: start;
+    background: #fff; border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 8px 10px; cursor: pointer;
   }
-  .step-card.active { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(0,102,255,0.16); }
-  .step-num { font-size: 11px; font-weight: 800; color: var(--primary); text-transform: uppercase; }
-  .step-txt { font-size: 13.5px; font-weight: 700; margin-top: 3px; line-height: 1.35; }
-  .step-meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  .step-card.active { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(0,102,255,0.14); }
+  .step-num { font-size: 10.5px; font-weight: 800; color: var(--primary); text-transform: uppercase; }
+  .step-txt { font-size: 13px; font-weight: 700; margin-top: 2px; line-height: 1.32; }
+  .step-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
 
   .numpad {
-    display: none; grid-template-columns: repeat(4, 1fr); gap: 6px;
-    padding: 8px 14px 4px; background: var(--surface-2); border-top: 1px solid var(--border);
+    display: none; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    padding: 6px 12px 4px; background: var(--surface-2); border-top: 1px solid var(--border);
   }
   .numpad.open { display: grid; }
   .numpad button {
-    height: 44px; border-radius: 12px; border: 1px solid var(--border); background: #fff;
-    font-size: 16px; font-weight: 800; color: var(--text); cursor: pointer;
+    height: 40px; border-radius: 10px; border: 1px solid var(--border); background: #fff;
+    font-size: 15px; font-weight: 800; color: var(--text); cursor: pointer;
   }
   .numpad button.pref { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
   .numpad button.go { background: var(--primary); color: #fff; border-color: var(--primary); }
@@ -248,14 +252,14 @@
   }
   .modal-backdrop.open { display: flex; }
   .modal-card {
-    background: #fff; border-radius: 22px; padding: 20px; width: 100%; max-width: 340px;
+    background: #fff; border-radius: 20px; padding: 18px; width: 100%; max-width: 330px;
     text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,0.35);
   }
-  .modal-card h3 { margin: 0 0 6px; font-size: 17px; }
-  .modal-card p { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
-  #qr-canvas { width: 220px; height: 220px; image-rendering: pixelated; border: 8px solid #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
+  .modal-card h3 { margin: 0 0 5px; font-size: 16.5px; }
+  .modal-card p { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+  #qr-canvas { width: 210px; height: 210px; image-rendering: pixelated; border: 8px solid #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
   .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
-  .modal-actions button { flex: 1; height: 42px; border-radius: 12px; border: 1px solid var(--border); font-weight: 800; font-size: 14px; cursor: pointer; }
+  .modal-actions button { flex: 1; height: 40px; border-radius: 11px; border: 1px solid var(--border); font-weight: 800; font-size: 13.5px; cursor: pointer; }
   .modal-actions .btn-close { background: var(--primary); color: #fff; border: none; }
 </style>
 </head>
@@ -292,70 +296,66 @@
 </div>
 
 <div class="sheet" id="sheet" data-snap="low">
-  <div class="sheet-handle-area" onclick="cycleSheetSnap()">
-    <div class="sheet-handle"></div>
-    <button class="snap-toggle-btn" id="snap-btn" type="button">Mở rộng ▴</button>
-  </div>
-  <div class="sheet-head">
-    <div class="origin-row">
-      <div class="info-switch" title="Thứ tự Quầy Thông Tin 1-2-3 từ phải sang trái">
+  <!-- Entire Top Region Supports Vertical Drag Up/Down -->
+  <div id="sheet-drag-zone">
+    <div class="sheet-handle-area" onclick="cycleSheetSnap()">
+      <div class="sheet-handle"></div>
+    </div>
+    <div class="sheet-head">
+      <div class="origin-grid" title="Chọn điểm xuất phát (Quầy 1–2–3 từ phải sang trái)">
         <button class="info-btn active" id="orig-INFO1" onclick="setOrigin('INFO1')">Quầy 1</button>
         <button class="info-btn" id="orig-INFO2" onclick="setOrigin('INFO2')">Quầy 2</button>
         <button class="info-btn" id="orig-INFO3" onclick="setOrigin('INFO3')">Quầy 3</button>
         <button class="info-btn" id="orig-custom" onclick="toggleSetOriginMode()">📍 Khác</button>
       </div>
-      <div class="mode-toggle">
-        <button id="mode-turns" class="active" onclick="setRouteMode('min_turns')">Ít rẽ nhất</button>
-        <button id="mode-short" onclick="setRouteMode('shortest')">Ngắn nhất</button>
+      <div class="search-row">
+        <div class="search-box">
+          <span>🔍</span>
+          <input id="search-input" type="search" autocomplete="off" autocorrect="off" spellcheck="false"
+                 placeholder="Nhập mã gian (A75, B342, 3.1...) hoặc tên" />
+          <button id="btn-clear" style="border:none;background:none;font-size:16px;color:#64748b;display:none;cursor:pointer;" onclick="clearSearch()">✕</button>
+        </div>
+        <button class="icon-btn" id="btn-pad" onclick="toggleNumpad()" title="Bàn phím nhập mã nhanh">123</button>
+        <button class="icon-btn primary" id="btn-qr" onclick="openQR()" title="Chia sẻ mã QR">QR</button>
       </div>
     </div>
-    <div class="search-row">
-      <div class="search-box">
-        <span>🔍</span>
-        <input id="search-input" type="search" autocomplete="off" autocorrect="off" spellcheck="false"
-               placeholder="Nhập mã gian (A75, B342, 3.1, HD1...) hoặc tên..." />
-        <button id="btn-clear" style="border:none;background:none;font-size:16px;color:#64748b;display:none;cursor:pointer;" onclick="clearSearch()">✕</button>
-      </div>
-      <button class="icon-btn" id="btn-pad" onclick="toggleNumpad()" title="Bàn phím nhập mã nhanh">123</button>
-      <button class="icon-btn primary" id="btn-qr" onclick="openQR()" title="Chia sẻ mã QR">QR</button>
+
+    <div class="numpad" id="numpad">
+      <button class="pref" onclick="padKey('A')">A</button>
+      <button class="pref" onclick="padKey('B')">B</button>
+      <button class="pref" onclick="padKey('NT')">NT</button>
+      <button onclick="padBack()">⌫</button>
+      <button onclick="padKey('1')">1</button>
+      <button onclick="padKey('2')">2</button>
+      <button onclick="padKey('3')">3</button>
+      <button onclick="padClear()">Xóa</button>
+      <button onclick="padKey('4')">4</button>
+      <button onclick="padKey('5')">5</button>
+      <button onclick="padKey('6')">6</button>
+      <button onclick="padKey('0')">0</button>
+      <button onclick="padKey('7')">7</button>
+      <button onclick="padKey('8')">8</button>
+      <button onclick="padKey('9')">9</button>
+      <button class="go" onclick="padGo()">Đi →</button>
     </div>
-  </div>
 
-  <div class="numpad" id="numpad">
-    <button class="pref" onclick="padKey('A')">A</button>
-    <button class="pref" onclick="padKey('B')">B</button>
-    <button class="pref" onclick="padKey('NT')">NT</button>
-    <button onclick="padBack()">⌫</button>
-    <button onclick="padKey('1')">1</button>
-    <button onclick="padKey('2')">2</button>
-    <button onclick="padKey('3')">3</button>
-    <button onclick="padClear()">Xóa</button>
-    <button onclick="padKey('4')">4</button>
-    <button onclick="padKey('5')">5</button>
-    <button onclick="padKey('6')">6</button>
-    <button onclick="padKey('0')">0</button>
-    <button onclick="padKey('7')">7</button>
-    <button onclick="padKey('8')">8</button>
-    <button onclick="padKey('9')">9</button>
-    <button class="go" onclick="padGo()">Đi →</button>
-  </div>
+    <!-- Row 1: Quick Utility Chips -->
+    <div class="chip-row">
+      <button class="chip wc" onclick="routeNearestWC()">🚻 WC gần nhất</button>
+      <button class="chip" onclick="selectTarget('FOOD')">🍽️ Nhà ăn BTC</button>
+      <button class="chip" onclick="selectTarget('SEMINAR')">🎤 Hội thảo</button>
+      <button class="chip" onclick="selectTarget('MEETING')">🤝 Phòng họp</button>
+      <button class="chip" onclick="selectTarget('BTC')">🏛️ Ban Tổ chức</button>
+      <button class="chip" onclick="selectTarget('MEDIA')">📰 Báo chí</button>
+      <button class="chip" onclick="selectTarget('PHOTO')">📸 Photo Booth</button>
+      <button class="chip" onclick="selectTarget('A231')">Viettel</button>
+      <button class="chip" onclick="selectTarget('A151')">Bộ QP</button>
+      <button class="chip" onclick="selectTarget('B289')">MB Bank</button>
+    </div>
 
-  <!-- Row 1: Quick Utility Chips -->
-  <div class="chip-row">
-    <button class="chip wc" onclick="routeNearestWC()">🚻 WC gần nhất</button>
-    <button class="chip" onclick="selectTarget('FOOD')">🍽️ Nhà ăn BTC</button>
-    <button class="chip" onclick="selectTarget('SEMINAR')">🎤 Hội thảo</button>
-    <button class="chip" onclick="selectTarget('MEETING')">🤝 Phòng họp</button>
-    <button class="chip" onclick="selectTarget('BTC')">🏛️ Ban Tổ chức</button>
-    <button class="chip" onclick="selectTarget('MEDIA')">📰 Báo chí</button>
-    <button class="chip" onclick="selectTarget('PHOTO')">📸 Photo Booth</button>
-    <button class="chip" onclick="selectTarget('A231')">Viettel</button>
-    <button class="chip" onclick="selectTarget('A151')">Bộ QP</button>
-    <button class="chip" onclick="selectTarget('B289')">MB Bank</button>
+    <!-- Row 2: Country Filter Chips -->
+    <div class="chip-row" id="country-bar"></div>
   </div>
-
-  <!-- Row 2: Country Filter Chips -->
-  <div class="chip-row" id="country-bar"></div>
 
   <div class="sheet-body" id="sheet-body">
     <div id="suggestions"></div>
@@ -368,7 +368,7 @@
   <div class="modal-card">
     <h3>Quét QR nhận chỉ đường</h3>
     <p id="qr-desc">Khách tham quan quét bằng Camera iPhone để mang theo lộ trình.</p>
-    <canvas id="qr-canvas" width="220" height="220"></canvas>
+    <canvas id="qr-canvas" width="210" height="210"></canvas>
     <div style="font-size:11px;color:#64748b;word-break:break-all;margin-top:6px;" id="qr-url-text"></div>
     <div class="modal-actions">
       <button onclick="copyShareUrl()">Sao chép link</button>
@@ -382,7 +382,7 @@
 <script>
 const DATA = JSON.parse(document.getElementById('expo-data').textContent);
 const COUNTRY_MAP = Object.fromEntries(DATA.countries.map(c => [c.code, c]));
-const TURN_PENALTY = 260;
+const TURN_PENALTY = 260; // Always prioritize fewest turns
 const PIXELS_PER_METER = 9.2;
 
 let state = {
@@ -391,7 +391,6 @@ let state = {
   targetId: null,
   activeCompany: null,
   selectedCountry: null,
-  routeMode: 'min_turns',
   rotation: 0,
   settingOrigin: false,
   lastRoute: null,
@@ -413,7 +412,7 @@ function getBoothById(id) {
 }
 
 // =========================================================================
-// STATE-SPACE DIJKSTRA + PRECISION BOOTH-DOORWAY APPROACH
+// STATE-SPACE DIJKSTRA (ALWAYS FEWEST TURNS + BOOTH DOORWAY PRECISION)
 // =========================================================================
 function buildAdj(floor) {
   const g = DATA[floor], adj = {};
@@ -446,7 +445,7 @@ function computeBoothApproach(floor, nodePt, booth) {
   return pts;
 }
 
-function findRouteToBooth(floor, origBooth, tgtBooth, mode) {
+function findRouteToBooth(floor, origBooth, tgtBooth) {
   const g = DATA[floor], adj = ADJ[floor];
   const startNode = origBooth.node, endNode = tgtBooth.node;
   if (!g.nodes[startNode] || !g.nodes[endNode]) return null;
@@ -456,7 +455,6 @@ function findRouteToBooth(floor, origBooth, tgtBooth, mode) {
 
   let corridorPath = [startNode];
   if (startNode !== endNode) {
-    const penalty = (mode === 'min_turns') ? TURN_PENALTY : 0;
     const dist = new Map(), prev = new Map();
     const pq = [{ key: startNode + '|start', node: startNode, dir: 'start', cost: 0 }];
     dist.set(startNode + '|start', 0);
@@ -471,7 +469,7 @@ function findRouteToBooth(floor, origBooth, tgtBooth, mode) {
         const nv = g.nodes[e.to];
         const ndir = dirBucket(nv.x - nu.x, nv.y - nu.y);
         const isTurn = (cur.dir !== 'start' && ndir !== cur.dir);
-        const ncost = cur.cost + e.dist + (isTurn ? penalty : 0);
+        const ncost = cur.cost + e.dist + (isTurn ? TURN_PENALTY : 0);
         const nkey = e.to + '|' + ndir;
         if (ncost < (dist.get(nkey) ?? Infinity)) {
           dist.set(nkey, ncost); prev.set(nkey, cur.key);
@@ -630,7 +628,7 @@ function renderMap() {
 }
 
 // =========================================================================
-// NATIVE-LIKE IOS TOUCH ENGINE (PINCH FOCAL-POINT + DRAG/TAP GUARD + BOUNDS)
+// NATIVE-LIKE IOS MAP TOUCH ENGINE
 // =========================================================================
 let isDraggingMap = false;
 let suppressTapUntil = 0;
@@ -643,7 +641,7 @@ function clampTransform() {
   const sh = g.height * state.transform.scale;
   const margin = 90;
   state.transform.x = Math.min(vw - margin, Math.max(margin - sw, state.transform.x));
-  state.transform.y = Math.min(vh - 150, Math.max(margin - sh, state.transform.y));
+  state.transform.y = Math.min(vh - 140, Math.max(margin - sh, state.transform.y));
 }
 
 function applyTransform() {
@@ -660,12 +658,12 @@ function applyTransform() {
 function fitMap() {
   const vp = document.getElementById('map-viewport');
   const g = DATA[state.floor];
-  const vw = vp.clientWidth, vh = vp.clientHeight - 170;
+  const vw = vp.clientWidth, vh = vp.clientHeight - 155;
   const scale = Math.max(0.16, Math.min(vw / g.width, vh / g.height) * 0.96);
   state.transform = {
     scale,
     x: (vw - g.width * scale) / 2,
-    y: (vh - g.height * scale) / 2 + 44
+    y: (vh - g.height * scale) / 2 + 42
   };
   applyTransform();
 }
@@ -682,7 +680,7 @@ function zoomAt(cx, cy, factor) {
 
 function zoomBy(factor) {
   const vp = document.getElementById('map-viewport');
-  zoomAt(vp.clientWidth / 2, (vp.clientHeight - 160) / 2, factor);
+  zoomAt(vp.clientWidth / 2, (vp.clientHeight - 150) / 2, factor);
 }
 
 function cycleRotation() {
@@ -698,7 +696,7 @@ function toggleContrast() {
 
 (function initIOSGestures() {
   const vp = document.getElementById('map-viewport');
-  let mode = null; // 'pan' | 'pinch'
+  let mode = null;
   let lastX = 0, lastY = 0, moved = 0;
   let lastDist = 0, lastMid = { x: 0, y: 0 };
   let lastTapTime = 0, lastTapPos = { x: 0, y: 0 };
@@ -707,18 +705,14 @@ function toggleContrast() {
     vp.addEventListener(ev, e => e.preventDefault(), { passive: false })
   );
 
-  // Touch events for iOS Safari / PWA
   vp.addEventListener('touchstart', e => {
     if (e.touches.length === 1) {
       mode = 'pan';
-      lastX = e.touches[0].clientX;
-      lastY = e.touches[0].clientY;
-      moved = 0;
-      isDraggingMap = false;
+      lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
+      moved = 0; isDraggingMap = false;
     } else if (e.touches.length === 2) {
       e.preventDefault();
-      mode = 'pinch';
-      isDraggingMap = true;
+      mode = 'pinch'; isDraggingMap = true;
       suppressTapUntil = Date.now() + 360;
       const [t1, t2] = e.touches;
       lastDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
@@ -732,14 +726,9 @@ function toggleContrast() {
       const x = e.touches[0].clientX, y = e.touches[0].clientY;
       const dx = x - lastX, dy = y - lastY;
       moved += Math.hypot(dx, dy);
-      if (moved > 8) {
-        isDraggingMap = true;
-        suppressTapUntil = Date.now() + 260;
-      }
-      state.transform.x += dx;
-      state.transform.y += dy;
-      lastX = x; lastY = y;
-      applyTransform();
+      if (moved > 8) { isDraggingMap = true; suppressTapUntil = Date.now() + 260; }
+      state.transform.x += dx; state.transform.y += dy;
+      lastX = x; lastY = y; applyTransform();
     } else if (mode === 'pinch' && e.touches.length === 2) {
       const [t1, t2] = e.touches;
       const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
@@ -750,59 +739,139 @@ function toggleContrast() {
         const ratio = newS / oldS;
         state.transform.x = mid.x - (mid.x - state.transform.x) * ratio + (mid.x - lastMid.x);
         state.transform.y = mid.y - (mid.y - state.transform.y) * ratio + (mid.y - lastMid.y);
-        state.transform.scale = newS;
-        applyTransform();
+        state.transform.scale = newS; applyTransform();
       }
-      lastDist = dist;
-      lastMid = mid;
+      lastDist = dist; lastMid = mid;
     }
   }, { passive: false });
 
   const resetTouch = e => {
     if (e.touches.length === 0) {
-      // Double-tap to zoom in smoothly at tap position
       if (mode === 'pan' && moved <= 8 && e.changedTouches.length === 1) {
-        const now = Date.now();
-        const t = e.changedTouches[0];
+        const now = Date.now(), t = e.changedTouches[0];
         if (now - lastTapTime < 300 && Math.hypot(t.clientX - lastTapPos.x, t.clientY - lastTapPos.y) < 32) {
           suppressTapUntil = now + 300;
           zoomAt(t.clientX, t.clientY, 1.55);
           lastTapTime = 0;
         } else {
-          lastTapTime = now;
-          lastTapPos = { x: t.clientX, y: t.clientY };
+          lastTapTime = now; lastTapPos = { x: t.clientX, y: t.clientY };
         }
       }
       mode = null; lastDist = 0; isDraggingMap = false;
     } else if (e.touches.length === 1) {
-      mode = 'pan';
-      lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
+      mode = 'pan'; lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
       suppressTapUntil = Date.now() + 260;
     }
   };
   vp.addEventListener('touchend', resetTouch, { passive: true });
   vp.addEventListener('touchcancel', resetTouch, { passive: true });
 
-  // Mouse drag & wheel support for desktop preview
   let mouseDown = false;
-  vp.addEventListener('mousedown', e => {
-    if (e.button !== 0) return;
-    mouseDown = true; lastX = e.clientX; lastY = e.clientY; moved = 0; isDraggingMap = false;
-  });
+  vp.addEventListener('mousedown', e => { if (e.button !== 0) return; mouseDown = true; lastX = e.clientX; lastY = e.clientY; moved = 0; isDraggingMap = false; });
   window.addEventListener('mousemove', e => {
     if (!mouseDown) return;
     const dx = e.clientX - lastX, dy = e.clientY - lastY;
     moved += Math.hypot(dx, dy);
     if (moved > 6) { isDraggingMap = true; suppressTapUntil = Date.now() + 220; }
-    state.transform.x += dx; state.transform.y += dy;
-    lastX = e.clientX; lastY = e.clientY;
-    applyTransform();
+    state.transform.x += dx; state.transform.y += dy; lastX = e.clientX; lastY = e.clientY; applyTransform();
   });
   window.addEventListener('mouseup', () => { mouseDown = false; isDraggingMap = false; });
-  vp.addEventListener('wheel', e => {
-    e.preventDefault();
-    zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.15 : 0.87);
+  vp.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.15 : 0.87); }, { passive: false });
+})();
+
+// =========================================================================
+// SMOOTH VERTICAL DRAG-UP / DRAG-DOWN ON BOTTOM SHEET CONTROLS ZONE
+// =========================================================================
+(function initSheetDrag() {
+  const sheet = document.getElementById('sheet');
+  const dragZone = document.getElementById('sheet-drag-zone');
+  let startX = 0, startY = 0, startH = 0, lastY = 0, lastTime = 0, velY = 0;
+  let dragging = false, lockedAxis = null; // 'v' | 'h' | null
+
+  function snapBounds() {
+    const vh = window.innerHeight;
+    return { low: 142, mid: Math.round(vh * 0.46), high: Math.round(vh * 0.78) };
+  }
+
+  function startDrag(x, y) {
+    startX = x; startY = lastY = y;
+    startH = sheet.getBoundingClientRect().height;
+    lastTime = Date.now(); velY = 0;
+    dragging = false; lockedAxis = null;
+  }
+
+  function moveDrag(x, y, ev) {
+    const dx = x - startX, dy = y - startY;
+    if (!lockedAxis) {
+      if (Math.abs(dy) > 7 && Math.abs(dy) > Math.abs(dx) * 1.15) {
+        lockedAxis = 'v';
+        dragging = true;
+        sheet.classList.add('dragging');
+      } else if (Math.abs(dx) > 7 && Math.abs(dx) >= Math.abs(dy)) {
+        lockedAxis = 'h';
+        return;
+      } else {
+        return;
+      }
+    }
+    if (lockedAxis !== 'v') return;
+    if (ev && ev.cancelable) ev.preventDefault();
+    const now = Date.now();
+    const dt = Math.max(1, now - lastTime);
+    velY = (y - lastY) / dt; // px/ms (+ = down, - = up)
+    lastY = y; lastTime = now;
+    const b = snapBounds();
+    const newH = Math.min(b.high + 20, Math.max(b.low - 14, startH - dy));
+    sheet.style.height = newH + 'px';
+  }
+
+  function endDrag() {
+    if (!dragging) { lockedAxis = null; return; }
+    dragging = false; lockedAxis = null;
+    const curH = sheet.getBoundingClientRect().height;
+    const b = snapBounds();
+    sheet.classList.remove('dragging');
+    sheet.style.height = '';
+
+    // Velocity-aware snapping (like iOS Maps)
+    let target = 'mid';
+    if (velY < -0.45) {
+      target = curH < b.mid ? 'mid' : 'high';
+    } else if (velY > 0.45) {
+      target = curH > b.mid ? 'mid' : 'low';
+    } else {
+      const dists = [
+        ['low', Math.abs(curH - b.low)],
+        ['mid', Math.abs(curH - b.mid)],
+        ['high', Math.abs(curH - b.high)]
+      ];
+      dists.sort((a, c) => a[1] - c[1]);
+      target = dists[0][0];
+    }
+    setSheetSnap(target);
+  }
+
+  dragZone.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    startDrag(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+
+  dragZone.addEventListener('touchmove', e => {
+    if (e.touches.length !== 1) return;
+    moveDrag(e.touches[0].clientX, e.touches[0].clientY, e);
   }, { passive: false });
+
+  dragZone.addEventListener('touchend', endDrag, { passive: true });
+  dragZone.addEventListener('touchcancel', endDrag, { passive: true });
+
+  // Mouse drag support for desktop preview
+  let mDown = false;
+  dragZone.addEventListener('mousedown', e => {
+    if (e.button !== 0 || e.target.tagName === 'INPUT') return;
+    mDown = true; startDrag(e.clientX, e.clientY);
+  });
+  window.addEventListener('mousemove', e => { if (mDown) moveDrag(e.clientX, e.clientY, e); });
+  window.addEventListener('mouseup', () => { if (mDown) { mDown = false; endDrag(); } });
 })();
 
 // =========================================================================
@@ -838,7 +907,7 @@ function renderCountryResults() {
   const orig = getBoothById(state.originId);
   const matched = DATA[state.floor].booths
     .filter(b => !b.isInfo && !b.isWC && (b.countries || []).includes(state.selectedCountry))
-    .map(b => ({ b, r: orig ? findRouteToBooth(state.floor, orig, b, state.routeMode) : null }))
+    .map(b => ({ b, r: orig ? findRouteToBooth(state.floor, orig, b) : null }))
     .sort((a, b) => ((a.r?.turns ?? 99) * 1000 + (a.r?.meters ?? 999)) - ((b.r?.turns ?? 99) * 1000 + (b.r?.meters ?? 999)));
 
   box.innerHTML = `
@@ -860,10 +929,7 @@ function renderCountryResults() {
 // =========================================================================
 // ORIGIN, SEARCH & ROUTING (ZOOM & POSITION LOCKED ON SELECTION)
 // =========================================================================
-function onInfoTap(id) {
-  if (isDraggingMap || Date.now() < suppressTapUntil) return;
-  setOrigin(id);
-}
+function onInfoTap(id) { if (isDraggingMap || Date.now() < suppressTapUntil) return; setOrigin(id); }
 function onBoothTap(id) {
   if (isDraggingMap || Date.now() < suppressTapUntil) return;
   if (state.settingOrigin) { setOrigin(id); return; }
@@ -889,7 +955,7 @@ function updateOriginUI() {
   const isCustom = !['INFO1','INFO2','INFO3'].includes(state.originId);
   const cBtn = document.getElementById('orig-custom');
   cBtn.classList.toggle('active', isCustom || state.settingOrigin);
-  cBtn.textContent = state.settingOrigin ? 'Chạm map...' : (isCustom ? `📍 ${state.originId}` : '📍 Khác');
+  cBtn.textContent = state.settingOrigin ? 'Chạm map' : (isCustom ? `📍 ${state.originId}` : '📍 Khác');
   const b = getBoothById(state.originId);
   document.getElementById('top-origin-badge').textContent =
     b && b.isInfo ? `VDE 2026 • Quầy TT ${b.isInfo}` : `VDE 2026 • Từ ${state.originId}`;
@@ -904,14 +970,6 @@ function setFloor(fl) {
   if (fl === 'outdoor' && getBoothById(state.originId)?.floor !== 'outdoor') state.originId = 'OUT_INFO1';
   else if (fl === 'indoor' && getBoothById(state.originId)?.floor !== 'indoor') state.originId = 'INFO1';
   updateOriginUI(); renderCountryBar(); renderCountryResults(); renderMap(); fitMap();
-}
-
-function setRouteMode(m) {
-  state.routeMode = m;
-  document.getElementById('mode-turns').classList.toggle('active', m === 'min_turns');
-  document.getElementById('mode-short').classList.toggle('active', m === 'shortest');
-  if (state.targetId) computeAndRenderRoute();
-  if (state.selectedCountry) renderCountryResults();
 }
 
 function selectTarget(id, companyObj = null) {
@@ -933,7 +991,7 @@ function selectCompany(comp) {
     const b = getBoothById(bid);
     if (!b) continue;
     if (b.floor === 'indoor' && orig && orig.floor === 'indoor') {
-      const r = findRouteToBooth('indoor', orig, b, 'min_turns');
+      const r = findRouteToBooth('indoor', orig, b);
       if (r && (r.turns * 1000 + r.meters) < bestScore) { bestScore = r.turns * 1000 + r.meters; bestId = bid; }
     }
   }
@@ -945,7 +1003,7 @@ function routeNearestWC() {
   const orig = getBoothById(state.originId) || getBoothById('INFO1');
   let best = null, bestScore = Infinity;
   for (const w of DATA.indoor.booths.filter(b => b.isWC)) {
-    const r = findRouteToBooth('indoor', orig, w, state.routeMode);
+    const r = findRouteToBooth('indoor', orig, w);
     if (r && (r.turns * 1000 + r.meters) < bestScore) { bestScore = r.turns * 1000 + r.meters; best = w; }
   }
   if (best) selectTarget(best.id);
@@ -954,14 +1012,14 @@ function routeNearestWC() {
 function computeAndRenderRoute() {
   const orig = getBoothById(state.originId), tgt = getBoothById(state.targetId);
   if (!orig || !tgt) return;
-  const r = findRouteToBooth(state.floor, orig, tgt, state.routeMode);
+  const r = findRouteToBooth(state.floor, orig, tgt);
   state.lastRoute = r;
   renderMap();
   renderRoutePanel();
   try {
     const u = new URL(location.href);
     u.searchParams.set('from', state.originId); u.searchParams.set('to', state.targetId);
-    u.searchParams.set('mode', state.routeMode); u.searchParams.set('floor', state.floor);
+    u.searchParams.set('floor', state.floor);
     history.replaceState(null, '', u.toString());
   } catch (_) {}
 }
@@ -991,7 +1049,7 @@ function renderRoutePanel() {
   el.innerHTML = `
     <div class="route-card">
       <div class="route-dest">${tgt.id} — ${tgt.name}</div>
-      <div style="font-size:12px;color:#64748b;">${tgt.zone} • ${tgt.en}</div>
+      <div style="font-size:11.5px;color:#64748b;">${tgt.zone} • ${tgt.en}</div>
       <div class="route-metrics">
         <span class="badge turns">↪ ${r.turns} lần rẽ</span>
         <span class="badge dist">📏 ~${r.meters}m</span>
@@ -1008,8 +1066,7 @@ function renderRoutePanel() {
 function selectStep(idx) {
   if (!state.lastRoute || !state.lastRoute.steps[idx]) return;
   state.activeStepIdx = idx;
-  renderMap();
-  renderRoutePanel();
+  renderMap(); renderRoutePanel();
 }
 
 const searchInput = document.getElementById('search-input');
@@ -1042,7 +1099,7 @@ function renderSuggestions(q) {
   results.sort((a, b) => a.score - b.score);
   const top = results.slice(0, 15);
   if (!top.length) {
-    box.innerHTML = `<div style="padding:12px;color:#64748b;font-size:13px;">Không tìm thấy "${searchInput.value}". Thử mã gian (A75, B342, 3.1, HD1...) hoặc tên quốc gia.</div>`;
+    box.innerHTML = `<div style="padding:10px;color:#64748b;font-size:13px;">Không tìm thấy "${searchInput.value}". Thử mã gian (A75, B342, 3.1...) hoặc tên quốc gia.</div>`;
     return;
   }
   box.innerHTML = top.map(r => r.type === 'company'
@@ -1055,19 +1112,8 @@ function renderSuggestions(q) {
   ).join('');
 }
 function clearSearch() { searchInput.value = ''; document.getElementById('btn-clear').style.display = 'none'; document.getElementById('suggestions').innerHTML = ''; }
-
-function updateSnapLabel(snap) {
-  const btn = document.getElementById('snap-btn');
-  if (!btn) return;
-  btn.textContent = snap === 'low' ? 'Mở rộng ▴' : (snap === 'mid' ? 'Toàn màn ▴' : 'Thu gọn ▾');
-}
-function setSheetSnap(snap) { document.getElementById('sheet').dataset.snap = snap; updateSnapLabel(snap); }
-function cycleSheetSnap() {
-  const s = document.getElementById('sheet');
-  const o = ['low','mid','high'];
-  const next = o[(o.indexOf(s.dataset.snap)+1)%3];
-  setSheetSnap(next);
-}
+function setSheetSnap(snap) { document.getElementById('sheet').dataset.snap = snap; }
+function cycleSheetSnap() { const s = document.getElementById('sheet'); const o = ['low','mid','high']; setSheetSnap(o[(o.indexOf(s.dataset.snap)+1)%3]); }
 
 function toggleNumpad() { const np = document.getElementById('numpad'); np.classList.toggle('open'); document.getElementById('btn-pad').classList.toggle('primary', np.classList.contains('open')); if (np.classList.contains('open')) setSheetSnap('high'); }
 function padKey(ch) { searchInput.value += ch; searchInput.dispatchEvent(new Event('input')); }
@@ -1173,7 +1219,7 @@ const QR = (() => {
 function getShareUrl() {
   const base = location.href.split('?')[0], p = new URLSearchParams();
   p.set('from', state.originId); if (state.targetId) p.set('to', state.targetId);
-  p.set('mode', state.routeMode); p.set('floor', state.floor);
+  p.set('floor', state.floor);
   return `${base}?${p.toString()}`;
 }
 function openQR() {
@@ -1196,7 +1242,6 @@ function copyShareUrl() { if (navigator.clipboard) navigator.clipboard.writeText
   const params = new URLSearchParams(location.search);
   if (params.get('floor') === 'outdoor') state.floor = 'outdoor';
   if (params.get('from') && getBoothById(params.get('from'))) state.originId = params.get('from');
-  if (params.get('mode') === 'shortest') setRouteMode('shortest');
   updateOriginUI(); renderCountryBar(); renderMap(); fitMap();
   if (params.get('to') && getBoothById(params.get('to'))) selectTarget(params.get('to'));
   window.addEventListener('resize', fitMap);
