@@ -1,0 +1,30 @@
+{
+  "name": "Chỉ Đường Vietnam Defence Expo 2026",
+  "short_name": "VDE 2026 Map",
+  "description": "Ứng dụng chỉ đường ưu tiên ít rẽ nhất tại Triển lãm Quốc phòng Quốc tế Việt Nam 2026 - Tối ưu iPhone 13 Pro Max & hoạt động 100% Offline.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b192c",
+  "theme_color": "#0b192c",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icons/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
