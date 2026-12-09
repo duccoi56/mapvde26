@@ -1,9 +1,12 @@
 {
   "status": "PASS",
-  "version": "v7.7.0",
-  "custom_dual_mode_keypad_123_abc": true,
+  "version": "v8.0.0",
+  "floating_suggestions_above_keypad": true,
+  "suggestions_popover_max_height_px": 168,
+  "default_keypad_mode": "abc",
+  "compact_keypad_snap_no_jump": true,
+  "sw_network_first_html_offline_fallback": true,
   "os_keyboard_suppressed_ios_android": true,
-  "desktop_physical_keyboard_passthrough": true,
   "show_guide_pdf_synced": true,
   "indoor_booths": 225,
   "outdoor_booths": 13,
@@ -21,5 +24,10 @@
   "pixel_booth_collisions": 0,
   "json_booth_collisions": 0,
   "js_syntax_and_runtime_errors": 0,
-  "zero_external_cdn": true
+  "zero_external_cdn": true,
+  "ui_upgrades_v80": [
+    "Minimalist mobile FABs (only High-Contrast and Fit-Map shown on <=768px)",
+    "Origin selector moved into top-left brand pill dropdown (#origin-menu)",
+    "Single minimalist quick-action row (Nearest WC, Food Court, Seminar, Countries popover)"
+  ]
 }

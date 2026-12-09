@@ -86,14 +86,34 @@
     pointer-events: none;
   }
   .top-bar > * { pointer-events: auto; }
+  .brand-wrap { position: relative; }
   .brand-pill {
     display: flex; align-items: center; gap: 5px;
     background: rgba(15,23,42,0.9); color: #fff;
     padding: 6px 9px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     font-size: 12px; font-weight: 800; white-space: nowrap;
+    cursor: pointer; transition: border-color 0.15s, background 0.15s;
   }
+  .brand-pill.open { border-color: rgba(56,189,248,0.85); background: rgba(15,23,42,0.98); }
+  .brand-pill.picking { border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245,158,11,0.35); }
+  .brand-caret { font-size: 10px; opacity: 0.78; margin-left: 1px; transition: transform 0.15s; }
+  .brand-pill.open .brand-caret { transform: rotate(180deg); }
   .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.3); }
+  .origin-menu {
+    display: none; position: absolute; left: 0; top: calc(100% + 6px);
+    min-width: 224px; background: rgba(255,255,255,0.97);
+    border: 1px solid var(--border); border-radius: 14px; padding: 8px;
+    box-shadow: 0 12px 30px rgba(15,23,42,0.28);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    z-index: 55;
+  }
+  .origin-menu.open { display: block; }
+  .origin-menu-title {
+    font-size: 10.5px; font-weight: 800; color: var(--muted);
+    margin: 0 2px 6px; text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  .origin-menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .top-right-group { display: flex; align-items: center; gap: 5px; }
   .top-sched-btn, .top-ui-btn {
     border: 1px solid rgba(255,255,255,0.2); background: rgba(15,23,42,0.9); color: #fff;
@@ -125,6 +145,9 @@
   }
   .fab small { font-size: 7.5px; font-weight: 800; line-height: 1; margin-top: 0.5px; }
   .fab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  @media (max-width: 768px) {
+    .fab-mobile-hide { display: none !important; }
+  }
 
   /* Map Viewport */
   #map-viewport { position: fixed; inset: 0; background: var(--map-bg); overflow: hidden; touch-action: none; }
@@ -152,7 +175,8 @@
     will-change: height;
   }
   .sheet.dragging { transition: none !important; }
-  .sheet[data-snap="low"]  { height: var(--low-h, 198px); }
+  .sheet[data-snap="low"]  { height: var(--low-h, 128px); }
+  .sheet[data-snap="kb"]   { height: auto; max-height: 54vh; }
   .sheet[data-snap="mid"]  { height: 48vh; }
   .sheet[data-snap="high"] { height: 80vh; }
 
@@ -310,7 +334,38 @@
   .step-num { font-size: 10.5px; font-weight: 800; color: var(--primary); text-transform: uppercase; }
   .step-txt { font-size: 12.5px; font-weight: 700; margin-top: 2px; line-height: 1.32; }
 
-  .search-box.kb-active { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(0,102,255,0.18); background: #fff; }
+  .sug-popover {
+    position: absolute; left: 10px; right: 10px; bottom: calc(100% + 8px);
+    background: rgba(255,255,255,0.97); border: 1px solid var(--border);
+    border-radius: 16px; box-shadow: 0 10px 28px rgba(15,23,42,0.22);
+    max-height: 168px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 4px 8px; z-index: 45;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .sug-popover:empty { display: none; }
+  .sug-popover .sug-item { padding: 7px 6px; }
+  .sug-popover .recent-bar { padding: 4px 2px; margin: 0; border: none; }
+  .country-popover {
+    display: none;
+    position: absolute; left: 10px; right: 10px; bottom: calc(100% + 8px);
+    background: rgba(255,255,255,0.97); border: 1px solid var(--border);
+    border-radius: 16px; box-shadow: 0 10px 28px rgba(15,23,42,0.22);
+    max-height: 215px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 9px 10px; z-index: 46;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .country-popover.open { display: block; }
+  .country-pop-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 7px; font-size: 11.5px; font-weight: 800; color: var(--muted);
+  }
+  .country-pop-close {
+    border: none; background: var(--surface-2); color: var(--muted);
+    width: 24px; height: 24px; border-radius: 99px; font-size: 12px; font-weight: 800;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .country-pop-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .search-box.kb-active { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(0,102,255,0.18); background: #fff; }
   .numpad {
     display: none; flex-direction: column; gap: 5px;
     padding: 7px 10px 6px; background: var(--surface-2); border-top: 1px solid var(--border);
@@ -398,7 +453,20 @@
 <body>
 
 <div class="top-bar">
-  <div class="brand-pill"><span class="brand-dot"></span><span id="top-origin-badge">VDE 2026 • Quầy 1</span></div>
+  <div class="brand-wrap">
+    <button type="button" class="brand-pill" id="btn-origin-menu" onclick="toggleOriginMenu(event)" aria-expanded="false" aria-haspopup="true" title="Chọn điểm xuất phát">
+      <span class="brand-dot"></span><span id="top-origin-badge">VDE 2026 • Quầy 1</span><span class="brand-caret">▾</span>
+    </button>
+    <div class="origin-menu" id="origin-menu" role="menu">
+      <div class="origin-menu-title" id="origin-menu-title">Điểm xuất phát</div>
+      <div class="origin-menu-grid">
+        <button class="info-btn active" id="orig-INFO1" onclick="setOrigin('INFO1')">Quầy 1</button>
+        <button class="info-btn" id="orig-INFO2" onclick="setOrigin('INFO2')">Quầy 2</button>
+        <button class="info-btn" id="orig-INFO3" onclick="setOrigin('INFO3')">Quầy 3</button>
+        <button class="info-btn" id="orig-custom" onclick="toggleSetOriginMode()">📍 Khác</button>
+      </div>
+    </div>
+  </div>
   <div class="top-right-group">
     <button class="top-ui-btn" id="btn-ui-lang" onclick="toggleUILang()" title="Switch VI / EN">VI</button>
     <button class="top-sched-btn" id="btn-sched" onclick="openSchedule()" title="Lịch sự kiện 10–13/12/2026">📅 Lịch</button>
@@ -419,10 +487,10 @@
 </div>
 
 <div class="map-fab-col">
-  <button class="fab" id="fab-rotate" onclick="cycleRotation()" title="Xoay bản đồ theo hướng nhìn">🧭<small id="rot-label">0°</small></button>
+  <button class="fab fab-mobile-hide" id="fab-rotate" onclick="cycleRotation()" title="Xoay bản đồ theo hướng nhìn">🧭<small id="rot-label">0°</small></button>
   <button class="fab" id="fab-contrast" onclick="toggleContrast()" title="Tương phản cao ngoài trời">☀️</button>
-  <button class="fab" onclick="zoomBy(1.28)" title="Phóng to">＋</button>
-  <button class="fab" onclick="zoomBy(0.78)" title="Thu nhỏ">－</button>
+  <button class="fab fab-mobile-hide" onclick="zoomBy(1.28)" title="Phóng to">＋</button>
+  <button class="fab fab-mobile-hide" onclick="zoomBy(0.78)" title="Thu nhỏ">－</button>
   <button class="fab" onclick="fitMap()" title="Toàn cảnh bản đồ">◎</button>
 </div>
 
@@ -441,17 +509,19 @@
 </div>
 
 <div class="sheet" id="sheet" data-snap="low">
+  <div id="suggestions" class="sug-popover"></div>
+  <div id="country-popover" class="country-popover" role="dialog" aria-label="Countries">
+    <div class="country-pop-head">
+      <span id="country-pop-title">🌍 Chọn quốc gia</span>
+      <button type="button" class="country-pop-close" onclick="closeCountryMenu()" title="Đóng">✕</button>
+    </div>
+    <div class="country-pop-grid" id="country-bar"></div>
+  </div>
   <div id="sheet-drag-zone">
     <div class="sheet-handle-area" onclick="cycleSheetSnap()">
       <div class="sheet-handle"></div>
     </div>
     <div class="sheet-head">
-      <div class="origin-grid" title="Chọn điểm xuất phát (Quầy 1–2–3 từ phải sang trái)">
-        <button class="info-btn active" id="orig-INFO1" onclick="setOrigin('INFO1')">Quầy 1</button>
-        <button class="info-btn" id="orig-INFO2" onclick="setOrigin('INFO2')">Quầy 2</button>
-        <button class="info-btn" id="orig-INFO3" onclick="setOrigin('INFO3')">Quầy 3</button>
-        <button class="info-btn" id="orig-custom" onclick="toggleSetOriginMode()">📍 Khác</button>
-      </div>
       <div class="search-row">
         <div class="search-box" id="search-box" onclick="openCustomKeypad()">
           <span>🔍</span>
@@ -466,7 +536,7 @@
 
     <div class="numpad" id="numpad" role="group" aria-label="Custom Keypad">
       <!-- Mode 1: Fast Booth Code Keypad (123) -->
-      <div class="kb-pane active" id="kb-pane-123">
+      <div class="kb-pane" id="kb-pane-123">
         <div class="kb-grid-4">
           <button class="pref" onclick="padKey('A')">A</button>
           <button class="pref" onclick="padKey('B')">B</button>
@@ -493,7 +563,7 @@
       </div>
 
       <!-- Mode 2: Compact QWERTY A-Z Keypad (ABC) -->
-      <div class="kb-pane" id="kb-pane-abc">
+      <div class="kb-pane active" id="kb-pane-abc">
         <div class="kb-row">
           <button class="kb-qkey" onclick="padKey('Q')">Q</button>
           <button class="kb-qkey" onclick="padKey('W')">W</button>
@@ -537,26 +607,13 @@
       </div>
     </div>
 
-    <!-- Auto-collapsed when viewing a route to maximize screen space -->
+    <!-- Single minimalist quick-action row (auto-collapsed when viewing a route or typing) -->
     <div id="chips-wrapper">
-      <div class="chip-row" id="utility-chips">
-        <button class="chip wc" onclick="routeNearestWC()">🚻 WC gần nhất</button>
-        <button class="chip" onclick="selectTarget('FOOD')">🍽️ Nhà ăn BTC</button>
-        <button class="chip" onclick="selectTarget('SEMINAR')">🎤 Hội thảo</button>
-        <button class="chip" onclick="selectTarget('MEETING')">🤝 Phòng họp</button>
-        <button class="chip" onclick="selectTarget('BTC')">🏛️ Ban Tổ chức</button>
-        <button class="chip" onclick="selectTarget('MEDIA')">📰 Báo chí</button>
-        <button class="chip" onclick="selectTarget('PHOTO')">📸 Photo Booth</button>
-        <button class="chip" onclick="selectTarget('A231')">Viettel</button>
-        <button class="chip" onclick="selectTarget('A151')">Bộ QP</button>
-        <button class="chip" onclick="selectTarget('B289')">MB Bank</button>
-      </div>
-      <div class="chip-row" id="country-bar"></div>
+      <div class="chip-row" id="utility-chips"></div>
     </div>
   </div>
 
   <div class="sheet-body" id="sheet-body">
-    <div id="suggestions"></div>
     <div id="route-panel"></div>
     <div id="country-results"></div>
   </div>
@@ -812,6 +869,7 @@ const UI_TEXT = {
     info: n => `Quầy ${n}`, infoMap: n => `QUẦY ${n}`, other: '📍 Khác', tapMap: 'Chạm map',
     searchPh: 'Nhập mã gian (A75, B342, 3.1...) hoặc tên',
     padClear: 'Xóa', padGo: 'Đi →', padToAbc: 'ABC Tìm tên', padSpace: 'Khoảng trắng', padClose: '✕ Đóng',
+    originTitle: 'Điểm xuất phát', countriesBtn: '🌍 Quốc gia ▾', countryPopTitle: '🌍 Chọn quốc gia',
     allCountries: '🌍 Tất cả', clearFilter: 'Bỏ lọc ✕', boothsUnit: 'gian',
     recent: 'Gần đây:', turns: 'rẽ', minUnit: 'p',
     showGuest: '👁️ Đưa khách xem', close: 'Đóng', copyLink: 'Sao chép link',
@@ -819,15 +877,9 @@ const UI_TEXT = {
     notFound: q => `Không tìm thấy "${q}". Thử mã gian (A75, B342, 3.1...) hoặc tên quốc gia.`,
     utils: [
       { id:'__WC__', cls:'chip wc', label:'🚻 WC gần nhất' },
-      { id:'FOOD', cls:'chip', label:'🍽️ Nhà ăn BTC' },
+      { id:'FOOD', cls:'chip', label:'🍽️ Nhà ăn' },
       { id:'SEMINAR', cls:'chip', label:'🎤 Hội thảo' },
-      { id:'MEETING', cls:'chip', label:'🤝 Phòng họp' },
-      { id:'BTC', cls:'chip', label:'🏛️ Ban Tổ chức' },
-      { id:'MEDIA', cls:'chip', label:'📰 Báo chí' },
-      { id:'PHOTO', cls:'chip', label:'📸 Photo Booth' },
-      { id:'A231', cls:'chip', label:'Viettel' },
-      { id:'A151', cls:'chip', label:'Bộ QP' },
-      { id:'B289', cls:'chip', label:'MB Bank' }
+      { id:'__COUNTRY__', cls:'chip country', label:'🌍 Quốc gia ▾' }
     ]
   },
   en: {
@@ -835,6 +887,7 @@ const UI_TEXT = {
     info: n => `Info ${n}`, infoMap: n => `INFO ${n}`, other: '📍 Pick', tapMap: 'Tap map',
     searchPh: 'Booth code (A75, B342, 3.1...) or name',
     padClear: 'Clear', padGo: 'Go →', padToAbc: 'ABC Search Name', padSpace: 'Space', padClose: '✕ Close',
+    originTitle: 'Starting Point', countriesBtn: '🌍 Countries ▾', countryPopTitle: '🌍 Select Country',
     allCountries: '🌍 All', clearFilter: 'Clear ✕', boothsUnit: 'booths',
     recent: 'Recent:', turns: 'turns', minUnit: 'min',
     showGuest: '👁️ Show Guest', close: 'Close', copyLink: 'Copy link',
@@ -844,13 +897,7 @@ const UI_TEXT = {
       { id:'__WC__', cls:'chip wc', label:'🚻 Nearest WC' },
       { id:'FOOD', cls:'chip', label:'🍽️ Food Court' },
       { id:'SEMINAR', cls:'chip', label:'🎤 Seminar' },
-      { id:'MEETING', cls:'chip', label:'🤝 Meetings' },
-      { id:'BTC', cls:'chip', label:'🏛️ Organizer' },
-      { id:'MEDIA', cls:'chip', label:'📰 Media' },
-      { id:'PHOTO', cls:'chip', label:'📸 Photo Booth' },
-      { id:'A231', cls:'chip', label:'Viettel' },
-      { id:'A151', cls:'chip', label:'VN MOD' },
-      { id:'B289', cls:'chip', label:'MB Bank' }
+      { id:'__COUNTRY__', cls:'chip country', label:'🌍 Countries ▾' }
     ]
   }
 };
@@ -995,11 +1042,13 @@ function applyUILang() {
   document.getElementById('qr-copy-btn').textContent = t.copyLink;
   document.getElementById('qr-close-btn').textContent = t.close;
   document.getElementById('guest-close-btn').textContent = t.close;
-  document.getElementById('utility-chips').innerHTML = t.utils.map(u =>
-    u.id === '__WC__'
-      ? `<button class="${u.cls}" onclick="routeNearestWC()">${u.label}</button>`
-      : `<button class="${u.cls}" onclick="selectTarget('${u.id}')">${u.label}</button>`
-  ).join('');
+  setTxt('origin-menu-title', t.originTitle);
+  setTxt('country-pop-title', t.countryPopTitle);
+  document.getElementById('utility-chips').innerHTML = t.utils.map(u => {
+    if (u.id === '__WC__') return `<button class="${u.cls}" onclick="routeNearestWC()">${u.label}</button>`;
+    if (u.id === '__COUNTRY__') return `<button class="${u.cls}" id="btn-country-toggle" onclick="toggleCountryMenu(event)">${u.label}</button>`;
+    return `<button class="${u.cls}" onclick="selectTarget('${u.id}')">${u.label}</button>`;
+  }).join('');
   updateOriginUI();
   renderCountryBar();
   renderScheduleContent();
@@ -1953,17 +2002,51 @@ function toggleContrast() {
 // =========================================================================
 function getLowSheetHeight() {
   const dz = document.getElementById('sheet-drag-zone');
-  const h = dz ? Math.ceil(dz.getBoundingClientRect().height) : 176;
-  return Math.max(122, h + 16);
+  const h = dz ? Math.ceil(dz.getBoundingClientRect().height) : 112;
+  return Math.max(96, h + 14);
 }
 function syncLowHeight() {
   document.documentElement.style.setProperty('--low-h', getLowSheetHeight() + 'px');
 }
 function updateChipsVisibility(forceShow = false) {
   const wrap = document.getElementById('chips-wrapper');
-  const shouldHide = !forceShow && Boolean(state.targetId) && !state.selectedCountry && !searchInput.value.trim();
+  const shouldHide = isKeypadOpen() || (!forceShow && Boolean(state.targetId) && !state.selectedCountry && !searchInput.value.trim());
   wrap.classList.toggle('collapsed', shouldHide);
+  if (shouldHide) closeCountryMenu();
   requestAnimationFrame(syncLowHeight);
+}
+
+function updateCountryToggleChip() {
+  const btn = document.getElementById('btn-country-toggle');
+  if (!btn) return;
+  if (state.selectedCountry && COUNTRY_MAP[state.selectedCountry]) {
+    const c = COUNTRY_MAP[state.selectedCountry];
+    const cname = state.uiLang === 'en' ? (c.en || c.name) : c.name;
+    btn.textContent = `${c.flag} ${cname} ▾`;
+    btn.classList.add('active');
+  } else {
+    btn.textContent = T().countriesBtn;
+    btn.classList.remove('active');
+  }
+}
+
+function toggleCountryMenu(ev) {
+  if (ev) ev.stopPropagation();
+  const pop = document.getElementById('country-popover');
+  if (!pop) return;
+  const opening = !pop.classList.contains('open');
+  if (opening) {
+    closeOriginMenu();
+    if (isKeypadOpen()) closeCustomKeypad(true);
+    document.getElementById('suggestions').innerHTML = '';
+    pop.classList.add('open');
+  } else {
+    pop.classList.remove('open');
+  }
+}
+function closeCountryMenu() {
+  const pop = document.getElementById('country-popover');
+  if (pop) pop.classList.remove('open');
 }
 
 function renderCountryBar() {
@@ -1980,15 +2063,18 @@ function renderCountryBar() {
     html += `<button class="chip country ${state.selectedCountry === c.code ? 'active' : ''}" onclick="selectCountry('${c.code}')">${c.flag} ${cname} (${counts[c.code]})</button>`;
   }
   bar.innerHTML = html;
+  updateCountryToggleChip();
 }
 
 function selectCountry(code) {
   state.selectedCountry = (state.selectedCountry === code) ? null : code;
+  closeCountryMenu();
   renderCountryBar();
   renderMap();
   renderCountryResults();
   updateChipsVisibility(true);
   if (state.selectedCountry) setSheetSnap('mid');
+  else if (!state.targetId) setSheetSnap('low');
 }
 
 function renderCountryResults() {
@@ -2027,12 +2113,36 @@ function onBoothTap(id) {
   selectTarget(id);
 }
 
+function toggleOriginMenu(ev) {
+  if (ev) ev.stopPropagation();
+  const menu = document.getElementById('origin-menu');
+  const btn = document.getElementById('btn-origin-menu');
+  if (!menu || !btn) return;
+  const opening = !menu.classList.contains('open');
+  if (opening) {
+    closeCountryMenu();
+    if (isKeypadOpen()) closeCustomKeypad();
+    menu.classList.add('open');
+    btn.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+  } else {
+    closeOriginMenu();
+  }
+}
+function closeOriginMenu() {
+  const menu = document.getElementById('origin-menu');
+  const btn = document.getElementById('btn-origin-menu');
+  if (menu) menu.classList.remove('open');
+  if (btn) { btn.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+}
+
 function setOrigin(id) {
   const b = getBoothById(id);
   if (!b) return;
   if (b.floor !== state.floor) setFloor(b.floor);
   state.originId = id;
   state.settingOrigin = false;
+  closeOriginMenu();
   updateOriginUI();
   if (state.targetId) computeAndRenderRoute();
   else renderMap();
@@ -2041,18 +2151,28 @@ function setOrigin(id) {
 
 function updateOriginUI() {
   ['INFO1','INFO2','INFO3'].forEach(k => {
-    document.getElementById('orig-' + k).classList.toggle('active', state.originId === k);
+    const el = document.getElementById('orig-' + k);
+    if (el) el.classList.toggle('active', state.originId === k);
   });
   const isCustom = !['INFO1','INFO2','INFO3'].includes(state.originId);
   const cBtn = document.getElementById('orig-custom');
-  cBtn.classList.toggle('active', isCustom || state.settingOrigin);
-  cBtn.textContent = state.settingOrigin ? T().tapMap : (isCustom ? `📍 ${state.originId}` : T().other);
+  if (cBtn) {
+    cBtn.classList.toggle('active', isCustom || state.settingOrigin);
+    cBtn.textContent = state.settingOrigin ? T().tapMap : (isCustom ? `📍 ${state.originId}` : T().other);
+  }
+  const pill = document.getElementById('btn-origin-menu');
+  if (pill) pill.classList.toggle('picking', state.settingOrigin);
   const b = getBoothById(state.originId);
-  document.getElementById('top-origin-badge').textContent =
-    b && b.isInfo ? `VDE 2026 • ${T().info(b.isInfo)}` : `VDE 2026 • ${state.originId}`;
+  document.getElementById('top-origin-badge').textContent = state.settingOrigin
+    ? `VDE 2026 • ${T().tapMap}`
+    : (b && b.isInfo ? `VDE 2026 • ${T().info(b.isInfo)}` : `VDE 2026 • ${state.originId}`);
 }
 
-function toggleSetOriginMode() { state.settingOrigin = !state.settingOrigin; updateOriginUI(); }
+function toggleSetOriginMode() {
+  state.settingOrigin = !state.settingOrigin;
+  closeOriginMenu();
+  updateOriginUI();
+}
 
 function setFloor(fl) {
   state.floor = fl;
@@ -2090,6 +2210,8 @@ function selectTarget(id, companyObj = null) {
   state.targetId = id; state.activeCompany = companyObj; state.activeStepIdx = 0;
   pushRecent(id);
   document.getElementById('suggestions').innerHTML = '';
+  closeOriginMenu();
+  closeCountryMenu();
   closeCustomKeypad(true);
   computeAndRenderRoute();
   updateChipsVisibility(false);
@@ -2326,7 +2448,7 @@ function clearSearch() {
 function setSheetSnap(snap) { document.getElementById('sheet').dataset.snap = snap; }
 function cycleSheetSnap() { const s = document.getElementById('sheet'); const o = ['low','mid','high']; setSheetSnap(o[(o.indexOf(s.dataset.snap)+1)%3]); }
 
-let keypadMode = '123';
+let keypadMode = 'abc';
 function isKeypadOpen() { return document.getElementById('numpad').classList.contains('open'); }
 function setKeypadMode(mode) {
   keypadMode = (mode === 'abc') ? 'abc' : '123';
@@ -2335,20 +2457,24 @@ function setKeypadMode(mode) {
 }
 function openCustomKeypad(mode) {
   if (mode) setKeypadMode(mode);
+  closeOriginMenu();
+  closeCountryMenu();
   document.getElementById('numpad').classList.add('open');
   document.getElementById('btn-pad').classList.add('primary');
   const sb = document.getElementById('search-box'); if (sb) sb.classList.add('kb-active');
   updateChipsVisibility(false);
-  setSheetSnap('high');
+  setSheetSnap('kb');
   if (!norm(searchInput.value)) renderRecentInSuggestions();
 }
 function closeCustomKeypad(silent) {
   document.getElementById('numpad').classList.remove('open');
   document.getElementById('btn-pad').classList.remove('primary');
   const sb = document.getElementById('search-box'); if (sb) sb.classList.remove('kb-active');
-  if (!silent && !state.targetId && !norm(searchInput.value)) {
-    updateChipsVisibility(true);
-    setSheetSnap('low');
+  if (!silent) {
+    if (!norm(searchInput.value)) document.getElementById('suggestions').innerHTML = '';
+    updateChipsVisibility(!state.targetId);
+    if (!state.targetId && !norm(searchInput.value)) setSheetSnap('low');
+    else if (state.targetId) setSheetSnap('mid');
   }
 }
 function toggleNumpad() {
@@ -2383,6 +2509,15 @@ function padGo() {
   if (f && f.click) f.click();
 }
 // Allow physical keyboard typing on desktop while custom keypad is open
+document.addEventListener('click', (e) => {
+  const om = document.getElementById('origin-menu');
+  const ob = document.getElementById('btn-origin-menu');
+  if (om && om.classList.contains('open') && !om.contains(e.target) && (!ob || !ob.contains(e.target))) closeOriginMenu();
+  const cp = document.getElementById('country-popover');
+  const cb = document.getElementById('btn-country-toggle');
+  if (cp && cp.classList.contains('open') && !cp.contains(e.target) && (!cb || !cb.contains(e.target))) closeCountryMenu();
+});
+
 document.addEventListener('keydown', (e) => {
   if (!isKeypadOpen()) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
