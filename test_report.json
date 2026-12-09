@@ -1,15 +1,24 @@
 {
   "status": "PASS",
-  "version": "v7.4.0",
+  "version": "v7.5.0",
+  "languages_full_landmark_narration": [
+    "vi",
+    "en",
+    "ru",
+    "zh",
+    "ja",
+    "ko",
+    "fr"
+  ],
+  "landmark_vietnamese_leaks": 0,
   "pixel_booth_collisions": 0,
   "json_booth_collisions": 0,
   "b157_clipping_fixed": true,
   "ktqp_internal_corridor_routing": true,
-  "landmark_based_bilingual_narration": true,
   "final_left_right_side_detection": true,
   "nearest_wc_distance_scoring_fixed": true,
   "floor_switch_stale_route_cleared": true,
-  "total_routes_verified": 680,
+  "total_route_language_runs_verified": 4760,
   "js_syntax_and_runtime_errors": 0,
   "zero_external_cdn": true
 }

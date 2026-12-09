@@ -1160,6 +1160,279 @@ function getFinalSideKey(route) {
   return 'straight';
 }
 
+// =========================================================================
+// 7-LANGUAGE LANDMARK & TURN-BY-TURN TRANSLATION ENGINE (VI/EN/RU/ZH/JA/KO/FR)
+// =========================================================================
+const LANDMARK_EXACT = {
+  'Quầy Thông Tin 1 (Cổng nối Nhà A – Nhà B)': {
+    en:'Information 1 (Hall A–B Junction)', ru:'Стойки информации 1 (переход Зал A – Зал B)', zh:'1号咨询台（A馆–B馆连接口）',
+    ja:'インフォメーション1（ホールA–B連絡口）', ko:'안내 데스크 1(A홀–B홀 연결 통로)', fr:"Comptoir d'information 1 (jonction Hall A–B)"
+  },
+  'Quầy Thông Tin 2 (Trước Viettel A231)': {
+    en:'Information 2 (Viettel A231)', ru:'Стойки информации 2 (у стенда Viettel A231)', zh:'2号咨询台（Viettel A231前）',
+    ja:'インフォメーション2（Viettel A231前）', ko:'안내 데스크 2(Viettel A231 앞)', fr:"Comptoir d'information 2 (devant Viettel A231)"
+  },
+  'Quầy Thông Tin 3 (Trước Khu US / A72)': {
+    en:'Information 3 (US Zone / A72)', ru:'Стойки информации 3 (зона США / A72)', zh:'3号咨询台（美国展区 / A72前）',
+    ja:'インフォメーション3（米国エリア / A72前）', ko:'안내 데스크 3(미국 구역 / A72 앞)', fr:"Comptoir d'information 3 (zone USA / A72)"
+  },
+  'Cửa chính Nhà A (Trước Bộ Quốc phòng A151)': {
+    en:'Hall A Main Entrance (VN MOD A151)', ru:'Главного входа Зала A (Минобороны A151)', zh:'A馆主入口（越南国防部A151前）',
+    ja:'ホールA正面入口（ベトナム国防省A151前）', ko:'A홀 정문(베트남 국방부 A151 앞)', fr:'Entrée principale du Hall A (Ministère de la Défense A151)'
+  },
+  'Mặt tiền Bộ Quốc phòng Việt Nam (A151)': {
+    en:'VN MOD Pavilion (A151)', ru:'Павильона Минобороны Вьетнама (A151)', zh:'越南国防部展馆（A151）',
+    ja:'ベトナム国防省パビリオン（A151）', ko:'베트남 국방부 전시관(A151)', fr:'Pavillon du Ministère de la Défense (A151)'
+  },
+  'Mặt tiền Tập đoàn Viettel (A231)': {
+    en:'Viettel Pavilion (A231)', ru:'Павильона Viettel (A231)', zh:'Viettel集团展馆（A231）',
+    ja:'Viettelパビリオン（A231）', ko:'Viettel 전시관(A231)', fr:'Pavillon Viettel (A231)'
+  },
+  'Trước khu Tập đoàn Viettel (A231)': {
+    en:'Viettel Pavilion Front (A231)', ru:'Павильона Viettel (A231)', zh:'Viettel集团展区前（A231）',
+    ja:'Viettelエリア前（A231）', ko:'Viettel 구역 앞(A231)', fr:'Devant le pavillon Viettel (A231)'
+  },
+  'Đầu Tây hành lang chính Nhà A (Lối vào)': {
+    en:'Hall A West Entrance', ru:'Западного входа Зала A', zh:'A馆主走廊西入口',
+    ja:'ホールAメイン通路西入口', ko:'A홀 메인 통로 서쪽 입구', fr:'Entrée Ouest du Hall A'
+  },
+  'Lối Tây Nhà A (Hướng WC 5)': {
+    en:'Hall A West Exit (toward WC 5)', ru:'Западного выхода Зала A (к WC 5)', zh:'A馆西出口（通往WC 5）',
+    ja:'ホールA西出口（WC 5方面）', ko:'A홀 서쪽 출구(WC 5 방향)', fr:'Sortie Ouest du Hall A (vers WC 5)'
+  },
+  'Hành lang Nhà A (Hướng WC 4)': {
+    en:'Hall A East Corridor (toward WC 4)', ru:'Восточного коридора Зала A (к WC 4)', zh:'A馆东走廊（通往WC 4）',
+    ja:'ホールA東通路（WC 4方面）', ko:'A홀 동쪽 통로(WC 4 방향)', fr:'Couloir Est du Hall A (vers WC 4)'
+  },
+  'Lối vào Tây Nhà B (Cửa thông Khu KT-QP)': {
+    en:'Hall B West Entrance (KT-QP Connector)', ru:'Западного входа Зала B (переход в зону экономики)', zh:'B馆西入口（通往国防经济展区）',
+    ja:'ホールB西入口（防衛経済ゾーン連絡口）', ko:'B홀 서쪽 입구(방산경제 구역 연결)', fr:'Entrée Ouest du Hall B (accès zone Économie)'
+  },
+  'Cửa Tây Nhà B (Lối ra Không gian KT-QP)': {
+    en:'Hall B West Exit (toward Defence Economic Zone)', ru:'Западного выхода Зала B (к зоне экономики)', zh:'B馆西出口（通往国防经济展区）',
+    ja:'ホールB西出口（防衛経済ゾーン方面）', ko:'B홀 서쪽 출구(방산경제 구역 방향)', fr:'Sortie Ouest du Hall B (vers zone Économie)'
+  },
+  'Hành lang Tây Nhà B (Lối rẽ B157 / B163)': {
+    en:'Hall B West Corridor (B157 / B163 aisle)', ru:'Западного коридора Зала B (B157 / B163)', zh:'B馆西走廊（B157 / B163通道）',
+    ja:'ホールB西側通路（B157 / B163）', ko:'B홀 서쪽 통로(B157 / B163)', fr:'Couloir Ouest du Hall B (B157 / B163)'
+  },
+  'Hành lang Nam Nhà B (Lối B169 / Tân Cảng B428)': {
+    en:'Hall B South Corridor (B169 / B428)', ru:'Южного коридора Зала B (B169 / B428)', zh:'B馆南走廊（B169 / B428）',
+    ja:'ホールB南側通路（B169 / B428）', ko:'B홀 남쪽 통로(B169 / B428)', fr:'Couloir Sud du Hall B (B169 / B428)'
+  },
+  'Hành lang Không gian Sản phẩm Kinh tế Quốc phòng': {
+    en:'Defence Economic Zone Walkway', ru:'Перехода к зоне экономики и обороны', zh:'国防经济产品展区步道',
+    ja:'防衛経済ゾーン連絡通路', ko:'방산경제 구역 연결 보행로', fr:'Allée de la zone Économie & Défense'
+  },
+  'Hành lang Không gian Văn hóa / Cục Tuyên huấn': {
+    en:'Cultural Space Walkway', ru:'Перехода к зоне культуры', zh:'文化展区步道',
+    ja:'文化ゾーン連絡通路', ko:'문화 구역 연결 보행로', fr:'Allée de la zone Culturelle'
+  },
+  'Hành lang Photo Booth / Trải nghiệm MiG-21': {
+    en:'Photo Booth / MiG-21 Walkway', ru:'Перехода к Photo Booth / MiG-21', zh:'拍照区 / MiG-21体验区步道',
+    ja:'フォトブース / MiG-21体験通路', ko:'포토부스 / MiG-21 체험 통로', fr:'Allée Photo Booth / MiG-21'
+  },
+  'Hành lang Khu Bộ Công Thương / Lào / NN-MT': {
+    en:'MOIT / Lao MOD / Agriculture Walkway', ru:'Перехода к зоне Минпромторга / Лаоса', zh:'工贸部 / 老挝展区步道',
+    ja:'商工省・ラオス展示エリア通路', ko:'산업통상부 / 라오스 구역 통로', fr:'Allée MOIT / Laos / Agriculture'
+  },
+  'Cửa giữa Khu Sản phẩm Kinh tế Quốc phòng': {
+    en:'Central Entrance — Defence Economic Zone', ru:'Центрального входа зоны экономики и обороны', zh:'国防经济产品展区中央入口',
+    ja:'防衛経済ゾーン中央入口', ko:'방산경제 구역 중앙 입구', fr:'Entrée centrale — Zone Économie & Défense'
+  },
+  'Cửa Tây-Giữa Khu KT-QP (Lối MiG-21 / Tổng cục HC-KT)': {
+    en:'West-Center Entrance (MiG-21 / Logistics)', ru:'Западно-центрального входа (MiG-21)', zh:'国防经济展区西中入口（MiG-21）',
+    ja:'防衛経済ゾーン西中央入口（MiG-21）', ko:'방산경제 구역 서중앙 입구(MiG-21)', fr:'Entrée Ouest-Centre (MiG-21)'
+  },
+  'Cửa Đông Khu Bộ Công Thương / Lào / CT UAV': {
+    en:'East Entrance (MOIT / Lao MOD / CT UAV)', ru:'Восточного входа (Минпромторг / Лаос / CT UAV)', zh:'东入口（工贸部 / 老挝 / CT UAV）',
+    ja:'東入口（商工省・ラオス・CT UAV）', ko:'동쪽 입구(산업통상부 / 라오스 / CT UAV)', fr:'Entrée Est (MOIT / Laos / CT UAV)'
+  },
+  'Cửa hông Đông Khu KT-QP (Lối nối Nhà B / B169)': {
+    en:'East Side Door — Defence Economic Zone (Hall B)', ru:'Восточной боковой двери зоны экономики (Зал B)', zh:'国防经济展区东侧门（通往B馆）',
+    ja:'防衛経済ゾーン東側ドア（ホールB連絡）', ko:'방산경제 구역 동측 출입구(B홀 연결)', fr:'Porte latérale Est — Zone Économie (Hall B)'
+  },
+  'Lối ra cửa Đông Khu KT-QP (Hướng Nhà B)': {
+    en:'Defence Economic Zone East Doorway (toward Hall B)', ru:'Выхода к восточной двери зоны экономики', zh:'国防经济展区东门通道（通往B馆）',
+    ja:'防衛経済ゾーン東側出口（ホールB方面）', ko:'방산경제 구역 동측 출구(B홀 방향)', fr:'Sortie Est de la zone Économie (vers Hall B)'
+  },
+  'Cửa Không gian Văn hóa / Cục Tuyên huấn': {
+    en:'Cultural Space Entrance', ru:'Входа в зону культуры', zh:'文化展区入口',
+    ja:'文化ゾーン入口', ko:'문화 구역 입구', fr:'Entrée de la zone Culturelle'
+  },
+  'Cửa Khu Trải nghiệm MiG-21': {
+    en:'MiG-21 Experience Entrance', ru:'Входа в зону симулятора MiG-21', zh:'MiG-21飞行体验区入口',
+    ja:'MiG-21フライト体験入口', ko:'MiG-21 비행 체험 입구', fr:'Entrée Simulateur MiG-21'
+  },
+  'Hành lang trung tâm Khu KT-QP (Trước Viettel KT-QP)': {
+    en:'Central Promenade — Defence Economic Zone (Viettel)', ru:'Центральной аллеи зоны экономики (у Viettel)', zh:'国防经济展区中央通道（Viettel前）',
+    ja:'防衛経済ゾーン中央プロムナード（Viettel前）', ko:'방산경제 구역 중앙 통로(Viettel 앞)', fr:'Allée centrale — Zone Économie (devant Viettel)'
+  },
+  'Trước mặt tiền Khu Viettel Kinh tế – Quốc phòng': {
+    en:'Viettel Defence-Economic Zone Front', ru:'Фасада зоны Viettel (экономика и оборона)', zh:'Viettel国防经济展区门前',
+    ja:'Viettel防衛経済エリア正面', ko:'Viettel 방산경제 구역 정면', fr:'Façade Viettel Économie-Défense'
+  },
+  'Trước mặt tiền Khu Bộ NN-MT & Các Địa phương': {
+    en:'Ministry of Agriculture & Localities Front', ru:'Зоны Минсельхоза и провинций', zh:'农业环境部及地方展区门前',
+    ja:'農業環境省・地方展示エリア正面', ko:'농업환경부 및 지방 전시 구역 정면', fr:'Façade Ministère de l’Agriculture & Localités'
+  },
+  'Hành lang nội khu KT-QP (Trước MiG-21 / Tàu thủy)': {
+    en:'Defence Economic Promenade (MiG-21 / Naval)', ru:'Внутренней аллеи (у MiG-21 / Морской зоны)', zh:'国防经济内廊（MiG-21 / 舰艇体验前）',
+    ja:'防衛経済ゾーン内通路（MiG-21・艦艇体験前）', ko:'방산경제 내부 통로(MiG-21 / 함정 체험 앞)', fr:'Allée intérieure (MiG-21 / Navale)'
+  },
+  'Hành lang nội khu KT-QP (Trước Khu Trải nghiệm Tàu thủy & Xe tăng)': {
+    en:'Defence Economic Promenade (Naval & Tank Experience)', ru:'Внутренней аллеи (у зон корабля и танка)', zh:'国防经济内廊（舰艇与坦克体验区前）',
+    ja:'防衛経済ゾーン内通路（艦艇・戦車体験前）', ko:'방산경제 내부 통로(함정·전차 체험 앞)', fr:'Allée intérieure (Expérience Navale & Char)'
+  },
+  'Hành lang nội khu KT-QP (Trước Bộ Công Thương / Lào / NN-MT)': {
+    en:'Defence Economic Promenade (MOIT / Lao MOD)', ru:'Внутренней аллеи (Минпромторг / Лаос)', zh:'国防经济内廊（工贸部 / 老挝展区前）',
+    ja:'防衛経済ゾーン内通路（商工省・ラオス前）', ko:'방산경제 내부 통로(산업통상부 / 라오스 앞)', fr:'Allée intérieure (MOIT / Laos)'
+  },
+  'Hành lang Tây Khu Văn hóa (Hướng WC 5)': {
+    en:'West Cultural Corridor (toward WC 5)', ru:'Западного коридора зоны культуры (к WC 5)', zh:'文化区西走廊（通往WC 5）',
+    ja:'文化ゾーン西側通路（WC 5方面）', ko:'문화 구역 서쪽 통로(WC 5 방향)', fr:'Couloir Ouest Culturel (vers WC 5)'
+  },
+  'Hành lang Nam Khu Văn hóa': {
+    en:'South Exterior Path (WC 5)', ru:'Южного прохода (к WC 5)', zh:'文化区南侧通道（WC 5）',
+    ja:'南側外周通路（WC 5）', ko:'남쪽 외곽 통로(WC 5)', fr:'Allée extérieure Sud (WC 5)'
+  },
+  'Hành lang Nam Khu KT-QP (Hướng Bộ NN-MT / Viettel)': {
+    en:'South Exterior Path (WC 4)', ru:'Южного прохода (к WC 4)', zh:'南侧外走廊（WC 4）',
+    ja:'南側外周通路（WC 4）', ko:'남쪽 외곽 통로(WC 4)', fr:'Allée extérieure Sud (WC 4)'
+  },
+  'Ngã rẽ WC 4 (Nam Lối nối Nhà A – B)': {
+    en:'WC 4 Junction (South of Hall A–B)', ru:'Поворота к WC 4 (юг перехода A–B)', zh:'WC 4路口（A–B馆连接口南侧）',
+    ja:'WC 4分岐点（ホールA–B連絡口南）', ko:'WC 4 갈림길(A–B홀 남쪽)', fr:'Carrefour WC 4 (Sud Hall A–B)'
+  },
+  'Cửa Tân Cảng Sài Gòn (B428) / BTC / Báo chí': {
+    en:'Saigon Newport (B428) / Organizer / Media', ru:'Стенда B428 / Оргкомитета / Прессы', zh:'西贡新港(B428) / 组委会 / 媒体中心入口',
+    ja:'サイゴン新港(B428)・主催者・プレス入口', ko:'사이공 신항(B428) / 조직위 / 프레스 입구', fr:'Entrée Saigon Newport (B428) / Organisateur / Presse'
+  },
+  'Trước cửa Khu Phòng họp': {
+    en:'Meeting Rooms Front', ru:'Входа в переговорные комнаты', zh:'会议室区门前',
+    ja:'会議室エリア前', ko:'회의실 구역 앞', fr:'Devant les Salles de réunion'
+  },
+  'Cửa Khu Phòng họp & Phòng Hội đàm': {
+    en:'Meeting & Courtesy Call Rooms Entrance', ru:'Входа в переговорные и залы встреч', zh:'会议室及会谈室入口',
+    ja:'会議室・会談室入口', ko:'회의실 및 회담실 입구', fr:'Entrée Salles de réunion et d’entretien'
+  },
+  'Sảnh giữa Khu Phòng họp (PH1–PH8)': {
+    en:'Meeting Rooms Central Lobby (PH1–PH8)', ru:'Центрального холла переговорных (PH1–PH8)', zh:'会议室中央大厅（PH1–PH8）',
+    ja:'会議室中央ロビー（PH1–PH8）', ko:'회의실 중앙 로비(PH1–PH8)', fr:'Hall central des Salles de réunion (PH1–PH8)'
+  },
+  'Sảnh Nam Khu Phòng họp (PH3–PH6)': {
+    en:'Meeting Rooms South Lobby (PH3–PH6)', ru:'Южного холла переговорных (PH3–PH6)', zh:'会议室南大厅（PH3–PH6）',
+    ja:'会議室南ロビー（PH3–PH6）', ko:'회의실 남쪽 로비(PH3–PH6)', fr:'Hall Sud des Salles de réunion (PH3–PH6)'
+  },
+  'Lối Tây Khu Phòng họp (PH6–PH7)': {
+    en:'Meeting Rooms West Aisle (PH6–PH7)', ru:'Западного прохода переговорных (PH6–PH7)', zh:'会议室西通道（PH6–PH7）',
+    ja:'会議室西側通路（PH6–PH7）', ko:'회의실 서쪽 통로(PH6–PH7)', fr:'Allée Ouest Salles de réunion (PH6–PH7)'
+  },
+  'Cửa Phòng họp 6–7': {
+    en:'Meeting Rooms 6–7 Entrance', ru:'Входа в переговорные 6–7', zh:'6–7号会议室入口',
+    ja:'会議室6–7入口', ko:'회의실 6–7 입구', fr:'Entrée Salles de réunion 6–7'
+  },
+  'Trước cửa Khu Hội thảo': {
+    en:'Seminar Hall Front', ru:'Входа в конференц-зал', zh:'研讨会厅门前',
+    ja:'セミナーホール前', ko:'세미나홀 앞', fr:'Devant la Salle de conférence'
+  },
+  'Cửa Khu Hội thảo (Seminar Hall)': {
+    en:'Seminar Hall Entrance', ru:'Входа в конференц-зал (Seminar Hall)', zh:'研讨会厅入口',
+    ja:'セミナーホール入口', ko:'세미나홀 입구', fr:'Entrée de la Salle de conférence'
+  },
+  'Trước cửa Nhà ăn BTC': {
+    en:'Food Court / BTC Dining Front', ru:'Входа в столовую / фуд-корт', zh:'餐饮区门前',
+    ja:'フードコート・食堂前', ko:'식당 / 푸드코트 앞', fr:'Devant la Restauration'
+  },
+  'Cửa Nhà ăn BTC / Khu Ẩm thực': {
+    en:'Food Court / BTC Dining Entrance', ru:'Входа в столовую / зону питания', zh:'餐饮区入口',
+    ja:'フードコート・食堂入口', ko:'식당 / 푸드코트 입구', fr:'Entrée Restauration / Food Court'
+  },
+  'WC 1 (Tây Bắc Nhà A)': { en:'WC 1 (Hall A NW)', ru:'WC 1 (северо-запад Зала A)', zh:'WC 1（A馆西北角）', ja:'WC 1（ホールA北西）', ko:'WC 1(A홀 북서쪽)', fr:'WC 1 (Hall A Nord-Ouest)' },
+  'WC 2 (Đông Bắc Nhà B)': { en:'WC 2 (Hall B NE)', ru:'WC 2 (северо-восток Зала B)', zh:'WC 2（B馆东北角）', ja:'WC 2（ホールB北東）', ko:'WC 2(B홀 북동쪽)', fr:'WC 2 (Hall B Nord-Est)' },
+  'WC 3 (Cuối Đông Nhà B)': { en:'WC 3 (Hall B East)', ru:'WC 3 (восток Зала B)', zh:'WC 3（B馆最东侧）', ja:'WC 3（ホールB東端）', ko:'WC 3(B홀 동쪽 끝)', fr:'WC 3 (Hall B Est)' },
+  'WC 4 (Nam Lối nối Nhà A – B)': { en:'WC 4 (South of Hall A–B)', ru:'WC 4 (юг перехода A–B)', zh:'WC 4（A–B馆连接口南侧）', ja:'WC 4（ホールA–B南）', ko:'WC 4(A–B홀 남쪽)', fr:'WC 4 (Sud Hall A–B)' },
+  'WC 5 (Tây Nam Khu Văn hóa)': { en:'WC 5 (SW of Cultural Zone)', ru:'WC 5 (юго-запад зоны культуры)', zh:'WC 5（文化区西南角）', ja:'WC 5（文化ゾーン南西）', ko:'WC 5(문화 구역 남서쪽)', fr:'WC 5 (Sud-Ouest zone Culturelle)' },
+  // Outdoor landmarks
+  'Cổng nối Nhà A – Nhà B (Quầy Thông Tin 1)': { en:'Hall A–B Junction (Info 1)', ru:'Перехода Зал A – Зал B (Инфо 1)', zh:'A馆–B馆连接口（1号咨询台）', ja:'ホールA–B連絡口（インフォ1）', ko:'A홀–B홀 연결 통로(안내 1)', fr:'Jonction Hall A–B (Info 1)' },
+  'Khán đài Khai mạc': { en:'Opening Ceremony Grandstand', ru:'Трибуны открытия', zh:'开幕式看台', ja:'開会式スタンド', ko:'개막식 관람석', fr:"Tribune d'ouverture" },
+  'Khu Trưng bày Vũ khí Ngoài trời (NT10)': { en:'Outdoor Weapons Display (NT10)', ru:'Открытой площадки вооружений (NT10)', zh:'室外武器装备展区（NT10）', ja:'屋外兵器展示エリア（NT10）', ko:'야외 무기 전시 구역(NT10)', fr:"Exposition d'armement extérieure (NT10)" },
+  'Khu Tiếp đón VIP & Ẩm thực': { en:'VIP Reception & Outdoor Dining', ru:'VIP-зоны и открытого ресторана', zh:'VIP接待与室外餐饮区', ja:'VIPレセプション・屋外飲食エリア', ko:'VIP 리셉션 및 야외 식음 구역', fr:'Réception VIP & Restauration extérieure' },
+  'Trục đường chính Sân bay Gia Lâm': { en:'Gia Lam Airport Main Avenue', ru:'Главной аллеи аэродрома Зялам', zh:'嘉林机场主干道', ja:'ザーラム空港メイン通り', ko:'자람 공항 메인 도로', fr:"Avenue principale de l'aéroport Gia Lam" },
+  'Khu Trưng bày Bộ Công an': { en:'Ministry of Public Security Display', ru:'Экспозиции Министерства общественной безопасности', zh:'公安部展区', ja:'公安省展示エリア', ko:'공안부 전시 구역', fr:'Exposition du Ministère de la Sécurité publique' },
+  'Khu Đăng ký Khách tham quan': { en:'Visitor Registration', ru:'Зоны регистрации посетителей', zh:'观众登记处', ja:'来場者登録エリア', ko:'방문자 등록 구역', fr:'Inscription des visiteurs' },
+  'Khu Trưng bày VKTBKT QĐND Việt Nam': { en:"Vietnam People's Army Display", ru:'Экспозиции Вьетнамской народной армии', zh:'越南人民军装备展区', ja:'ベトナム人民軍装備展示エリア', ko:'베트남 인민군 장비 전시 구역', fr:"Exposition de l'Armée populaire du Vietnam" },
+  'Khu Trưng bày VKTBKT QĐND Việt Nam': { en:"Vietnam People's Army Display", ru:'Экспозиции Вьетнамской народной армии', zh:'越南人民军装备展区', ja:'ベトナム人民軍装備展示エリア', ko:'베트남 인민군 장비 전시 구역', fr:"Exposition de l'Armée populaire du Vietnam" },
+  'Khu Trải nghiệm Quốc phòng (11.000m²)': { en:'Interactive Defence Experience Zone', ru:'Интерактивной зоны обороны', zh:'国防互动体验区', ja:'防衛インタラクティブ体験ゾーン', ko:'국방 체험 구역', fr:'Zone d’expérience Défense' },
+  'Trục đường đi Khu Xe điện / Bãi xe Công vụ': { en:'East Avenue (Shuttle / Official Parking)', ru:'Дороги к электрокарам и служебной парковке', zh:'通往电瓶车区 / 公务停车场大道', ja:'シャトル・公用駐車場通り', ko:'셔틀 / 공무 주차장 도로', fr:'Avenue des navettes / Parking officiel' },
+  'Khu Tập kết Xe điện': { en:'Electric Shuttle Hub', ru:'Стоянки электрокаров', zh:'电瓶车集合区', ja:'電動シャトル乗り場', ko:'전기 셔틀 승차장', fr:'Station des navettes électriques' },
+  'Bãi đỗ xe Công vụ': { en:'Official Vehicle Parking', ru:'Служебной парковки', zh:'公务停车场', ja:'公用車駐車場', ko:'공무 차량 주차장', fr:'Parking officiel' },
+  'Bãi đỗ xe Khách tham quan': { en:'Visitor Parking', ru:'Парковки для посетителей', zh:'观众停车场', ja:'来場者駐車場', ko:'방문자 주차장', fr:'Parking visiteurs' }
+};
+
+function translateLandmark(viLabel, enLabel, langCode) {
+  if (!viLabel) return '';
+  if (langCode === 'vi') return viLabel;
+  const exact = LANDMARK_EXACT[viLabel];
+  if (exact && exact[langCode]) return exact[langCode];
+
+  // Dynamic booth doorway labels
+  let m;
+  if ((m = viLabel.match(/^Trước cửa gian (.+)$/))) {
+    const id = m[1];
+    return { en:`Front of Booth ${id}`, ru:`стенда ${id}`, zh:`${id}展位门前`, ja:`ブース${id}前`, ko:`${id} 부스 앞`, fr:`l'entrée du stand ${id}` }[langCode] || `Booth ${id}`;
+  }
+  if ((m = viLabel.match(/^Gian hàng (.+)$/))) {
+    const id = m[1];
+    return { en:`Booth ${id}`, ru:`Стенд ${id}`, zh:`${id}展位`, ja:`ブース${id}`, ko:`${id} 부스`, fr:`Stand ${id}` }[langCode] || `Booth ${id}`;
+  }
+
+  // Extract booth code / sub-zone range inside label and localize sub-keywords
+  const cleanCode = (s) => s
+    .replace(/Khu Nga/g, { en:'Russia Zone', ru:'зона России', zh:'俄罗斯展区', ja:'ロシアエリア', ko:'러시아 구역', fr:'Zone Russie' }[langCode])
+    .replace(/Khu Pháp/g, { en:'France Zone', ru:'зона Франции', zh:'法国展区', ja:'フランスエリア', ko:'프랑스 구역', fr:'Zone France' }[langCode])
+    .replace(/Khu US/g, { en:'US Zone', ru:'зона США', zh:'美国展区', ja:'米国エリア', ko:'미국 구역', fr:'Zone USA' }[langCode])
+    .replace(/Tây Nhà A/g, { en:'Hall A West', ru:'запад Зала A', zh:'A馆西侧', ja:'ホールA西', ko:'A홀 서쪽', fr:'Hall A Ouest' }[langCode])
+    .replace(/Lối vào /g, '').replace(/Lối /g, '').replace(/Khu /g, '');
+
+  const fmt = (tplMap, inner) => (tplMap[langCode] || tplMap.en).replace('{x}', cleanCode(inner));
+
+  if ((m = viLabel.match(/^Hành lang chính Đông Nhà A \((.+)\)$/))) {
+    return fmt({ en:'Hall A East Main Corridor ({x})', ru:'Восточного коридора Зала A ({x})', zh:'A馆东主走廊（{x}）', ja:'ホールA東メイン通路（{x}）', ko:'A홀 동쪽 메인 통로({x})', fr:'Couloir principal Est du Hall A ({x})' }, m[1]);
+  }
+  if ((m = viLabel.match(/^Hành lang chính Nhà A \((.+)\)$/))) {
+    return fmt({ en:'Hall A Main Corridor ({x})', ru:'Главного коридора Зала A ({x})', zh:'A馆主走廊（{x}）', ja:'ホールAメイン通路（{x}）', ko:'A홀 메인 통로({x})', fr:'Couloir principal du Hall A ({x})' }, m[1]);
+  }
+  if ((m = viLabel.match(/^Trục chính phía Đông Nhà B \((.+)\)$/))) {
+    return fmt({ en:'Hall B East Axis ({x})', ru:'Восточной оси Зала B ({x})', zh:'B馆东主轴（{x}）', ja:'ホールB東メイン軸（{x}）', ko:'B홀 동쪽 메인 축({x})', fr:'Axe Est du Hall B ({x})' }, m[1]);
+  }
+  if ((m = viLabel.match(/^Trục chính Nhà B \((.+)\)$/))) {
+    return fmt({ en:'Hall B Main Axis ({x})', ru:'Главной оси Зала B ({x})', zh:'B馆主轴（{x}）', ja:'ホールBメイン軸（{x}）', ko:'B홀 메인 축({x})', fr:'Axe principal du Hall B ({x})' }, m[1]);
+  }
+  if ((m = viLabel.match(/^Hành lang giữa Nhà B Nam \((.+)\)$/))) {
+    return fmt({ en:'Hall B South Mid Aisle ({x})', ru:'Среднего прохода Зала B Юг ({x})', zh:'B馆南区中走廊（{x}）', ja:'ホールB南中央通路（{x}）', ko:'B홀 남쪽 중앙 통로({x})', fr:'Allée centrale Hall B Sud ({x})' }, m[1]);
+  }
+  if ((m = viLabel.match(/^Hành lang dịch vụ Nhà B \((.+)\)$/))) {
+    return fmt({ en:'Hall B Service Corridor ({x})', ru:'Сервисного коридора Зала B ({x})', zh:'B馆服务走廊（{x}）', ja:'ホールBサービス通路（{x}）', ko:'B홀 서비스 통로({x})', fr:'Couloir de service du Hall B ({x})' }, m[1]);
+  }
+  if ((m = viLabel.match(/^Hành lang sát tường Bắc (.+)$/))) {
+    return fmt({ en:'North Wall Aisle ({x})', ru:'Северного прохода у стены ({x})', zh:'北墙通道（{x}）', ja:'北壁側通路（{x}）', ko:'북쪽 벽면 통로({x})', fr:'Allée Nord ({x})' }, m[1]);
+  }
+  if ((m = viLabel.match(/^Hành lang Bắc (.+)$/))) {
+    return fmt({ en:'North Aisle ({x})', ru:'Северного прохода ({x})', zh:'北通道（{x}）', ja:'北側通路（{x}）', ko:'북쪽 통로({x})', fr:'Allée Nord ({x})' }, m[1]);
+  }
+  if ((m = viLabel.match(/^Hành lang giữa (.+)$/))) {
+    return fmt({ en:'Mid Aisle ({x})', ru:'Среднего прохода ({x})', zh:'中间通道（{x}）', ja:'中央通路（{x}）', ko:'중앙 통로({x})', fr:'Allée centrale ({x})' }, m[1]);
+  }
+  if ((m = viLabel.match(/^Hành lang Tây (.+)$/))) {
+    return fmt({ en:'West Aisle ({x})', ru:'Западного прохода ({x})', zh:'西侧通道（{x}）', ja:'西側通路（{x}）', ko:'서쪽 통로({x})', fr:'Allée Ouest ({x})' }, m[1]);
+  }
+  if ((m = viLabel.match(/^Hành lang (.+)$/))) {
+    return fmt({ en:'Aisle {x}', ru:'Прохода {x}', zh:'{x}通道', ja:'通路{x}', ko:'{x} 통로', fr:'Allée {x}' }, m[1]);
+  }
+  return (langCode === 'en' && enLabel) ? enLabel : (enLabel || cleanCode(viLabel));
+}
+
 function buildReceptionSentence(langCode, origBooth, tgtBooth, route) {
   const L = LANGS[langCode] || LANGS.vi;
   if (!route || !route.steps || !route.steps.length) return L.sameSpot;
@@ -1169,66 +1442,115 @@ function buildReceptionSentence(langCode, origBooth, tgtBooth, route) {
   const tgtName = langCode === 'vi' ? tgtBooth.name : (tgtBooth.en || tgtBooth.name);
   const zone = translateZone(tgtBooth.zone, langCode);
   const sideKey = getFinalSideKey(route);
+  const core = route.steps.filter((s, idx) => !(idx === route.steps.length - 1 && s.isFinalDoor && route.steps.length > 1)).slice(0, 3);
+  const lmOf = (s) => translateLandmark(s.toLabel, s.toLabelEn, langCode);
 
-  // Landmark-based natural narration for VI & EN (easy to visualize on site)
   if (langCode === 'vi') {
-    const sideVi = sideKey === 'right' ? 'ngay bên tay phải' : sideKey === 'left' ? 'ngay bên tay trái' : 'ngay phía trước';
-    const core = route.steps.filter((s, idx) => !(idx === route.steps.length - 1 && s.isFinalDoor && route.steps.length > 1));
-    const parts = [];
-    core.slice(0, 3).forEach((s, i) => {
-      const lm = s.toLabel ? ` tới ${s.toLabel}` : '';
-      if (i === 0) parts.push(`${relDir} khoảng ${s.meters}m${lm}`);
-      else parts.push(`${s.actKey === 'right' ? 'rẽ phải' : s.actKey === 'left' ? 'rẽ trái' : 'đi thẳng'} ${s.meters}m${lm}`);
+    const side = sideKey === 'right' ? 'ngay bên tay phải' : sideKey === 'left' ? 'ngay bên tay trái' : 'ngay phía trước';
+    const parts = core.map((s, i) => {
+      const lm = lmOf(s) ? ` tới ${lmOf(s)}` : '';
+      if (i === 0) return `${relDir} khoảng ${s.meters}m${lm}`;
+      return `${s.actKey === 'right' ? 'rẽ phải' : s.actKey === 'left' ? 'rẽ trái' : 'đi thẳng'} ${s.meters}m${lm}`;
     });
     const pathClause = parts.length ? parts.join(', sau đó ') : `${relDir} khoảng ${route.meters}m`;
-    return `Từ ${origTxt}, mời Quý khách ${pathClause}. Gian ${tgtBooth.id} (${tgtName}) nằm ${sideVi} tại ${zone} (tổng ~${route.meters}m, ~${walkMin} phút).`;
+    return `Từ ${origTxt}, mời Quý khách ${pathClause}. Gian ${tgtBooth.id} (${tgtName}) nằm ${side} tại ${zone} (tổng ~${route.meters}m, ~${walkMin} phút).`;
   }
 
   if (langCode === 'en') {
-    const sideEn = sideKey === 'right' ? 'right on your right' : sideKey === 'left' ? 'right on your left' : 'straight ahead';
-    const core = route.steps.filter((s, idx) => !(idx === route.steps.length - 1 && s.isFinalDoor && route.steps.length > 1));
-    const parts = [];
-    core.slice(0, 3).forEach((s, i) => {
-      const lm = s.toLabelEn ? ` to ${s.toLabelEn}` : '';
-      if (i === 0) parts.push(`${relDir} ~${s.meters}m${lm}`);
-      else parts.push(`${s.actKey === 'right' ? 'turn right' : s.actKey === 'left' ? 'turn left' : 'go straight'} ~${s.meters}m${lm}`);
+    const side = sideKey === 'right' ? 'right on your right' : sideKey === 'left' ? 'right on your left' : 'straight ahead';
+    const parts = core.map((s, i) => {
+      const lm = lmOf(s) ? ` to ${lmOf(s)}` : '';
+      if (i === 0) return `${relDir} ~${s.meters}m${lm}`;
+      return `${s.actKey === 'right' ? 'turn right' : s.actKey === 'left' ? 'turn left' : 'go straight'} ~${s.meters}m${lm}`;
     });
     const pathClause = parts.length ? parts.join(', then ') : `${relDir} about ${route.meters}m`;
-    return `From ${origTxt}, ${pathClause}. Booth ${tgtBooth.id} (${tgtName}) is ${sideEn} in ${zone} (~${route.meters}m, ~${walkMin} min walk).`;
+    return `From ${origTxt}, ${pathClause}. Booth ${tgtBooth.id} (${tgtName}) is ${side} in ${zone} (~${route.meters}m, ~${walkMin} min walk).`;
   }
 
-  return L.sentence({
-    orig: origTxt,
-    rel: relDir,
-    meters: route.meters,
-    turnsTxt: L.turns(route.turns),
-    minTxt: L.min(walkMin),
-    tgtId: tgtBooth.id,
-    tgtName,
-    zone,
-    finalSide: ''
+  if (langCode === 'ru') {
+    const side = sideKey === 'right' ? 'сразу справа от вас' : sideKey === 'left' ? 'сразу слева от вас' : 'прямо перед вами';
+    const parts = core.map((s, i) => {
+      const lm = lmOf(s) ? ` до ${lmOf(s)}` : '';
+      if (i === 0) return `${relDir} и пройдите ~${s.meters} м${lm}`;
+      const act = s.actKey === 'right' ? 'поверните направо' : s.actKey === 'left' ? 'поверните налево' : 'идите прямо';
+      return `${act} ~${s.meters} м${lm}`;
+    });
+    const pathClause = parts.length ? parts.join(', затем ') : `${relDir} и пройдите ~${route.meters} м`;
+    return `От ${origTxt} ${pathClause}. Стенд ${tgtBooth.id} (${tgtName}) находится ${side} в зоне ${zone} (всего ~${route.meters} м, ~${walkMin} мин).`;
+  }
+
+  if (langCode === 'zh') {
+    const side = sideKey === 'right' ? '就在您的右手边' : sideKey === 'left' ? '就在您的左手边' : '就在您的正前方';
+    const parts = core.map((s, i) => {
+      const lm = lmOf(s) ? `至${lmOf(s)}` : '';
+      if (i === 0) return `${relDir}约${s.meters}米${lm}`;
+      const act = s.actKey === 'right' ? '右转' : s.actKey === 'left' ? '左转' : '直走';
+      return `${act}约${s.meters}米${lm}`;
+    });
+    const pathClause = parts.length ? parts.join('，然后') : `${relDir}约${route.meters}米`;
+    return `请从${origTxt}出发${pathClause}。${tgtBooth.id}展位（${tgtName}）${side}，位于${zone}（总计约${route.meters}米，约${walkMin}分钟）。`;
+  }
+
+  if (langCode === 'ja') {
+    const side = sideKey === 'right' ? 'すぐ右手' : sideKey === 'left' ? 'すぐ左手' : 'すぐ正面';
+    const parts = core.map((s, i) => {
+      const lm = lmOf(s) ? `で${lmOf(s)}へ` : '';
+      if (i === 0) return `${relDir}約${s.meters}m${lm}`;
+      const act = s.actKey === 'right' ? '右折して' : s.actKey === 'left' ? '左折して' : '直進して';
+      return `${act}約${s.meters}m${lm}`;
+    });
+    const pathClause = parts.length ? parts.join('、その後') : `${relDir}約${route.meters}m`;
+    return `${origTxt}から${pathClause}お進みください。ブース${tgtBooth.id}（${tgtName}）は${zone}の${side}にあります（合計約${route.meters}m・約${walkMin}分）。`;
+  }
+
+  if (langCode === 'ko') {
+    const side = sideKey === 'right' ? '바로 오른쪽' : sideKey === 'left' ? '바로 왼쪽' : '바로 정면';
+    const parts = core.map((s, i) => {
+      const lm = lmOf(s) ? ` 걸어 ${lmOf(s)}까지` : '';
+      if (i === 0) return `${relDir} 약 ${s.meters}m${lm}`;
+      const act = s.actKey === 'right' ? '우회전하여' : s.actKey === 'left' ? '좌회전하여' : '직진하여';
+      return `${act} 약 ${s.meters}m${lm}`;
+    });
+    const pathClause = parts.length ? parts.join(', 그다음 ') + ' 이동하세요' : `${relDir} 약 ${route.meters}m 걸어가세요`;
+    return `${origTxt}에서 ${pathClause}. ${tgtBooth.id} 부스(${tgtName})는 ${zone}의 ${side}에 있습니다 (총 약 ${route.meters}m, 약 ${walkMin}분).`;
+  }
+
+  // French (fr)
+  const side = sideKey === 'right' ? 'juste sur votre droite' : sideKey === 'left' ? 'juste sur votre gauche' : 'droit devant vous';
+  const parts = core.map((s, i) => {
+    const lm = lmOf(s) ? ` jusqu'à ${lmOf(s)}` : '';
+    if (i === 0) return `${relDir} sur ~${s.meters}m${lm}`;
+    const act = s.actKey === 'right' ? 'tournez à droite' : s.actKey === 'left' ? 'tournez à gauche' : 'continuez tout droit';
+    return `${act} sur ~${s.meters}m${lm}`;
   });
+  const pathClause = parts.length ? parts.join(', puis ') : `${relDir} sur environ ${route.meters}m`;
+  return `Depuis ${origTxt}, ${pathClause}. Le stand ${tgtBooth.id} (${tgtName}) se trouve ${side} dans ${zone} (~${route.meters}m, ~${walkMin} min à pied).`;
 }
 
 function formatStepText(st, tgtBooth, langCode) {
   const L = LANGS[langCode] || LANGS.vi;
   const act = L.act[st.actKey];
+  const lm = translateLandmark(st.toLabel, st.toLabelEn, langCode);
+
+  if (st.isFinalDoor && st.idx > 1) {
+    const sideByLang = {
+      vi: { right:`Gian ${tgtBooth.id} nằm bên tay phải (${st.meters}m)`, left:`Gian ${tgtBooth.id} nằm bên tay trái (${st.meters}m)`, straight:`Gian ${tgtBooth.id} ngay phía trước (${st.meters}m)` },
+      en: { right:`${tgtBooth.id} is on your right (${st.meters}m)`, left:`${tgtBooth.id} is on your left (${st.meters}m)`, straight:`${tgtBooth.id} is straight ahead (${st.meters}m)` },
+      ru: { right:`Стенд ${tgtBooth.id} справа от вас (${st.meters} м)`, left:`Стенд ${tgtBooth.id} слева от вас (${st.meters} м)`, straight:`Стенд ${tgtBooth.id} прямо перед вами (${st.meters} м)` },
+      zh: { right:`${tgtBooth.id}在您右手边（${st.meters}米）`, left:`${tgtBooth.id}在您左手边（${st.meters}米）`, straight:`${tgtBooth.id}在您正前方（${st.meters}米）` },
+      ja: { right:`${tgtBooth.id}は右手にあります（${st.meters}m）`, left:`${tgtBooth.id}は左手にあります（${st.meters}m）`, straight:`${tgtBooth.id}は正面にあります（${st.meters}m）` },
+      ko: { right:`${tgtBooth.id} 부스 오른쪽 (${st.meters}m)`, left:`${tgtBooth.id} 부스 왼쪽 (${st.meters}m)`, straight:`${tgtBooth.id} 부스 정면 (${st.meters}m)` },
+      fr: { right:`${tgtBooth.id} est à votre droite (${st.meters}m)`, left:`${tgtBooth.id} est à votre gauche (${st.meters}m)`, straight:`${tgtBooth.id} est droit devant (${st.meters}m)` }
+    };
+    const m = sideByLang[langCode] || sideByLang.en;
+    return m[st.actKey] || m.straight;
+  }
+
   if (langCode === 'vi') {
-    if (st.isFinalDoor && st.idx > 1) {
-      const side = st.actKey === 'right' ? 'bên tay phải' : st.actKey === 'left' ? 'bên tay trái' : 'ngay phía trước';
-      return `Gian ${tgtBooth.id} nằm ${side} (${st.meters}m)`;
-    }
-    return st.idx === 1 ? `${act} ${st.meters}m → ${st.toLabel}` : `${act}, đi ${st.meters}m → ${st.toLabel}`;
+    return st.idx === 1 ? `${act} ${st.meters}m → ${lm}` : `${act}, đi ${st.meters}m → ${lm}`;
   }
-  if (st.isFinalDoor) {
-    if (langCode === 'en' && st.idx > 1) {
-      const side = st.actKey === 'right' ? 'on your right' : st.actKey === 'left' ? 'on your left' : 'straight ahead';
-      return `${tgtBooth.id} is ${side} (${st.meters}m)`;
-    }
-    return `${act} → ${tgtBooth.id} (${st.meters}m)`;
-  }
-  if (langCode === 'en' && st.toLabelEn) return `${act} ~${st.meters}m → ${st.toLabelEn}`;
-  return `${act} ~${st.meters}m`;
+  if (st.isFinalDoor) return `${act} → ${tgtBooth.id} (${st.meters}m)`;
+  return lm ? `${act} ~${st.meters}m → ${lm}` : `${act} ~${st.meters}m`;
 }
 
 function stepIcon(st) {
