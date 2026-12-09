@@ -1,6 +1,13 @@
 {
   "status": "PASS",
-  "version": "v7.5.0",
+  "version": "v7.7.0",
+  "custom_dual_mode_keypad_123_abc": true,
+  "os_keyboard_suppressed_ios_android": true,
+  "desktop_physical_keyboard_passthrough": true,
+  "show_guide_pdf_synced": true,
+  "indoor_booths": 225,
+  "outdoor_booths": 13,
+  "companies": 67,
   "languages_full_landmark_narration": [
     "vi",
     "en",
@@ -13,12 +20,6 @@
   "landmark_vietnamese_leaks": 0,
   "pixel_booth_collisions": 0,
   "json_booth_collisions": 0,
-  "b157_clipping_fixed": true,
-  "ktqp_internal_corridor_routing": true,
-  "final_left_right_side_detection": true,
-  "nearest_wc_distance_scoring_fixed": true,
-  "floor_switch_stale_route_cleared": true,
-  "total_route_language_runs_verified": 4760,
   "js_syntax_and_runtime_errors": 0,
   "zero_external_cdn": true
 }
