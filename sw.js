@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vde2026-nav-v6.0.0';
+const CACHE_NAME = 'vde2026-nav-v6.1.0';
 const ASSETS = [
   './',
   './index.html',
